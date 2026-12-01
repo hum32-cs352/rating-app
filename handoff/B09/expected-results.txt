@@ -1,0 +1,39 @@
+# B09 expected outcomes, prepared BEFORE any test run. No observed results are stored here.
+# Operations: LOAD (read fixture, compare count/order/4 fields with createStudents(n)),
+#   SAVE (save createStudents(n), compare with golden fixture), ROUNDTRIP (save then load),
+#   OVERWRITE (save 200 then 2, load must give 2), SAVE_INVALID (save must throw
+#   IllegalArgumentException and leave the earlier file and folder unchanged).
+# Expected vocabulary: OK n | IOEXCEPTION | MATCHES_FIXTURE n | IAE_FILE_UNCHANGED
+caseId | operation | fixture | expected
+L-000 | LOAD | students-0.csv | OK 0
+L-001 | LOAD | students-1.csv | OK 1
+L-002 | LOAD | students-2.csv | OK 2
+L-200 | LOAD | students-200.csv | OK 200
+L-CRLF | LOAD | students-2-crlf.csv | OK 2
+L-BOM | LOAD | students-2-bom.csv | OK 2
+S-000 | SAVE | students-0.csv | MATCHES_FIXTURE 0
+S-001 | SAVE | students-1.csv | MATCHES_FIXTURE 1
+S-002 | SAVE | students-2.csv | MATCHES_FIXTURE 2
+S-200 | SAVE | students-200.csv | MATCHES_FIXTURE 200
+R-000 | ROUNDTRIP | - | OK 0
+R-001 | ROUNDTRIP | - | OK 1
+R-002 | ROUNDTRIP | - | OK 2
+R-200 | ROUNDTRIP | - | OK 200
+R-OVERWRITE | OVERWRITE | - | OK 2
+E-DUPLICATE-SEAT | LOAD | bad-duplicate-seat.csv | IOEXCEPTION
+E-HEADER | LOAD | bad-header.csv | IOEXCEPTION
+E-SECTION | LOAD | bad-section.csv | IOEXCEPTION
+E-FIELD-COUNT | LOAD | bad-field-count.csv | IOEXCEPTION
+E-UNCLOSED-QUOTE | LOAD | bad-unclosed-quote.csv | IOEXCEPTION
+E-BLANK-LINE | LOAD | bad-blank-line.csv | IOEXCEPTION
+E-EMPTY-NAME | LOAD | bad-empty-name.csv | IOEXCEPTION
+E-TEXT-AFTER-QUOTE | LOAD | bad-text-after-quote.csv | IOEXCEPTION
+E-ENROLMENT-OUTER-SPACE | LOAD | bad-enrolment-outer-space.csv | IOEXCEPTION
+E-ENROLMENT-BLANK | LOAD | bad-enrolment-blank.csv | IOEXCEPTION
+E-EMPTY-FILE | LOAD | bad-empty-file.csv | IOEXCEPTION
+E-NOT-UTF8 | LOAD | bad-not-utf8.csv | IOEXCEPTION
+E-MISSING-FILE | LOAD | does-not-exist.csv | IOEXCEPTION
+V-NULL-ROSTER | SAVE_INVALID | null-roster | IAE_FILE_UNCHANGED
+V-NULL-STUDENT | SAVE_INVALID | null-student | IAE_FILE_UNCHANGED
+V-DUPLICATE-SEAT | SAVE_INVALID | duplicate-seat | IAE_FILE_UNCHANGED
+V-EMPTY-ENROLMENT | SAVE_INVALID | empty-enrolment | IAE_FILE_UNCHANGED

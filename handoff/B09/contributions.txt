@@ -1,0 +1,21 @@
+B09 contributions (each member confirms and adds their own sentence on the PR)
+
+Syed Farzan Ahmed (coordinator) | GitHub: <farzanahmed10>
+  Owned: StudentRepository.java; CsvStudentRepository field and constructor; maintains supplied Main.java.
+  Also: assembled the files, ran the complete demonstration, created team/B09, published the draft PR.
+
+Ahmed Ali | GitHub: <username>
+  Owned: CsvStudentRepository.load() and private reading helpers
+  (readUtf8, parseCsv, toStudents, toStudent, fileError).
+
+Muhammad Haseeb Ul Haque | GitHub: <username>
+  Owned: CsvStudentRepository.save() and private writing helpers
+  (validateRoster, encodeRoster, encodeField, installFile).
+
+Muhammad Hamza Mohsin | GitHub: <username>
+  Owned: StudentRepositoryTest.runCases, createStudents, sameStudentValues, path constants;
+  test-data/ fixtures and expected-results.txt.
+
+Muhammad Ayan | GitHub: <username>
+  Owned: StudentRepositoryTest.main and writeResults; UML (B09_UML.drawio, B09_UML.png);
+  this README; independent test of the published commit on JDK 17.
