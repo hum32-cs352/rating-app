@@ -46,7 +46,7 @@ public class AssessmentViewer {
             AssessmentRecord record = assessmentMatrix.get(r, c);
 
             if (record == null) {
-                rows[r][c + 1] = "null";
+                rows[r][c + 1] = "Missing";
             } else {
                 rows[r][c + 1] = formatRecord(record);
             }
@@ -101,7 +101,7 @@ public ReportTable selectedActivities(List<String> activityIds) {
             AssessmentRecord record = assessmentMatrix.get(r, matrixColumn);
 
             if (record == null) {
-                rows[r][c + 1] = "null";
+                rows[r][c + 1] = "Missing";
             } else {
                 rows[r][c + 1] = formatRecord(record);
             }
@@ -152,7 +152,7 @@ public ReportTable reflectionAnswers(String activityId) {
 
         } else {
             for (int i = 1; i < headings.length; i++) {
-                rows[r][i] = "null";
+                rows[r][i] = "Missing";
             }
         }
     }
