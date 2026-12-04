@@ -25,30 +25,33 @@ public class AssessmentViewer {
     public ReportTable allActivities() {
 
     List<String> activityIds = assessmentMatrix.getColumnIds();
-    List<String> studentIds = assessmentMatrix.getRowIds();
+    
+    String[] headings = new String[activityIds.size() + 2];
 
-    String[] headings = new String[activityIds.size() + 1];
-
-    headings[0] = "Student";
+    headings[0] = "Seat number";
+    headings[1] =  "Name";
 
     for (int c = 0; c < activityIds.size(); c++) {
-        headings[c + 1] = activityIds.get(c);
+        headings[c + 2] = activityIds.get(c);
     }
 
     String[][] rows = new String[assessmentMatrix.rows()][headings.length];
 
     for (int r = 0; r < assessmentMatrix.rows(); r++) {
 
-        rows[r][0] = studentIds.get(r);
+        rows[r][0] = 
+        assessmentMatrix.getStudent(r).getSeatNo();
+        rows[r][1] = 
+        assessmentMatrix.getStudent(r).getName(); 
 
         for (int c = 0; c < activityIds.size(); c++) {
 
             AssessmentRecord record = assessmentMatrix.get(r, c);
 
             if (record == null) {
-                rows[r][c + 1] = "Missing";
+                rows[r][c + 2] = "Missing";
             } else {
-                rows[r][c + 1] = formatRecord(record);
+                rows[r][c + 2] = formatRecord(record);
             }
         }
     }
@@ -73,10 +76,11 @@ public ReportTable selectedActivities(List<String> activityIds) {
         throw new IllegalArgumentException("Activity IDs are required");
     }
 
-    List<String> studentIds = assessmentMatrix.getRowIds();
+    
 
-    String[] headings = new String[activityIds.size() + 1];
-    headings[0] = "Student";
+    String[] headings = new String[activityIds.size() + 2];
+    headings[0] = "Seat number";
+    headings[1] = "Name";
 
     for (int c = 0; c < activityIds.size(); c++) {
 
@@ -84,14 +88,17 @@ public ReportTable selectedActivities(List<String> activityIds) {
             throw new IllegalArgumentException("Unknown activity ID: " + activityIds.get(c));
         }
 
-        headings[c + 1] = activityIds.get(c);
+        headings[c + 2] = activityIds.get(c);
     }
 
     String[][] rows = new String[assessmentMatrix.rows()][headings.length];
 
     for (int r = 0; r < assessmentMatrix.rows(); r++) {
 
-        rows[r][0] = studentIds.get(r);
+        rows[r][0] = 
+        assessmentMatrix.getStudent(r).getSeatNo();
+        rows[r][1] = 
+        assessmentMatrix.getStudent(r).getName();
 
         for (int c = 0; c < activityIds.size(); c++) {
 
@@ -101,9 +108,9 @@ public ReportTable selectedActivities(List<String> activityIds) {
             AssessmentRecord record = assessmentMatrix.get(r, matrixColumn);
 
             if (record == null) {
-                rows[r][c + 1] = "Missing";
+                rows[r][c + 2] = "Missing";
             } else {
-                rows[r][c + 1] = formatRecord(record);
+                rows[r][c + 2] = formatRecord(record);
             }
         }
     }
@@ -120,11 +127,12 @@ public ReportTable reflectionAnswers(String activityId) {
 
     ReflectionQuestion[] questions = ReflectionQuestion.values();
 
-    String[] headings = new String[questions.length + 2];
-    headings[0] = "Student";
+    String[] headings = new String[questions.length + 3];
+    headings[0] = "Seat number";
+    headings[1] = "Name";
 
     for (int i = 0; i < questions.length; i++) {
-        headings[i + 1] = questions[i].getLabel();
+        headings[i + 2] = questions[i].getLabel();
     }
 
     headings[headings.length - 1] = "Remarks";
@@ -133,7 +141,10 @@ public ReportTable reflectionAnswers(String activityId) {
 
     for (int r = 0; r < assessmentMatrix.rows(); r++) {
 
-        rows[r][0] = assessmentMatrix.getRowIds().get(r);
+        rows[r][0] = 
+        assessmentMatrix.getStudent(r).getSeatNo();
+        rows[r][1] = 
+        assessmentMatrix.getStudent(r).getName();
 
         AssessmentRecord record = assessmentMatrix.get(r, column);
 
@@ -145,13 +156,13 @@ public ReportTable reflectionAnswers(String activityId) {
                     reflectionRecord.getPortfolio().getReflection();
 
             for (int i = 0; i < questions.length; i++) {
-                rows[r][i + 1] = reflection.getAnswer(questions[i]);
+                rows[r][i + 2] = reflection.getAnswer(questions[i]);
             }
 
             rows[r][headings.length - 1] = reflection.getRemarks();
 
         } else {
-            for (int i = 1; i < headings.length; i++) {
+            for (int i = 2; i < headings.length; i++) {
                 rows[r][i] = "Missing";
             }
         }
@@ -164,5 +175,3 @@ public void display(ReportTable report) {
 }
 
 }
-    
-
