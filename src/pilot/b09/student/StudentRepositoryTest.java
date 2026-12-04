@@ -59,7 +59,7 @@ public final class StudentRepositoryTest {
         runCapacity(args[0]);     // optional experiment, only reached after all cases pass
     }
 
-    // ------------------------------------------------------------------ test cases
+    // -- test cases
 
     /** Reads the expectations, executes every case, builds the report and writes it. */
     private static void runCases(String commitId) throws IOException {
@@ -207,7 +207,7 @@ public final class StudentRepositoryTest {
         return "REJECT_UNCHANGED";
     }
 
-    // ------------------------------------------------------------------ test data
+    // -- test data
 
     /**
      * Deterministic invented roster. For i = 1..count: seat B26 + 8 digits, name
@@ -278,7 +278,7 @@ public final class StudentRepositoryTest {
         return roster;
     }
 
-    // ------------------------------------------------------------------ files
+    // -- files
 
     /** Reads the four pipe-separated fields; blank lines and # comments are ignored. */
     private static List<String[]> readExpected() throws IOException {
@@ -343,7 +343,7 @@ public final class StudentRepositoryTest {
         Files.write(TEST_RESULTS, lines, StandardCharsets.UTF_8);
     }
 
-    // ------------------------------------------------------------------ capacity
+    // -- capacity
 
     /**
      * Tries 1,000, then 10,000, then 50,000 synthetic students and stops at the first
