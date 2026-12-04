@@ -1,62 +1,137 @@
-# rating-app: C04 Launch 01 Shared Java Starter
+B08 — Student Assessment Viewer and CSV/TXT Export
 
-Object Oriented Concepts and Programming, University of Karachi. Section C, Team 04.
+Course: Object Oriented Concepts and Programming
+Institution: University of Karachi
+Section: B
+Team: B08
 
-This is a minimal, JDK-only Java 17 starter that every team will later clone and build. Running it prints a single success message.
+1. Project Overview
 
-## 1. Requirements
+The B08 assignment implements a Student Assessment Viewer and report export functionality using Java 17.
 
-Install:
+The application displays student assessment information and supports exporting assessment overview reports in CSV and TXT formats.
 
+2. Requirements
+
+- JDK 17
 - Git
-- JDK 17, or a newer JDK that supports `--release 17`
+- Windows Command Prompt or PowerShell
 
-Verify the installation:
+Verify Java installation:
 
-```text
-git --version
 java -version
 javac -version
-```
 
-## 2. Get the project
+3. Repository Setup
 
-```text
+Clone the repository:
+
 git clone https://github.com/hum32-cs352/rating-app.git
 cd rating-app
-```
+git switch team/B08
 
-Then switch to the correct branch:
+Run the following commands from the repository root folder.
 
-- **Before the pilot PR is merged**, use the pilot branch:
+4. Project Structure
 
-  ```text
-  git switch team/C04-bootstrap
-  ```
+B08 Java source files:
 
-- **After the approved merge**, use the shared branch:
+src/pilot/b08/report/
 
-  ```text
-  git switch integration
-  ```
+B08 submission and handoff files:
 
-## 3. Run
+handoff/B08/
 
-1. Open the `rating-app` repository folder.
-2. Double click `run.bat`.
-3. Let the script compile and run the application.
-4. Check that the output is exactly:
+The B08 source list is:
 
-```text
-Hum32@CS352 starter runs successfully.
-```
+handoff/B08/sources.txt
 
-If the build or run fails, the script shows `BUILD OR RUN FAILED` instead. Do not treat a failed build as a pass.
+It contains the Java source paths required to compile the project.
 
-No absolute paths or manual edits are needed. The project works from any folder, including one whose path contains spaces.
+5. Baseline Project Runner
 
-## 4. Generated files
+The repository's original starter runner is:
 
-`out/` is created by the build every time `run.bat` runs. It holds the compiled `.class` files. It is generated output and must not be committed. `.gitignore` already excludes `/out/` and `*.class`.
+run.bat
 
-The Java files that are compiled are listed, one per line, in `src/sources.txt`.
+Run it from the repository root:
+
+run.bat
+
+This is the shared repository baseline runner. It is separate from the B08 report runner.
+
+6. Compile and Run B08
+
+Compile the B08 source list using Java 17 and UTF-8 encoding:
+
+javac --release 17 -encoding UTF-8 -d out/B08 @handoff/B08/sources.txt
+
+Run CSV mode:
+
+java -cp out/B08 pilot.b08.report.Main csv
+
+Run TXT mode:
+
+java -cp out/B08 pilot.b08.report.Main txt
+
+B08 Batch Runner
+
+The B08 batch file is:
+
+handoff\B08\run_report.bat
+
+Run it from the repository root:
+
+handoff\B08\run_report.bat
+
+The batch file changes to the repository root, compiles the B08 source list with Java 17 and UTF-8 encoding, and runs "pilot.b08.report.Main" in its default mode (CSV).
+
+7. Generated Reports
+
+The application generates these report files:
+
+reports/CS352_2026_SemesterII_B_overview.csv
+reports/CS352_2026_SemesterII_B_overview.txt
+
+The exported files contain the assessment overview table.
+
+8. Clean Rerun and Overwrite Protection
+
+The report writers protect existing report files from being overwritten.
+
+If the same report file already exists, another run may fail with a "FileAlreadyExistsException".
+
+To perform a clean rerun:
+
+1. Close the application.
+2. Move the existing "reports" folder to another location as a backup.
+3. Run the compile and execution commands again.
+4. Verify the newly generated report files.
+
+The B08 batch runner clears and recreates the "out" build folder. It does not clear the existing "reports" folder.
+
+9. Generated Build Files
+
+- "out/" contains compiled Java class files.
+- "reports/" contains generated CSV and TXT reports.
+
+These folders are generated during compilation and execution.
+
+10. UML Diagram
+
+The B08 UML diagram is provided in two formats:
+
+- "uml.drawio" — editable UML diagram.
+- "uml.png" — image version.
+
+"B08 UML Diagram" (uml.png)
+
+11. Team Contributions and Test Results
+
+The handoff folder contains the following submission records:
+
+- "Assignment responsibilities.pdf" — assignment responsibilities and instructions.
+- "contributions.txt" — team member contributions.
+- "test-results.txt" — compilation, execution, and independent testing results.
+
+Test results must reflect the actual outcome of each test. Failed tests and their subsequent retests should be recorded separately.
