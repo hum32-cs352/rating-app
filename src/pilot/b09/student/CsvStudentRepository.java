@@ -28,7 +28,7 @@ import java.util.Set;
  */
 public final class CsvStudentRepository implements StudentRepository {
 
-    // ===================== FARZAN: field and constructor =====================
+    // FARZAN: field and constructor 
     private final Path rosterFile;
 
     /**
@@ -42,10 +42,10 @@ public final class CsvStudentRepository implements StudentRepository {
         this.rosterFile = rosterFile;
     }
 
-    // ===================== Shared by both operations =====================
+    //  Shared by both operations
     private static final String[] HEADER = {"seatNo", "name", "sectionName", "enrolmentNo"};
 
-    // ===================== HASEEB: save() and private writing helpers =====================
+    //  HASEEB: save() and private writing helpers 
 
     /**
      * Validates the complete roster first, then replaces the saved file in one step, so a
@@ -142,7 +142,7 @@ public final class CsvStudentRepository implements StudentRepository {
         }
     }
 
-    // ===================== AHMED ALI: load() and private reading helpers =====================
+    //  AHMED ALI: load() and private reading helpers 
 
     /**
      * Reopens the saved roster. Every record is validated; the first problem is
