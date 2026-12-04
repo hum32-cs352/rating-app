@@ -73,6 +73,8 @@ public final class MidtermDemo {
         expectBadMid("A2", "CS-352", "2026-Semester-II", SectionName.C, Purpose.SUMMATIVE, time, Double.POSITIVE_INFINITY, teacher, paper, "Infinite maximumMarks");
         expectBadMid("A2", "CS-352", "2026-Semester-II", SectionName.C, Purpose.SUMMATIVE, time, 25, null, paper, "Null faculty");
         expectBadMid("A2", "CS-352", "2026-Semester-II", SectionName.C, Purpose.SUMMATIVE, time, 25, teacher, null, "Null questionPaper");
+        expectBadMid("A2", "CS-352", "2026-Semester-II", SectionName.C, Purpose.SUMMATIVE, time, 25, teacher, new File(""), "Empty questionPaper path new File(\"\")");
+        expectBadMid("A2", "CS-352", "2026-Semester-II", SectionName.C, Purpose.SUMMATIVE, time, 25, teacher, new File(" "), "Whitespace-only questionPaper path new File(\" \")");
     }
 
     private static void expectBadMid(String id, String course, String term, SectionName sec,
@@ -251,12 +253,9 @@ public final class MidtermDemo {
         MidtermRecord aownMid = new MidtermRecord(aown, a2, 0, aownScript);
 
         List<Assessment> activities = List.of(a1, a2);
-        List<AssessmentRecord> records = List.of(
-                new ReflectionRecord(affan, a1, affanForm, LocalDateTime.of(2026, 10, 12, 10, 30)),
-                new ReflectionRecord(aown, a1, aownForm, null),
-                affanMid,
-                aownMid
-        );
+        ReflectionRecord affanRef = new ReflectionRecord(affan, a1, affanForm, LocalDateTime.of(2026, 10, 12, 10, 30));
+        ReflectionRecord aownRef = new ReflectionRecord(aown, a1, aownForm, null);
+        List<AssessmentRecord> records = List.of(affanRef, aownRef, affanMid, aownMid);
 
         AssessmentMatrix matrix = new AssessmentMatrix(course, term, section,
                 students, activities, records);
@@ -281,8 +280,8 @@ public final class MidtermDemo {
         }
 
         check(matrix.rows() == 3 && matrix.cols() == 2, "Matrix size is 3 x 2");
-        check(matrix.get(0, 0) instanceof ReflectionRecord, "Affan A1 intact");
-        check(matrix.get(1, 0) instanceof ReflectionRecord, "Aown A1 intact");
+        check(matrix.get(0, 0) == affanRef, "Affan A1 record unchanged");
+        check(matrix.get(1, 0) == aownRef, "Aown A1 record unchanged");
         check(matrix.get(2, 0) == null, "Abdul A1 is null");
 
         check(matrix.get(0, 1) == affanMid, "Affan A2 record stored");
@@ -309,5 +308,20 @@ public final class MidtermDemo {
             check(detail.get(2, c) == null, "Abdul A1 detail cell is null");
         }
         check(foundNone, "Affan A1 'None' answer preserved");
+        for (String expected : new String[]{"Positive", "B"}) {
+            check(rowHas(detail, 0, expected), "Affan A1 answer preserved: " + expected);
+        }
+        for (String expected : new String[]{"Once", "Attendance", "Videos", "Struggling", "C"}) {
+            check(rowHas(detail, 1, expected), "Aown A1 answer preserved: " + expected);
+        }
+    }
+
+    private static boolean rowHas(ReflectionMatrixView view, int row, String value) {
+        for (int c = 0; c < view.cols(); c++) {
+            if (value.equals(view.get(row, c))) {
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -38,9 +38,9 @@ public final class Mid extends Direct {
             throw new IllegalArgumentException("faculty must not be null");
         }
 
-        if (questionPaper == null) {
+        if (questionPaper == null || questionPaper.getPath().isBlank()) {
             throw new IllegalArgumentException(
-                    "questionPaper must not be null");
+                    "questionPaper must not be null or blank");
         }
 
         this.maximumMarks = maximumMarks;
