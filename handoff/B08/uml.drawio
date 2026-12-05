@@ -1,0 +1,273 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="1 B08 with supplied Main and DemoData" id="b08-r3">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="2660" pageHeight="1340">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="viewer" value="&lt;div style=&quot;font-size:30px&quot;&gt;B08 | implement | final&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;AssessmentViewer&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;- assessmentMatrix : AssessmentMatrix [C04]&lt;br&gt;- formatters : List&amp;lt;RecordFormatter&amp;gt;&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ AssessmentViewer(assessmentMatrix : AssessmentMatrix)&lt;br&gt;+ addFormatter(formatter : RecordFormatter) : void&lt;br&gt;+ allActivities() : ReportTable&lt;br&gt;+ selectedActivities(activityIds : List&amp;lt;String&amp;gt;)&lt;br&gt;    : ReportTable&lt;br&gt;+ reflectionAnswers(activityId : String) : ReportTable&lt;br&gt;+ display(report : ReportTable) : void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="10" y="10" width="1170" height="550" />
+        </mxCell>
+        <mxCell id="table" value="&lt;div style=&quot;font-size:30px&quot;&gt;B08 | implement | final&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;ReportTable&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;- headings : String[]&lt;br&gt;- rows : String[][]&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ ReportTable(headings : String[], rows : String[][])&lt;br&gt;+ getHeadings() : String[]&lt;br&gt;+ getRows() : String[][]&lt;br&gt;+ toText() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1380" y="10" width="1180" height="380" />
+        </mxCell>
+        <mxCell id="formatter" value="&lt;div style=&quot;font-size:30px&quot;&gt;Supplied | «interface»&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;RecordFormatter&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ supports(record : AssessmentRecord) : boolean&lt;br&gt;+ format(record : AssessmentRecord) : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="10" y="750" width="1170" height="240" />
+        </mxCell>
+        <mxCell id="writer" value="&lt;div style=&quot;font-size:30px&quot;&gt;B08 | implement | «interface»&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;ReportWriter&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ write(destination : Path, report : ReportTable)&lt;br&gt;    : void {throws IOException}&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1380" y="650" width="1180" height="240" />
+        </mxCell>
+        <mxCell id="csv" value="&lt;div style=&quot;font-size:30px&quot;&gt;B08 | implement | final&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;CsvReportWriter&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ CsvReportWriter()&lt;br&gt;+ write(destination : Path,&lt;br&gt;    report : ReportTable) : void&lt;br&gt;  {throws IOException}&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1380" y="1010" width="560" height="300" />
+        </mxCell>
+        <mxCell id="txt" value="&lt;div style=&quot;font-size:30px&quot;&gt;B08 | implement | final&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;TextReportWriter&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ TextReportWriter()&lt;br&gt;+ write(destination : Path,&lt;br&gt;    report : ReportTable) : void&lt;br&gt;  {throws IOException}&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2000" y="1010" width="560" height="300" />
+        </mxCell>
+        <mxCell id="main" value="&lt;div style=&quot;font-size:30px&quot;&gt;Supplied with B08 | demonstration driver&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;Main&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;&lt;u&gt;+ main(args : String[]) : void&lt;/u&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1380" y="430" width="1180" height="150" />
+        </mxCell>
+        <mxCell id="demo" value="&lt;div style=&quot;font-size:30px&quot;&gt;Supplied with B08 | read and reuse&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;DemoData&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;&lt;u&gt;+ createAssessmentMatrix() : AssessmentMatrix&lt;br&gt;+ registerFormatters(viewer : AssessmentViewer) : void&lt;/u&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="10" y="1040" width="1170" height="260" />
+        </mxCell>
+        <mxCell id="viewer-table" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=1.0;exitY=0.5272727272727272;entryX=0.0;entryY=0.7631578947368421;" edge="1" source="viewer" target="table" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="viewer-table-label-0" value="creates" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1215" y="257" width="99" height="36" />
+        </mxCell>
+        <mxCell id="viewer-formatter" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;exitX=0.48717948717948717;exitY=1.0;entryX=0.48717948717948717;entryY=0.0;" edge="1" source="viewer" target="formatter" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="viewer-formatter-label-0" value="formatters" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610" y="645" width="132" height="36" />
+        </mxCell>
+        <mxCell id="viewer-formatter-label-1" value="0..*" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="575" width="51" height="36" />
+        </mxCell>
+        <mxCell id="viewer-formatter-label-2" value="0..*" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="705" width="51" height="36" />
+        </mxCell>
+        <mxCell id="writer-table" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=1.0;exitY=0.4583333333333333;entryX=1.0;entryY=0.631578947368421;" edge="1" source="writer" target="table" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2620" y="760" />
+              <mxPoint x="2620" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="writer-table-label-0" value="exports report" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2390" y="395" width="177" height="36" />
+        </mxCell>
+        <mxCell id="csv-writer" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;entryX=0.23728813559322035;entryY=1.0;" edge="1" source="csv" target="writer" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="csv-writer-label-0" value="implements" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1430" y="930" width="149" height="36" />
+        </mxCell>
+        <mxCell id="txt-writer" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;entryX=0.7627118644067796;entryY=1.0;" edge="1" source="txt" target="writer" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="txt-writer-label-0" value="implements" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2310" y="930" width="149" height="36" />
+        </mxCell>
+        <mxCell id="main-viewer" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.9;" edge="1" source="main" target="viewer" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="main-viewer-label-0" value="uses" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1240" y="465" width="68" height="36" />
+        </mxCell>
+        <mxCell id="main-demo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=0.0;exitY=0.8;entryX=1.0;entryY=0.46153846153846156;" edge="1" source="main" target="demo" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1280" y="550" />
+              <mxPoint x="1280" y="1160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="main-demo-label-0" value="calls" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1200" y="1115" width="65" height="36" />
+        </mxCell>
+        <mxCell id="main-writer" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" source="main" target="writer" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="main-writer-label-0" value="selects" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2010" y="592" width="95" height="36" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2 Existing modules and supplied setup" id="b08-context">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="2900" pageHeight="1460">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="matrix" value="&lt;div style=&quot;font-size:30px&quot;&gt;B05 | existing | «interface»&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;Matrix&amp;lt;T&amp;gt;&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ rows() : int&lt;br&gt;+ cols() : int&lt;br&gt;+ getRowIds() : List&amp;lt;String&amp;gt;&lt;br&gt;+ getColumnIds() : List&amp;lt;String&amp;gt;&lt;br&gt;+ get(row : int, col : int) : T&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="20" width="900" height="340" />
+        </mxCell>
+        <mxCell id="assessmentMatrix" value="&lt;div style=&quot;font-size:30px&quot;&gt;C04 | existing | selected members&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;AssessmentMatrix&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ getStudent(row : int) : Student&lt;br&gt;+ getAssessment(col : int) : Assessment&lt;br&gt;+ getCourseCode() : String&lt;br&gt;+ getSemester() : String&lt;br&gt;+ getSectionName() : SectionName&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="520" width="900" height="360" />
+        </mxCell>
+        <mxCell id="assessmentView" value="&lt;div style=&quot;font-size:30px&quot;&gt;C04 | existing | selected members&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;AssessmentView&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;- source : AssessmentMatrix&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ AssessmentView(source : AssessmentMatrix,&lt;br&gt;    selectedColumnIds : List&amp;lt;String&amp;gt;)&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1070" y="520" width="900" height="290" />
+        </mxCell>
+        <mxCell id="detail" value="&lt;div style=&quot;font-size:30px&quot;&gt;B05 | existing | selected members&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;ReflectionMatrixView&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ ReflectionMatrixView(courseCode : String,&lt;br&gt;    termId : String, seatNos : List&amp;lt;String&amp;gt;,&lt;br&gt;    portfolios : List&amp;lt;StudentPortfolio&amp;gt;)&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2060" y="520" width="820" height="340" />
+        </mxCell>
+        <mxCell id="viewer" value="&lt;div style=&quot;font-size:30px&quot;&gt;B08 | implement | selected members&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;AssessmentViewer&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ allActivities() : ReportTable&lt;br&gt;+ reflectionAnswers(activityId : String) : ReportTable&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1070" y="1030" width="900" height="220" />
+        </mxCell>
+        <mxCell id="demo" value="&lt;div style=&quot;font-size:30px&quot;&gt;Supplied | test setup | static methods&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;DemoData&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;&lt;u&gt;+ createAssessmentMatrix() : AssessmentMatrix&lt;br&gt;+ registerFormatters(&lt;br&gt;    viewer : AssessmentViewer) : void&lt;/u&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="1030" width="900" height="260" />
+        </mxCell>
+        <mxCell id="student" value="&lt;div style=&quot;font-size:30px&quot;&gt;A02 | existing | selected members&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;Student&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ getSeatNo() : String&lt;br&gt;+ getName() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2060" y="1030" width="820" height="220" />
+        </mxCell>
+        <mxCell id="matrix-base" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;entryX=0.5;entryY=1.0;" edge="1" source="assessmentMatrix" target="matrix" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="matrix-base-label-0" value="T = AssessmentRecord" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="420" width="290" height="36" />
+        </mxCell>
+        <mxCell id="view-base" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;entryX=1.0;entryY=0.7058823529411765;" edge="1" source="assessmentView" target="matrix" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1520" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="view-base-label-0" value="T = AssessmentRecord" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1050" y="278" width="290" height="36" />
+        </mxCell>
+        <mxCell id="detail-base" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;entryX=1.0;entryY=0.4411764705882353;" edge="1" source="detail" target="matrix" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2470" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="detail-base-label-0" value="T = String" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1960" y="125" width="128" height="36" />
+        </mxCell>
+        <mxCell id="view-source" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;exitX=0.0;exitY=0.4482758620689655;entryX=1.0;entryY=0.3611111111111111;" edge="1" source="assessmentView" target="assessmentMatrix" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="view-source-label-0" value="source" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="940" y="607" width="92" height="36" />
+        </mxCell>
+        <mxCell id="view-source-label-1" value="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930" y="668" width="26" height="36" />
+        </mxCell>
+        <mxCell id="view-source-label-2" value="0..*" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1000" y="668" width="51" height="36" />
+        </mxCell>
+        <mxCell id="viewer-view" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=0.5;exitY=0.0;entryX=0.5;entryY=1.0;" edge="1" source="viewer" target="assessmentView" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="viewer-view-label-0" value="selects" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1550" y="900" width="95" height="36" />
+        </mxCell>
+        <mxCell id="viewer-detail" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=1.0;exitY=0.4090909090909091;entryX=0.5;entryY=1.0;" edge="1" source="viewer" target="detail" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2010" y="1120" />
+              <mxPoint x="2010" y="900" />
+              <mxPoint x="2470" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="viewer-detail-label-0" value="opens A1 answers" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2100" y="915" width="231" height="36" />
+        </mxCell>
+        <mxCell id="demo-matrix" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=0.5;exitY=0.0;entryX=0.5;entryY=1.0;" edge="1" source="demo" target="assessmentMatrix" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="demo-matrix-label-0" value="creates fixture" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="940" width="180" height="36" />
+        </mxCell>
+        <mxCell id="viewer-student" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=1.0;exitY=0.7727272727272727;entryX=0.0;entryY=0.7727272727272727;" edge="1" source="viewer" target="student" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note-0" value="All three matrix implementations preserve their own row/column contract. Student labels come from the same roster." style="text;html=1;align=left;whiteSpace=wrap;fontSize=28;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="1320" width="2800" height="45" />
+        </mxCell>
+        <mxCell id="note-1" value="Main calls the two supplied DemoData methods. A2–A4 use temporary sample classes; they are not the real C06/C07/Lab classes." style="text;html=1;align=left;whiteSpace=wrap;fontSize=28;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="1370" width="2800" height="45" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="3 Full B08 API" id="b08-full-api">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="2600" pageHeight="1280">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="viewer" value="&lt;div style=&quot;font-size:30px&quot;&gt;B08 | implement | final&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;AssessmentViewer&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;- assessmentMatrix : AssessmentMatrix [C04]&lt;br&gt;- formatters : List&amp;lt;RecordFormatter&amp;gt;&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ AssessmentViewer(assessmentMatrix : AssessmentMatrix)&lt;br&gt;+ addFormatter(formatter : RecordFormatter) : void&lt;br&gt;+ allActivities() : ReportTable&lt;br&gt;+ selectedActivities(activityIds : List&amp;lt;String&amp;gt;)&lt;br&gt;    : ReportTable&lt;br&gt;+ reflectionAnswers(activityId : String) : ReportTable&lt;br&gt;+ display(report : ReportTable) : void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="10" y="10" width="1170" height="550" />
+        </mxCell>
+        <mxCell id="table" value="&lt;div style=&quot;font-size:30px&quot;&gt;B08 | implement | final&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;ReportTable&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;- headings : String[]&lt;br&gt;- rows : String[][]&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ ReportTable(headings : String[], rows : String[][])&lt;br&gt;+ getHeadings() : String[]&lt;br&gt;+ getRows() : String[][]&lt;br&gt;+ toText() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1380" y="10" width="1180" height="440" />
+        </mxCell>
+        <mxCell id="formatter" value="&lt;div style=&quot;font-size:30px&quot;&gt;Supplied | «interface»&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;RecordFormatter&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ supports(record : AssessmentRecord) : boolean&lt;br&gt;+ format(record : AssessmentRecord) : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="10" y="750" width="1170" height="240" />
+        </mxCell>
+        <mxCell id="writer" value="&lt;div style=&quot;font-size:30px&quot;&gt;B08 | implement | «interface»&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;ReportWriter&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ write(destination : Path, report : ReportTable)&lt;br&gt;    : void {throws IOException}&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1380" y="590" width="1180" height="240" />
+        </mxCell>
+        <mxCell id="csv" value="&lt;div style=&quot;font-size:30px&quot;&gt;B08 | implement | final&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;CsvReportWriter&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ CsvReportWriter()&lt;br&gt;+ write(destination : Path,&lt;br&gt;    report : ReportTable) : void&lt;br&gt;  {throws IOException}&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1380" y="950" width="560" height="300" />
+        </mxCell>
+        <mxCell id="txt" value="&lt;div style=&quot;font-size:30px&quot;&gt;B08 | implement | final&lt;/div&gt;&lt;div style=&quot;font-size:42px;font-weight:bold;color:#17365D&quot;&gt;TextReportWriter&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:36px;line-height:1.16&quot;&gt;+ TextReportWriter()&lt;br&gt;+ write(destination : Path,&lt;br&gt;    report : ReportTable) : void&lt;br&gt;  {throws IOException}&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2000" y="950" width="560" height="300" />
+        </mxCell>
+        <mxCell id="viewer-table" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=1.0;exitY=0.5272727272727272;entryX=0.0;entryY=0.6590909090909091;" edge="1" source="viewer" target="table" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="viewer-table-label-0" value="creates" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1215" y="257" width="99" height="36" />
+        </mxCell>
+        <mxCell id="viewer-formatter" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;exitX=0.48717948717948717;exitY=1.0;entryX=0.48717948717948717;entryY=0.0;" edge="1" source="viewer" target="formatter" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="viewer-formatter-label-0" value="formatters" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610" y="645" width="132" height="36" />
+        </mxCell>
+        <mxCell id="viewer-formatter-label-1" value="0..*" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="575" width="51" height="36" />
+        </mxCell>
+        <mxCell id="viewer-formatter-label-2" value="0..*" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="705" width="51" height="36" />
+        </mxCell>
+        <mxCell id="writer-table" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=0.4322033898305085;exitY=0.0;entryX=0.4322033898305085;entryY=1.0;" edge="1" source="writer" target="table" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="writer-table-label-0" value="exports" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1920" y="500" width="99" height="36" />
+        </mxCell>
+        <mxCell id="csv-writer" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;entryX=0.23728813559322035;entryY=1.0;" edge="1" source="csv" target="writer" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="csv-writer-label-0" value="implements" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1430" y="870" width="149" height="36" />
+        </mxCell>
+        <mxCell id="txt-writer" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;entryX=0.7627118644067796;entryY=1.0;" edge="1" source="txt" target="writer" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="txt-writer-label-0" value="implements" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2310" y="870" width="149" height="36" />
+        </mxCell>
+        <mxCell id="note-0" value="AssessmentRecord and AssessmentMatrix come from C04." style="text;html=1;align=left;whiteSpace=wrap;fontSize=28;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="10" y="1040" width="1300" height="45" />
+        </mxCell>
+        <mxCell id="note-1" value="ReportTable copies arrays; its getters return copies." style="text;html=1;align=left;whiteSpace=wrap;fontSize=28;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="10" y="1085" width="1300" height="45" />
+        </mxCell>
+        <mxCell id="note-2" value="Console and TXT use the same ReportTable.toText()." style="text;html=1;align=left;whiteSpace=wrap;fontSize=28;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="10" y="1130" width="1300" height="45" />
+        </mxCell>
+        <mxCell id="note-3" value="All B08 files: package pilot.b08.report" style="text;html=1;align=left;whiteSpace=wrap;fontSize=28;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="10" y="1175" width="1300" height="45" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
