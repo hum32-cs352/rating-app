@@ -1,0 +1,17 @@
+Group C06 — Midterm Assessment (A2) Integration
+Course: CS-352 | Semester: 2026-Semester-II | Section: C
+
+1. Izza Sohail (Coordinator)
+   - Implemented src/domain/midterm/Mid.java (constructor validation, getName, getMaximumMarks, getPreparedBy, getQuestionPaper).
+   - Implemented MidtermDemo.testMid() validation checks.
+   - Coordinated repository branch setup (team/C06), integration with Main.java, and handoff/C06 deliverables.
+
+2. Muhammad Amir
+   - Implemented src/domain/midterm/MidtermRecord.java (constructor validation, getAssessment, getObtainedMarks, getAnswerScript, getPercentage, getRating, getEvidenceReference, nested Rating enum).
+   - Implemented MidtermDemo.testRecord() boundary/validation tests and MidtermDemo.showMatrix() 3x2 A1+A2 matrix integration.
+   - Updated C06_UML.drawio and exported C06_UML.png.
+
+3. Shifa Ali
+   - Implemented src/domain/midterm/ExamFiles.java (private constructor, UTF-8 readText and non-overwriting writeNewText).
+   - Implemented MidtermDemo.testFiles(), check(), and main() runner.
+   - Executed fresh JDK 17 verification of the committed module and recorded final test results.

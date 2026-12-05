@@ -1,0 +1,170 @@
+C06 — Direct Assessment: Midterm (A2) Verification Results
+Course: CS-352 | Semester: 2026-Semester-II | Section: C
+Branch: team/C06
+
+====================================================================
+1. JDK 17 Environment Verification
+====================================================================
+> java -version
+java version "17.0.12" 2024-07-16 LTS
+Java(TM) SE Runtime Environment (build 17.0.12+8-LTS-286)
+Java HotSpot(TM) 64-Bit Server VM (build 17.0.12+8-LTS-286, mixed mode, sharing)
+
+> javac -version
+javac 17.0.12
+
+====================================================================
+2. Build & Execution Commands
+====================================================================
+javac --release 17 -encoding UTF-8 -d out/C06 @handoff/C06/sources.txt
+java -cp out/C06 domain.midterm.MidtermDemo
+java -cp out/C06 domain.midterm.Main 25 18
+java -cp out/C06 domain.midterm.Main 30 18
+java -cp out/C06 domain.midterm.Main 20 18
+
+(Executed via: handoff\C06\run_demo.bat)
+
+====================================================================
+3. Complete Console Output
+====================================================================
+PASS: Mid getName()
+PASS: Mid getMaximumMarks()
+PASS: Mid getPreparedBy()
+PASS: Mid getQuestionPaper()
+PASS: Mid fractional maximum marks
+PASS: Rejected - Zero maximumMarks
+PASS: Rejected - Negative maximumMarks
+PASS: Rejected - NaN maximumMarks
+PASS: Rejected - Infinite maximumMarks
+PASS: Rejected - Null faculty
+PASS: Rejected - Null questionPaper
+PASS: Zero marks
+PASS: 0/25 rating
+PASS: Full marks
+PASS: 25/25 rating
+PASS: Evidence path
+PASS: 18/25 -> Good
+PASS: 18/30 -> Average
+PASS: 18/20 -> Excellent
+PASS: 17/20 boundary
+PASS: 14/20 boundary
+PASS: 12/20 boundary
+PASS: 11.99/20 boundary
+PASS: Rejected - Negative marks
+PASS: Rejected - Above maximum marks
+PASS: Rejected - NaN marks
+PASS: Rejected - Infinite marks
+PASS: Rejected - Null student
+PASS: Rejected - Null mid
+PASS: Rejected - Null script
+PASS: Rejected - Blank script path
+PASS: Rejected - Section mismatch
+PASS: UTF-8 write and read round-trip
+PASS: Overwrite rejected and original text preserved
+PASS: Missing file rejected
+PASS: Null file on write rejected
+PASS: Blank file path on write rejected
+PASS: Null text on write rejected
+PASS: Null file on read rejected
+
+=== C06 Assessment Matrix (A1 + A2) ===
+B25110006008 | Received; verification pending | 18/25 | 72% | Good
+B25110006026 | Received; verification pending | 0/25 | 0% | Below-Average
+B25110006004 | Missing | Missing
+PASS: Matrix size is 3 x 2
+PASS: Affan A1 intact
+PASS: Aown A1 intact
+PASS: Abdul A1 is null
+PASS: Affan A2 record stored
+PASS: Aown A2 record stored
+PASS: Abdul A2 is null
+PASS: A1 detail view is 3 x 6
+PASS: Abdul A1 detail cell is null
+PASS: Abdul A1 detail cell is null
+PASS: Abdul A1 detail cell is null
+PASS: Abdul A1 detail cell is null
+PASS: Abdul A1 detail cell is null
+PASS: Abdul A1 detail cell is null
+PASS: Affan A1 'None' answer preserved
+ALL C06 CHECKS PASSED
+Faculty prepared: question-paper.txt
+[PASS] Question-paper content preserved
+Student B25110006008 reads:
+CS-352 MIDTERM | A2 | Section C
+Prepared by: Humera Tariq
+Maximum marks: 25.0
+Q1. Explain why Mid has a question-paper File.
+Q2. Explain how MidtermRecord relates to Student and Mid.
+Student submitted: B25110006008_answers.txt
+[PASS] Answer-script content preserved
+Faculty reads:
+Seat: B25110006008 | Assessment: A2
+A1. Mid represents the exam; File represents its paper's path.
+A2. A result links one Student to the shared Mid exam.
+[PASS] Reuse the A02 Student
+[PASS] Reuse the same Mid
+[PASS] Retain the preparing faculty member
+[PASS] Question-paper reference
+[PASS] Answer-script reference
+[PASS] C04 evidence reference points to the answer script
+[PASS] Percentage uses the supplied maximum
+[PASS] 18/25 is Good
+RESULT B25110006008 | 18.00/25.00 | 72.00% | Good
+[PASS] Existing question paper preserved after rejected overwrite
+[PASS] Missing file reported as IOException
+ALL SAMPLE CHECKS PASSED
+Open the demo files in: out\C06\exam-13518532946865415398
+Faculty prepared: question-paper.txt
+[PASS] Question-paper content preserved
+Student B25110006008 reads:
+CS-352 MIDTERM | A2 | Section C
+Prepared by: Humera Tariq
+Maximum marks: 30.0
+Q1. Explain why Mid has a question-paper File.
+Q2. Explain how MidtermRecord relates to Student and Mid.
+Student submitted: B25110006008_answers.txt
+[PASS] Answer-script content preserved
+Faculty reads:
+Seat: B25110006008 | Assessment: A2
+A1. Mid represents the exam; File represents its paper's path.
+A2. A result links one Student to the shared Mid exam.
+[PASS] Reuse the A02 Student
+[PASS] Reuse the same Mid
+[PASS] Retain the preparing faculty member
+[PASS] Question-paper reference
+[PASS] Answer-script reference
+[PASS] C04 evidence reference points to the answer script
+[PASS] Percentage uses the supplied maximum
+[PASS] 18/30 is Average
+RESULT B25110006008 | 18.00/30.00 | 60.00% | Average
+[PASS] Existing question paper preserved after rejected overwrite
+[PASS] Missing file reported as IOException
+ALL SAMPLE CHECKS PASSED
+Open the demo files in: out\C06\exam-14829315558397533210
+Faculty prepared: question-paper.txt
+[PASS] Question-paper content preserved
+Student B25110006008 reads:
+CS-352 MIDTERM | A2 | Section C
+Prepared by: Humera Tariq
+Maximum marks: 20.0
+Q1. Explain why Mid has a question-paper File.
+Q2. Explain how MidtermRecord relates to Student and Mid.
+Student submitted: B25110006008_answers.txt
+[PASS] Answer-script content preserved
+Faculty reads:
+Seat: B25110006008 | Assessment: A2
+A1. Mid represents the exam; File represents its paper's path.
+A2. A result links one Student to the shared Mid exam.
+[PASS] Reuse the A02 Student
+[PASS] Reuse the same Mid
+[PASS] Retain the preparing faculty member
+[PASS] Question-paper reference
+[PASS] Answer-script reference
+[PASS] C04 evidence reference points to the answer script
+[PASS] Percentage uses the supplied maximum
+[PASS] 18/20 is Excellent
+RESULT B25110006008 | 18.00/20.00 | 90.00% | Excellent
+[PASS] Existing question paper preserved after rejected overwrite
+[PASS] Missing file reported as IOException
+ALL SAMPLE CHECKS PASSED
+Open the demo files in: out\C06\exam-8308685213866440631

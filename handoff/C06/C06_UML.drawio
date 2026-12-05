@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="C06 midterm integration" id="c06-midterm">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="2300" pageHeight="1150">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="direct" value="&lt;div style=&quot;font-size:25px&quot;&gt;C04 | existing | abstract&lt;/div&gt;&lt;div style=&quot;font-size:35px;font-weight:bold;color:#17365D&quot;&gt;&lt;i&gt;Direct&lt;/i&gt;&lt;/div&gt;&lt;hr&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="20" width="640" height="105" />
+        </mxCell>
+        <mxCell id="faculty" value="&lt;div style=&quot;font-size:25px&quot;&gt;A02 | existing&lt;/div&gt;&lt;div style=&quot;font-size:35px;font-weight:bold;color:#17365D&quot;&gt;Faculty&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:31px;line-height:1.19&quot;&gt;+ getName() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="160" width="640" height="140" />
+        </mxCell>
+        <mxCell id="mid" value="&lt;div style=&quot;font-size:25px&quot;&gt;C06 | new | final&lt;/div&gt;&lt;div style=&quot;font-size:35px;font-weight:bold;color:#17365D&quot;&gt;Mid&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:31px;line-height:1.19&quot;&gt;- maximumMarks : double {readOnly}&lt;br&gt;- preparedBy : Faculty {readOnly}&lt;br&gt;- questionPaper : File {readOnly}&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:31px;line-height:1.19&quot;&gt;+ getName() : String&lt;br&gt;+ getMaximumMarks() : double&lt;br&gt;+ getPreparedBy() : Faculty&lt;br&gt;+ getQuestionPaper() : File&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="350" width="640" height="400" />
+        </mxCell>
+        <mxCell id="record" value="&lt;div style=&quot;font-size:25px&quot;&gt;C04 | existing | abstract&lt;/div&gt;&lt;div style=&quot;font-size:35px;font-weight:bold;color:#17365D&quot;&gt;&lt;i&gt;AssessmentRecord&lt;/i&gt;&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:31px;line-height:1.19&quot;&gt;- student : Student {readOnly}&lt;br&gt;- assessment : Assessment {readOnly}&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="20" width="660" height="200" />
+        </mxCell>
+        <mxCell id="student" value="&lt;div style=&quot;font-size:25px&quot;&gt;A02 | existing&lt;/div&gt;&lt;div style=&quot;font-size:35px;font-weight:bold;color:#17365D&quot;&gt;Student&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:31px;line-height:1.19&quot;&gt;+ getSeatNo() : String&lt;br&gt;+ getName() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1610" y="20" width="370" height="180" />
+        </mxCell>
+        <mxCell id="midrecord" value="&lt;div style=&quot;font-size:25px&quot;&gt;C06 | new | final&lt;/div&gt;&lt;div style=&quot;font-size:35px;font-weight:bold;color:#17365D&quot;&gt;MidtermRecord&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:31px;line-height:1.19&quot;&gt;- obtainedMarks : double {readOnly}&lt;br&gt;- answerScript : File {readOnly}&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:31px;line-height:1.19&quot;&gt;+ getAssessment() : Mid&lt;br&gt;+ getObtainedMarks() : double&lt;br&gt;+ getPercentage() : double&lt;br&gt;+ getRating() : Rating&lt;br&gt;+ getAnswerScript() : File&lt;br&gt;+ getEvidenceReference() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="350" width="660" height="440" />
+        </mxCell>
+        <mxCell id="rating" value="&lt;div style=&quot;font-size:25px&quot;&gt;C06 | «enumeration»&lt;/div&gt;&lt;div style=&quot;font-size:35px;font-weight:bold;color:#17365D&quot;&gt;Rating&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:31px;line-height:1.19&quot;&gt;EXCELLENT&lt;br&gt;GOOD&lt;br&gt;AVERAGE&lt;br&gt;BELOW_AVERAGE&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:31px;line-height:1.19&quot;&gt;+ getLabel() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1610" y="240" width="370" height="310" />
+        </mxCell>
+        <mxCell id="midtermdemo" value="&lt;div style=&quot;font-size:25px&quot;&gt;C06 | new | test &amp;amp; matrix demo&lt;/div&gt;&lt;div style=&quot;font-size:35px;font-weight:bold;color:#17365D&quot;&gt;MidtermDemo&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:28px;line-height:1.19&quot;&gt;&lt;u&gt;+ main(args : String[]) : void&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ testMid() : void&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ testRecord() : void&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ testFiles() : void&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ showMatrix() : void&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ check(cond : boolean, msg : String) : void&lt;/u&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1610" y="580" width="650" height="300" />
+        </mxCell>
+        <mxCell id="file" value="&lt;div style=&quot;font-size:25px&quot;&gt;Java | existing&lt;/div&gt;&lt;div style=&quot;font-size:35px;font-weight:bold;color:#17365D&quot;&gt;File&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:31px;line-height:1.19&quot;&gt;+ getPath() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="850" width="660" height="140" />
+        </mxCell>
+        <mxCell id="main" value="&lt;div style=&quot;font-size:25px&quot;&gt;C06 | supplied driver&lt;/div&gt;&lt;div style=&quot;font-size:35px;font-weight:bold;color:#17365D&quot;&gt;Main&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:31px;line-height:1.19&quot;&gt;&lt;u&gt;+ main(args : String[]) : void&lt;/u&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="850" width="640" height="140" />
+        </mxCell>
+        <mxCell id="examfiles" value="&lt;div style=&quot;font-size:25px&quot;&gt;C06 | new | static methods&lt;/div&gt;&lt;div style=&quot;font-size:35px;font-weight:bold;color:#17365D&quot;&gt;ExamFiles&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;font-size:31px;line-height:1.19&quot;&gt;&lt;u&gt;+ readText(file : File) : String&lt;br&gt;+ writeNewText(file : File,&lt;br&gt;    text : String) : void&lt;/u&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FFFFFF;strokeColor=#64798F;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1610" y="920" width="450" height="210" />
+        </mxCell>
+        <mxCell id="mid-direct" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=block;exitX=1.0;exitY=0.175;entryX=1.0;entryY=0.47619047619047616;" edge="1" source="mid" target="direct" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="700" y="420" />
+              <mxPoint x="700" y="70" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mid-faculty" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;exitX=0.5;exitY=0.0;entryX=0.5;entryY=1.0;" edge="1" source="mid" target="faculty" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="mid-faculty-label-0" value="preparedBy" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="370" y="310" width="150" height="35" />
+        </mxCell>
+        <mxCell id="mid-faculty-label-1" value="0..*" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="275" y="319" width="51" height="35" />
+        </mxCell>
+        <mxCell id="mid-faculty-label-2" value="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="315" y="302" width="26" height="35" />
+        </mxCell>
+        <mxCell id="record-student" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5555555555555556;" edge="1" source="record" target="student" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="record-student-label-0" value="0..*" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1490" y="132" width="51" height="35" />
+        </mxCell>
+        <mxCell id="record-student-label-1" value="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1585" y="87" width="26" height="35" />
+        </mxCell>
+        <mxCell id="midrecord-record" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=block;exitX=0.5;exitY=0.0;entryX=0.5;entryY=1.0;" edge="1" source="midrecord" target="record" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="record-mid" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;exitX=0.0;exitY=0.5681818181818182;entryX=1.0;entryY=0.625;" edge="1" source="midrecord" target="mid" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="record-mid-label-0" value="assessment" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="668" y="558" width="155" height="35" />
+        </mxCell>
+        <mxCell id="record-mid-label-1" value="0..*" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="755" y="613" width="51" height="35" />
+        </mxCell>
+        <mxCell id="record-mid-label-2" value="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="674" y="613" width="26" height="35" />
+        </mxCell>
+        <mxCell id="record-rating" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=1.0;exitY=0.36363636363636365;entryX=0.0;entryY=0.8387096774193549;" edge="1" source="midrecord" target="rating" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="record-file" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" source="midrecord" target="file" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="record-file-label-0" value="answerScript" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1180" y="805" width="167" height="35" />
+        </mxCell>
+        <mxCell id="record-file-label-1" value="0..*" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1090" y="795" width="51" height="35" />
+        </mxCell>
+        <mxCell id="record-file-label-2" value="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1123" y="825" width="26" height="35" />
+        </mxCell>
+        <mxCell id="mid-file" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;exitX=1.0;exitY=0.8;entryX=0.0;entryY=0.5;" edge="1" source="mid" target="file" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="720" y="670" />
+              <mxPoint x="720" y="920" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mid-file-label-0" value="questionPaper" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="800" width="185" height="35" />
+        </mxCell>
+        <mxCell id="mid-file-label-1" value="0..*" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="664" y="680" width="51" height="35" />
+        </mxCell>
+        <mxCell id="mid-file-label-2" value="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="790" y="887" width="26" height="35" />
+        </mxCell>
+        <mxCell id="main-mid" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=0.5;exitY=0.0;entryX=0.5;entryY=1.0;" edge="1" source="main" target="mid" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="main-files" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=1.0;exitY=0.6428571428571429;entryX=0.0;entryY=0.85;" edge="1" source="main" target="examfiles" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="740" y="940" />
+              <mxPoint x="740" y="1098" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="files-file" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=0.0;exitY=0.4;entryX=1.0;entryY=0.6;" edge="1" source="examfiles" target="file" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="demo-midrecord" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.86;" edge="1" source="midtermdemo" target="midrecord" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="demo-examfiles" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#64798F;endFill=0;endSize=20;endArrow=open;dashed=1;exitX=0.5;exitY=1.0;entryX=0.72;entryY=0.0;" edge="1" source="midtermdemo" target="examfiles" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note-0" value="Selected members and dependencies shown." style="text;html=1;align=left;whiteSpace=wrap;fontSize=28;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="1095" width="720" height="40" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
