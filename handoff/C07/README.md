@@ -19,7 +19,7 @@ java -cp out/C07 domain.project.Main
 
 ## Pull Request
 
-PR link: To be added by Hafsa after creating the draft pull request.
+PR link: https://github.com/hum32-cs352/rating-app/pull/15
 
 ## Project Files
 
