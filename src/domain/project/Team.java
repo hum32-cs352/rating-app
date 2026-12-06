@@ -13,7 +13,7 @@ public final class Team {
     public Team(String teamId, List<Student> teamMates) {
 
         // Check 1: team ID must not be empty or have extra spaces
-        if (teamId == null || teamId.isBlank() || !teamId.equals(teamId.trim())) {
+        if (teamId == null || teamId.isBlank() || !teamId.equals(teamId.strip())) {
             throw new IllegalArgumentException("Invalid team ID");
         }
 
@@ -37,7 +37,6 @@ public final class Team {
         this.members = List.copyOf(teamMates);
     }
 
-
     public String getTeamId() {
         return teamId;
     }
@@ -45,7 +44,8 @@ public final class Team {
     public List<Student> getMembers() {
         return members;
     }
-        public boolean hasMember(Student s) {
+
+    public boolean hasMember(Student s) {
         if (s == null) {
             return false;
         }

@@ -248,6 +248,71 @@ public final class Main {
                 && "None".equals(detail.get(0, 1)),
                 "B05 retains six questions and the real answer None");
 
+        // ---- Added C07 checks (Malaika): guide constructor rules and reviewer cases ----
+        ProjectRecord fromSetOf = new ProjectRecord(affan, projectSubmission,
+                Set.of(Contribution.TESTING), 10.0);
+        check(fromSetOf.getContributions().equals(EnumSet.of(Contribution.TESTING)),
+                "Immutable Set.of contribution set accepted");
+        ProjectRecord fullMarks = new ProjectRecord(hafsa, projectSubmission,
+                EnumSet.of(Contribution.COORDINATION), 20.0);
+        check(fullMarks.getPercentage() == 100.0, "Maximum marks accepted (100%)");
+        check(!team.hasMember(null), "hasMember(null) returns false");
+
+        // Team: null/blank/padded ID, null list, null student
+        expectInvalid(() -> new Team(null, List.of(hafsa)), "Null team ID");
+        expectInvalid(() -> new Team("  ", List.of(hafsa)), "Blank team ID");
+        expectInvalid(() -> new Team(" ", List.of(hafsa)), "Unicode-whitespace team ID");
+        expectInvalid(() -> new Team(" C07", List.of(hafsa)), "Padded team ID");
+        expectInvalid(() -> new Team("C07", null), "Null member list");
+        List<Student> withNullStudent = new ArrayList<>();
+        withNullStudent.add(hafsa);
+        withNullStudent.add(null);
+        expectInvalid(() -> new Team("C07", withNullStudent), "Null student in team");
+
+        // Project: title, brief link, faculty and maximum marks
+        expectInvalid(() -> new Project("A3", "CS-352", "2026-Semester-II", SectionName.C,
+                Purpose.BOTH, schedule, null, 20, faculty, briefLink), "Null project title");
+        expectInvalid(() -> new Project("A3", "CS-352", "2026-Semester-II", SectionName.C,
+                Purpose.BOTH, schedule, "  ", 20, faculty, briefLink), "Blank project title");
+        expectInvalid(() -> new Project("A3", "CS-352", "2026-Semester-II", SectionName.C,
+                Purpose.BOTH, schedule, " ", 20, faculty, briefLink), "Unicode-whitespace project title");
+        expectInvalid(() -> new Project("A3", "CS-352", "2026-Semester-II", SectionName.C,
+                Purpose.BOTH, schedule, " Team project", 20, faculty, briefLink), "Padded project title");
+        expectInvalid(() -> new Project("A3", "CS-352", "2026-Semester-II", SectionName.C,
+                Purpose.BOTH, schedule, "Team project", 20, faculty, null), "Null brief link");
+        expectInvalid(() -> new Project("A3", "CS-352", "2026-Semester-II", SectionName.C,
+                Purpose.BOTH, schedule, "Team project", 20, faculty, " "), "Unicode-whitespace brief link");
+        expectInvalid(() -> new Project("A3", "CS-352", "2026-Semester-II", SectionName.C,
+                Purpose.BOTH, schedule, "Team project", 20, null, briefLink), "Null assignedBy");
+        expectInvalid(() -> new Project("A3", "CS-352", "2026-Semester-II", SectionName.C,
+                Purpose.BOTH, schedule, "Team project", 0, faculty, briefLink), "Zero maximum marks");
+        expectInvalid(() -> new Project("A3", "CS-352", "2026-Semester-II", SectionName.C,
+                Purpose.BOTH, schedule, "Team project", -5, faculty, briefLink), "Negative maximum marks");
+        expectInvalid(() -> new Project("A3", "CS-352", "2026-Semester-II", SectionName.C,
+                Purpose.BOTH, schedule, "Team project", Double.NaN, faculty, briefLink), "NaN maximum marks");
+        expectInvalid(() -> new Project("A3", "CS-352", "2026-Semester-II", SectionName.C,
+                Purpose.BOTH, schedule, "Team project", Double.POSITIVE_INFINITY, faculty, briefLink),
+                "Infinite maximum marks");
+
+        // ProjectSubmission: null arguments and blank/padded link
+        expectInvalid(() -> new ProjectSubmission(null, team, submissionLink, submittedAt), "Null project");
+        expectInvalid(() -> new ProjectSubmission(project, null, submissionLink, submittedAt), "Null team");
+        expectInvalid(() -> new ProjectSubmission(project, team, null, submittedAt), "Null submission link");
+        expectInvalid(() -> new ProjectSubmission(project, team, " ", submittedAt),
+                "Unicode-whitespace submission link");
+        expectInvalid(() -> new ProjectSubmission(project, team, " " + submissionLink, submittedAt),
+                "Padded submission link");
+        expectInvalid(() -> new ProjectSubmission(project, team, submissionLink, null), "Null submission time");
+
+        // ProjectRecord: null student/submission and infinite marks
+        expectInvalid(() -> new ProjectRecord(null, projectSubmission,
+                EnumSet.of(Contribution.TESTING), 10.0), "Null student");
+        expectInvalid(() -> new ProjectRecord(hafsa, null,
+                EnumSet.of(Contribution.TESTING), 10.0), "Null submission");
+        expectInvalid(() -> new ProjectRecord(hafsa, projectSubmission,
+                EnumSet.of(Contribution.COORDINATION), Double.POSITIVE_INFINITY), "Infinite marks");
+        // ---- End of added C07 checks ----
+
         System.out.println("ALL C07 SAMPLE CHECKS PASSED");
     }
 }

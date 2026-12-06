@@ -17,7 +17,7 @@ public final class ProjectSubmission {
             throw new IllegalArgumentException("All details are required");
         }
 
-        if (submissionLink.isBlank() || !submissionLink.equals(submissionLink.trim())) {
+        if (submissionLink.isBlank() || !submissionLink.equals(submissionLink.strip())) {
             throw new IllegalArgumentException("Invalid submission link");
         }
 
@@ -33,19 +33,8 @@ public final class ProjectSubmission {
         this.submittedAt = submittedAt;
     }
 
-    public Project getProject() {
-        return project;
-    }
-
-    public Team getTeam() {
-        return team;
-    }
-
-    public String getSubmissionLink() {
-        return submissionLink;
-    }
-
-    public LocalDateTime getSubmittedAt() {
-        return submittedAt;
-    }
+    public Project getProject() { return project; }
+    public Team getTeam() { return team; }
+    public String getSubmissionLink() { return submissionLink; }
+    public LocalDateTime getSubmittedAt() { return submittedAt; }
 }

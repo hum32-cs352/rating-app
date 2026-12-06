@@ -17,7 +17,9 @@ public final class ProjectRecord extends AssessmentRecord {
     public ProjectRecord(Student student, ProjectSubmission submission,Set<Contribution> contributions, Double obtainedMarks) {
         super(student, submission == null ? null : submission.getProject());
 
-
+        if (student == null || submission == null) {
+            throw new IllegalArgumentException("Student and submission are required");
+        }
         Project project = submission.getProject();
 
 
@@ -26,8 +28,13 @@ public final class ProjectRecord extends AssessmentRecord {
         }
                 
 
-        if (contributions == null || contributions.isEmpty() || contributions.contains(null)) {
+        if (contributions == null || contributions.isEmpty()) {
             throw new IllegalArgumentException("Invalid contributions");
+        }
+        for (Contribution c : contributions) {
+            if (c == null) {
+                throw new IllegalArgumentException("Invalid contributions");
+            }
         }
 
 
