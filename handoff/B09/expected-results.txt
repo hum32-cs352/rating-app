@@ -1,0 +1,17 @@
+caseId|operation|fixture|expected
+LOAD_0|LOAD|students-0.csv|COUNT=0
+LOAD_1|LOAD|students-1.csv|COUNT=1
+LOAD_2|LOAD|students-2.csv|COUNT=2
+LOAD_200|LOAD|students-200.csv|COUNT=200
+SAVE_0|SAVE|students-0.csv|MATCH_FIXTURE
+SAVE_1|SAVE|students-1.csv|MATCH_FIXTURE
+SAVE_2|SAVE|students-2.csv|MATCH_FIXTURE
+SAVE_200|SAVE|students-200.csv|MATCH_FIXTURE
+ROUNDTRIP_200|ROUNDTRIP|students-200.csv|COUNT=200
+LOAD_DUPLICATE|LOAD|duplicate-seat.csv|IOException
+LOAD_MALFORMED|LOAD|malformed.csv|IOException
+LOAD_BAD_HEADER|LOAD|wrong-header.csv|IOException
+LOAD_MISSING|LOAD|intentionally-missing.csv|IOException
+LOAD_QUOTED|LOAD|quoted-fields.csv|COUNT=3
+SAVE_QUOTED|SAVE|quoted-fields.csv|MATCH_FIXTURE
+SAVE_INVALID|SAVE_INVALID|students-2.csv|REJECT_UNCHANGED
