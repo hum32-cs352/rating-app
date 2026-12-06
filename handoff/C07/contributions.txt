@@ -1,0 +1,13 @@
+C07 - Team Contributions
+
+Hafsa Basit (hafsa-basit) - Coordinator
+- Team.java, ProjectSubmission.java
+- Created and pushed team/C07, collected all files, ran Main.java, commits and draft PR
+
+Muhammad Affan
+- Project.java, ProjectRecord.java (validation and individual marks)
+
+Malaika Mushtaq
+- Contribution.java
+- Main.java, UML (drawio and PNG), README
+- Independent testing on JDK 17
