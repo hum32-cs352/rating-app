@@ -1,0 +1,100 @@
+B08 – Student Assessment Viewer and CSV/TXT Export
+
+Test Results
+
+Repository: hum32-cs352/rating-app
+Branch: team/B08
+Pull Request: #11
+Issue: #9
+
+1. Final Testing Environment
+
+- Tested commit: "37b20d82eb729baa2bc57db7273ce0e0f2744c16"
+- JDK: Java 17.0.12 LTS
+- OS: Windows
+- Shell: PowerShell
+- Method: Fresh ZIP downloaded from the latest PR commit.
+
+2. Previous Testing – Task 7
+
+Earlier tested commit: "c76d098"
+
+The following issues were identified:
+
+- B08 runner failed because of incorrect source-list path, main class and working directory.
+- README still contained C04 starter information.
+- TXT export overwrote an existing file.
+- Expected "Seat number" heading was not displayed.
+- UTF-8 compilation required the encoding option.
+
+3. Final Independent Retest – Task 8
+
+Test| Result
+B08 manual compilation| PASS
+B08 CSV execution| PASS
+B08 TXT execution| PASS
+B08 "run_report.bat"| PASS
+Root "run.bat"| PASS
+A02 "run_student.bat"| PASS
+B05 "run_demo.bat"| PASS
+C04 "run_assessment.bat"| PASS
+CSV special characters (comma, quotes, line break)| PASS
+TXT overwrite protection| PASS
+I/O failure handling| PARTIAL
+
+Corrections confirmed in latest retest:
+
+- B08 runner paths and main class were corrected.
+- B08 README replaced the old C04 starter information.
+- Expected "Seat number" and "Name" headings appeared.
+- UTF-8 compilation succeeded using "-encoding UTF-8".
+- TXT overwrite protection passed; existing files remained unchanged.
+
+I/O test: The application failed during directory creation before reaching the writer methods. Therefore, writer-level I/O handling remains PARTIAL.
+
+4. AssessmentViewer Checks
+
+Check| Result
+3 × 4 overview| PASS
+Selected activities "[A3, A1]"| PASS
+Reflection detail with six answers| Checked
+4 × 5 growth test| PASS
+Unsupported-record fallback| PASS
+
+The 4 × 5 growth and unsupported-record checks were additionally performed by Amna Rehman using JShell 17.0.21.1. The unsupported record displayed "Unsupported record", and missing cells displayed "Missing".
+
+5. Team Contributions
+
+Amna Rehman – AssessmentViewer and Coordination
+
+- Implemented AssessmentViewer and its required methods.
+- Reused C04 assessment selection and B05 reflection detail.
+- Integrated the team components.
+- Prepared README, "sources.txt" and "run_report.bat".
+- Coordinated the team branch and PR #11.
+
+Areeba Sarki – ReportTable and TXT Export
+
+- Implemented ReportTable and its required methods.
+- Implemented TextReportWriter and its write method.
+- Worked on defensive copies and TXT report output.
+- Contributed to UML and code review.
+
+Mariam Imran – CSV Export and Independent Testing
+
+- Implemented ReportWriter and CsvReportWriter.
+- Worked on UTF-8 CSV output, special-character quoting and null export handling.
+- Independently tested the published team version using JDK 17.
+- Maintained the testing record.
+
+6. Additional Observations
+
+- The tested CSV export contained the overview table; selected-activities and reflection-detail exports were not demonstrated in this retest.
+- Unanswered fields in an existing reflection record appeared as "null".
+- Observed I/O failures displayed exception output.
+
+7. Final Summary
+
+The latest tested version passed compilation, all listed runners, CSV special-character handling, TXT overwrite protection and the documented AssessmentViewer checks.
+
+Final status: PASS for the verified checks; I/O failure handling remains PARTIAL.
