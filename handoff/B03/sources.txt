@@ -1,0 +1,9 @@
+- Collection package classes:
+  - src/collection/Course.java
+  - src/collection/Register.java
+  - src/collection/AttendanceRecord.java
+  - src/collection/AttendanceReader.java
+  - src/collection/RegisterDemo.java
+  - src/collection/AttendanceReaderDemo.java
+- Repository domain package: src/domain (Student, Section, and related domain types)
+- External libraries: Apache POI (poi and poi-ooxml jars for reading .xls and writing .xlsx workbooks)

@@ -1,0 +1,25 @@
+=== RegisterDemo ===
+roster size : 3
+register size : 3
+iterator count: 3
+original size = 3
+Array copy size = 3
+HashSet copy size = 3
+original size after changes = 3
+
+=== AttendanceReaderDemo ===
+PASS: valid
+PASS: duplicate skipped
+PASS: bad rejected
+PASS: empty rejected
+PASS: wrong sheet rejected
+All tests passed!
+test 1 :60.0
+status :FORM_AND_FEE_REQUIRED
+test 2 :75.0
+status :ELIGIBLE
+test 3 :null
+status :INCOMPLETE
+test 4 :75.0
+status :ELIGIBLE
+Attendance tests completed

@@ -1,0 +1,33 @@
+@echo off
+setlocal
+rem Run from anywhere: this script moves to the project root.
+cd /d "%~dp0..\.."
+
+if not exist handoff\B03\lib\poi-5.2.5.jar (
+  call handoff\B03\setup_poi.bat
+  if errorlevel 1 goto :fail
+)
+
+if exist out\b03 rmdir /s /q out\b03
+mkdir out\b03
+
+echo === Compiling ===
+javac --release 17 -encoding UTF-8 -cp "handoff\B03\lib\*" -sourcepath src -d out\b03 @handoff\B03\sources.txt
+if errorlevel 1 goto :fail
+
+echo === RegisterDemo ===
+java -cp "out\b03;handoff\B03\lib\*" collection.RegisterDemo
+if errorlevel 1 goto :fail
+
+echo === AttendanceReaderDemo ===
+java -cp "out\b03;handoff\B03\lib\*" collection.AttendanceReaderDemo
+if errorlevel 1 goto :fail
+
+echo.
+echo ALL B03 DEMOS PASSED
+exit /b 0
+
+:fail
+echo.
+echo B03 DEMO FAILED
+exit /b 1
