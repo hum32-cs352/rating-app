@@ -3,10 +3,13 @@ package pilot.b08.report;
 import java.util.ArrayList;
 import java.util.List;
 
-import domain.reflection.ReflectionQuestion;
-import domain.reflection.SelfReflection;
+import domain.reflection.ReflectionMatrixView;
+import domain.reflection.StudentPortfolio;
+import pilot.c04.assessment.Assessment;
+import pilot.c04.assessment.Reflection;
 import pilot.c04.assessment.AssessmentMatrix;
 import pilot.c04.assessment.AssessmentRecord;
+import pilot.c04.assessment.AssessmentView;
 import pilot.c04.assessment.ReflectionRecord;
 
 public class AssessmentViewer {
@@ -25,24 +28,25 @@ public class AssessmentViewer {
     public ReportTable allActivities() {
 
     List<String> activityIds = assessmentMatrix.getColumnIds();
-    
+
     String[] headings = new String[activityIds.size() + 2];
 
     headings[0] = "Seat number";
-    headings[1] =  "Name";
+    headings[1] = "Name";
 
     for (int c = 0; c < activityIds.size(); c++) {
-        headings[c + 2] = activityIds.get(c);
+        Assessment activity = assessmentMatrix.getAssessment(c);
+
+        headings[c + 2] = activity.getId()
+                + " - " + activity.getName();
     }
 
     String[][] rows = new String[assessmentMatrix.rows()][headings.length];
 
     for (int r = 0; r < assessmentMatrix.rows(); r++) {
 
-        rows[r][0] = 
-        assessmentMatrix.getStudent(r).getSeatNo();
-        rows[r][1] = 
-        assessmentMatrix.getStudent(r).getName(); 
+        rows[r][0] = assessmentMatrix.getStudent(r).getSeatNo();
+        rows[r][1] = assessmentMatrix.getStudent(r).getName();
 
         for (int c = 0; c < activityIds.size(); c++) {
 
@@ -58,7 +62,6 @@ public class AssessmentViewer {
 
     return new ReportTable(headings, rows);
 }
-
 private String formatRecord(AssessmentRecord record) {
 
     for (RecordFormatter formatter : formatters) {
@@ -72,40 +75,31 @@ private String formatRecord(AssessmentRecord record) {
 }
 public ReportTable selectedActivities(List<String> activityIds) {
 
-    if (activityIds == null) {
-        throw new IllegalArgumentException("Activity IDs are required");
-    }
+    AssessmentView view = new AssessmentView(
+            assessmentMatrix, activityIds);
 
-    
+    String[] headings = new String[view.cols() + 2];
 
-    String[] headings = new String[activityIds.size() + 2];
     headings[0] = "Seat number";
     headings[1] = "Name";
 
-    for (int c = 0; c < activityIds.size(); c++) {
+    for (int c = 0; c < view.cols(); c++) {
+        Assessment activity = view.getAssessment(c);
 
-        if (!assessmentMatrix.getColumnIds().contains(activityIds.get(c))) {
-            throw new IllegalArgumentException("Unknown activity ID: " + activityIds.get(c));
-        }
-
-        headings[c + 2] = activityIds.get(c);
+        headings[c + 2] = activity.getId()
+                + " - " + activity.getName();
     }
 
-    String[][] rows = new String[assessmentMatrix.rows()][headings.length];
+    String[][] rows = new String[view.rows()][headings.length];
 
-    for (int r = 0; r < assessmentMatrix.rows(); r++) {
+    for (int r = 0; r < view.rows(); r++) {
 
-        rows[r][0] = 
-        assessmentMatrix.getStudent(r).getSeatNo();
-        rows[r][1] = 
-        assessmentMatrix.getStudent(r).getName();
+        rows[r][0] = view.getStudent(r).getSeatNo();
+        rows[r][1] = view.getStudent(r).getName();
 
-        for (int c = 0; c < activityIds.size(); c++) {
+        for (int c = 0; c < view.cols(); c++) {
 
-            int matrixColumn = assessmentMatrix.getColumnIds()
-                    .indexOf(activityIds.get(c));
-
-            AssessmentRecord record = assessmentMatrix.get(r, matrixColumn);
+            AssessmentRecord record = view.get(r, c);
 
             if (record == null) {
                 rows[r][c + 2] = "Missing";
@@ -116,54 +110,84 @@ public ReportTable selectedActivities(List<String> activityIds) {
     }
 
     return new ReportTable(headings, rows);
-}
+}  
 public ReportTable reflectionAnswers(String activityId) {
 
-    if (!assessmentMatrix.getColumnIds().contains(activityId)) {
-        throw new IllegalArgumentException("Unknown activity ID: " + activityId);
+    if (activityId == null) {
+        throw new IllegalArgumentException("Activity ID is required");
     }
 
     int column = assessmentMatrix.getColumnIds().indexOf(activityId);
 
-    ReflectionQuestion[] questions = ReflectionQuestion.values();
-
-    String[] headings = new String[questions.length + 3];
-    headings[0] = "Seat number";
-    headings[1] = "Name";
-
-    for (int i = 0; i < questions.length; i++) {
-        headings[i + 2] = questions[i].getLabel();
+    if (column < 0) {
+        throw new IllegalArgumentException("Unknown activity ID: " + activityId);
     }
 
-    headings[headings.length - 1] = "Remarks";
+    Assessment activity = assessmentMatrix.getAssessment(column);
 
-    String[][] rows = new String[assessmentMatrix.rows()][headings.length];
+    if (!(activity instanceof Reflection)) {
+        throw new IllegalArgumentException(
+                "Activity is not a Reflection: " + activityId);
+    }
+
+    List<String> seatNos = new ArrayList<>();
+    List<StudentPortfolio> portfolios = new ArrayList<>();
 
     for (int r = 0; r < assessmentMatrix.rows(); r++) {
 
-        rows[r][0] = 
-        assessmentMatrix.getStudent(r).getSeatNo();
-        rows[r][1] = 
-        assessmentMatrix.getStudent(r).getName();
+        seatNos.add(assessmentMatrix.getStudent(r).getSeatNo());
 
         AssessmentRecord record = assessmentMatrix.get(r, column);
 
         if (record instanceof ReflectionRecord) {
-
             ReflectionRecord reflectionRecord = (ReflectionRecord) record;
+            portfolios.add(reflectionRecord.getPortfolio());
 
-            SelfReflection reflection =
-                    reflectionRecord.getPortfolio().getReflection();
+        } else if (record != null) {
+            throw new IllegalArgumentException(
+                    "Invalid record for Reflection activity");
+        }
+    }
 
-            for (int i = 0; i < questions.length; i++) {
-                rows[r][i + 2] = reflection.getAnswer(questions[i]);
-            }
+    ReflectionMatrixView view = new ReflectionMatrixView(
+            assessmentMatrix.getCourseCode(),
+            assessmentMatrix.getSemester(),
+            seatNos,
+            portfolios);
 
-            rows[r][headings.length - 1] = reflection.getRemarks();
+    List<String> questionLabels = view.getColumnIds();
 
-        } else {
-            for (int i = 2; i < headings.length; i++) {
-                rows[r][i] = "Missing";
+    String[] headings = new String[view.cols() + 3];
+
+    headings[0] = "Seat number";
+    headings[1] = "Name";
+
+    for (int c = 0; c < view.cols(); c++) {
+        headings[c + 2] = questionLabels.get(c);
+    }
+
+    headings[headings.length - 1] = "Remarks";
+
+    String[][] rows = new String[view.rows()][headings.length];
+
+    for (int r = 0; r < view.rows(); r++) {
+
+        rows[r][0] = assessmentMatrix.getStudent(r).getSeatNo();
+        rows[r][1] = assessmentMatrix.getStudent(r).getName();
+
+        for (int c = 0; c < view.cols(); c++) {
+            rows[r][c + 2] = view.get(r, c);
+        }
+
+        AssessmentRecord record = assessmentMatrix.get(r, column);
+
+        if (record instanceof ReflectionRecord) {
+            StudentPortfolio portfolio =
+                    ((ReflectionRecord) record).getPortfolio();
+
+            if (portfolio.getReflection() != null) {
+                rows[r][headings.length - 1] =
+                        portfolio.getReflection().getRemarks();
             }
         }
     }
