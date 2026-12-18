@@ -1,0 +1,27 @@
+B08 contributions - Team B08
+
+Student Assessment Viewer and CSV/TXT Export — Issue #9, PR #11, branch team/B08
+
+Amna Rehman (coordinator and publisher)
+
+- AssessmentViewer.java (student assessment viewer and formatter registration)
+- Collected and integrated the team's B08 files
+- Prepared sources.txt and run_report.bat
+- Updated README.md and prepared the B08 handoff files
+- Tested Java 17 compilation and CSV/TXT execution
+- Corrected the report runner paths and Main class after review feedback
+- Maintained the team's Pull Request #11
+
+Areeba Sarki
+
+- ReportTable.java (assessment report table)
+- TextReportWriter.java (TXT export)
+- Reviewed public methods, UML diagram and code
+- Reviewed file paths and identified incorrect paths in the B08 report runner
+
+Mariam Imran
+
+- CsvReportWriter.java (CSV export)
+- Independently tested the published B08 submission using JDK 17 and a fresh ZIP extraction
+- Tested manual compilation, CSV/TXT execution and the B08 report runner
+- Prepared the independent Task 7 testing report
