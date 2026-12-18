@@ -39,3 +39,16 @@ src\pilot\c04\assessment\ReflectionCheck.java
 src\pilot\c04\assessment\ReflectionRecord.java
 src\pilot\c04\assessment\Schedule.java
 src\pilot\c04\assessment\ScheduleCheck.java
+src/pilot/b08/report/ReportTableTest.java
+src/pilot/b08/report/ReportWriterTest.java
+src/pilot/b08/report/AssessmentViewerValidationCheck.java
+src/pilot/b08/report/MidtermRecordFormatter.java
+src/pilot/b08/report/ProjectRecordFormatter.java
+src/domain/midterm/Mid.java
+src/domain/midterm/MidtermRecord.java
+src/domain/project/Contribution.java
+src/domain/project/Project.java
+src/domain/project/ProjectRecord.java
+src/domain/project/ProjectSubmission.java
+src/domain/project/Team.java
+src/pilot/b08/report/IntegratedReportDemo.java

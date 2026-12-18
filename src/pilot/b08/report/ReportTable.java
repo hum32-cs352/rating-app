@@ -2,10 +2,28 @@ package pilot.b08.report;
 
 public final class ReportTable {
 
-    private String[] headings;
-    private String[][] rows;
+    private final String[] headings;
+    private final String[][] rows;
 
     public ReportTable(String[] headings, String[][] rows) {
+
+        if (headings == null || rows == null) {
+            throw new IllegalArgumentException(
+                    "Headings and rows cannot be null");
+        }
+
+        if (headings.length == 0) {
+            throw new IllegalArgumentException(
+                    "Headings cannot be empty");
+        }
+
+        for (String[] row : rows) {
+            if (row == null || row.length != headings.length) {
+                throw new IllegalArgumentException(
+                        "Every row must match the number of headings");
+            }
+        }
+
         this.headings = copyHeadings(headings);
         this.rows = copyRows(rows);
     }
@@ -26,7 +44,7 @@ public final class ReportTable {
             if (i > 0) {
                 sb.append(" | ");
             }
-            sb.append(headings[i]);
+            sb.append(headings[i] == null ? "—" : headings[i]);
         }
 
         sb.append(System.lineSeparator());
@@ -37,7 +55,7 @@ public final class ReportTable {
                 if (i > 0) {
                     sb.append(" | ");
                 }
-                sb.append(row[i]);
+                sb.append(row[i] == null ? "—" : row[i]);
             }
             sb.append(System.lineSeparator());
         }
@@ -46,28 +64,16 @@ public final class ReportTable {
     }
 
     private static String[] copyHeadings(String[] source) {
-        if (source == null) {
-            return null;
-        }
-
         return source.clone();
     }
 
     private static String[][] copyRows(String[][] source) {
-        if (source == null) {
-            return null;
-        }
-
         String[][] copy = new String[source.length][];
 
         for (int i = 0; i < source.length; i++) {
-            if (source[i] != null) {
-                copy[i] = source[i].clone();
-            }
+            copy[i] = source[i].clone();
         }
 
         return copy;
     }
 }
-    
-

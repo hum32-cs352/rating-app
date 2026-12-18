@@ -98,3 +98,75 @@ Mariam Imran – CSV Export and Independent Testing
 The latest tested version passed compilation, all listed runners, CSV special-character handling, TXT overwrite protection and the documented AssessmentViewer checks.
 
 Final status: PASS for the verified checks; I/O failure handling remains PARTIAL.
+
+==================================================
+8. B02 INTEGRATION VERIFICATION - 18 DECEMBER 2026
+==================================================
+
+Repository: hum32-cs352/rating-app
+Branch: team/B02-viewer
+Issue: #16
+Environment: Windows PowerShell, JDK 17.0.12
+Command: .\handoff\B08\run_report.bat
+
+A. Compilation
+
+Java 17 compilation: PASS
+
+B. ReportTable Tests
+
+- Valid headings and rows: PASS
+- Constructor defensive copies: PASS
+- Getter defensive copies: PASS
+- Null cell TXT representation: PASS
+- Invalid table dimensions and null arguments: PASS
+
+C. Report Writer Tests
+
+- CSV null cells represented as empty fields: PASS
+- TXT null cells represented as em dash: PASS
+- CSV comma quoting: PASS
+- CSV double-quote escaping: PASS
+- CSV line-break quoting: PASS
+- CSV overwrite protection: PASS
+- TXT overwrite protection: PASS
+- Writer I/O failure propagation: PASS
+- Preservation of "None": PASS
+
+D. AssessmentViewer Validation
+
+- Null AssessmentMatrix: PASS
+- Null formatter: PASS
+- Null selection list: PASS
+- Empty selection: PASS
+- Duplicate activity IDs: PASS
+- Unknown activity ID: PASS
+- Null activity ID: PASS
+
+Total: 7/7
+
+E. Integrated Export Verification
+
+- Overview CSV and TXT content: PASS
+- Selected activities [A3, A1] CSV and TXT content: PASS
+- A1 reflection details CSV and TXT content: PASS
+
+Total: Six export files verified.
+
+F. Main Demonstration
+
+- Assessment overview: PASS
+- Selected activity order [A3, A1]: PASS
+- Six reflection questions: PASS
+- C06 midterm marks, percentage and rating: PASS
+- C07 project marks and pending marking: PASS
+- Zero marks preserved: PASS
+- Overview CSV export: PASS
+
+G. Final B02 Runner Result
+
+ALL B08 CHECKS PASSED
+
+Note:
+The original Team B08 independent testing record above is retained.
+This section records additional B02 integration work and verification.

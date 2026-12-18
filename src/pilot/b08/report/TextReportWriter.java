@@ -1,3 +1,4 @@
+
 package pilot.b08.report;
 
 import java.io.IOException;
@@ -15,11 +16,16 @@ public final class TextReportWriter implements ReportWriter {
     public void write(Path destination, ReportTable report)
             throws IOException {
 
+        if (destination == null || report == null) {
+            throw new IOException("Destination and report are required");
+        }
+
         Files.writeString(
                 destination,
                 report.toText(),
                 StandardCharsets.UTF_8,
-                StandardOpenOption.CREATE_NEW
+                StandardOpenOption.CREATE_NEW,
+                StandardOpenOption.WRITE
         );
     }
 }
