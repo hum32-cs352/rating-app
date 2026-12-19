@@ -170,3 +170,28 @@ ALL B08 CHECKS PASSED
 Note:
 The original Team B08 independent testing record above is retained.
 This section records additional B02 integration work and verification.
+
+## 9. Independent Testing — Laksh Kumar
+
+Environment: Fresh clone of hum32-cs352/rating-app
+Branch: team/B02-viewer
+Java: 17
+
+Results:
+- Java 17 verification: PASS
+- Git verification: PASS
+- B08 compilation: PASS
+- ReportTable tests: ALL PASSED
+- ReportWriter tests: ALL PASSED
+- AssessmentViewer validation: 7/7 PASSED
+- Integrated export demo: ALL SIX EXPORTS VERIFIED
+- overview.csv and overview.txt: VERIFIED
+- selected.csv and selected.txt: VERIFIED
+- reflection.csv and reflection.txt: VERIFIED
+- Git status: CLEAN
+
+Overall Result: PASS
+
+Tester: Laksh Kumar
+
+Independent B08 testing completed successfully using a fresh clone. No code changes or pushes were made by the tester.
