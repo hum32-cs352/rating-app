@@ -1,4 +1,3 @@
-﻿
 package pilot.b08.report;
 
 import java.util.Arrays;
@@ -148,21 +147,27 @@ public class AssessmentViewerValidationCheck {
                 unavailableFound);
 
         ReportTable reflection =
-        viewer.reflectionAnswers("A1");
+                viewer.reflectionAnswers("A1");
 
-boolean nullAnswerFound = false;
+        boolean nullAnswerFound = false;
 
-for (String[] row : reflection.getRows()) {
-    for (int c = 2; c < row.length; c++) {
-        if (row[c] == null) {
-            nullAnswerFound = true;
+        for (String[] row : reflection.getRows()) {
+            for (int c = 2; c < row.length; c++) {
+                if (row[c] == null) {
+                    nullAnswerFound = true;
+                }
+            }
         }
-    }
-}
 
-check("Null reflection answers are preserved",
-        nullAnswerFound);
+        check("Null reflection answers are preserved",
+                nullAnswerFound);
 
         System.out.println("\nPassed: " + passed + "/" + total);
+
+        if (passed != total) {
+            throw new AssertionError(
+                    "AssessmentViewer validation failed: "
+                    + passed + "/" + total);
+        }
     }
 }
