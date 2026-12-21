@@ -57,7 +57,9 @@ public class AssessmentViewer {
             for (int c = 0; c < activityIds.size(); c++) {
                 AssessmentRecord record = assessmentMatrix.get(r, c);
 
-                rows[r][c + 2] = record == null ? "Missing" : formatRecord(record);
+                rows[r][c + 2] = record == null
+                        ? "Missing"
+                        : formatRecord(record);
             }
         }
 
@@ -67,20 +69,28 @@ public class AssessmentViewer {
     private String formatRecord(AssessmentRecord record) {
         for (RecordFormatter formatter : formatters) {
             if (formatter.supports(record)) {
-                return formatter.format(record);
+                String result = formatter.format(record);
+
+                if (result == null || result.isBlank()) {
+                    throw new IllegalStateException(
+                            "Formatter returned null or blank output");
+                }
+
+                return result;
             }
         }
 
-        return "Unsupported record";
+        return "Display format unavailable";
     }
 
     public ReportTable selectedActivities(List<String> activityIds) {
-        if (activityIds == null || activityIds.isEmpty()) {
+        if (activityIds == null) {
             throw new IllegalArgumentException(
-                    "At least one activity must be selected");
+                    "Activity selection cannot be null");
         }
 
-        AssessmentView view = new AssessmentView(assessmentMatrix, activityIds);
+        AssessmentView view = new AssessmentView(
+                assessmentMatrix, activityIds);
 
         String[] headings = new String[view.cols() + 2];
         headings[0] = "Seat number";
@@ -100,7 +110,9 @@ public class AssessmentViewer {
             for (int c = 0; c < view.cols(); c++) {
                 AssessmentRecord record = view.get(r, c);
 
-                rows[r][c + 2] = record == null ? "Missing" : formatRecord(record);
+                rows[r][c + 2] = record == null
+                        ? "Missing"
+                        : formatRecord(record);
             }
         }
 
@@ -138,9 +150,11 @@ public class AssessmentViewer {
             AssessmentRecord record = assessmentMatrix.get(r, column);
 
             if (record instanceof ReflectionRecord) {
-                ReflectionRecord reflectionRecord = (ReflectionRecord) record;
+                ReflectionRecord reflectionRecord =
+                        (ReflectionRecord) record;
 
-                StudentPortfolio portfolio = reflectionRecord.getPortfolio();
+                StudentPortfolio portfolio =
+                        reflectionRecord.getPortfolio();
 
                 if (portfolio != null) {
                     if (!seatNo.equals(portfolio.getSeatNo())) {
@@ -184,11 +198,7 @@ public class AssessmentViewer {
             rows[r][1] = assessmentMatrix.getStudent(r).getName();
 
             for (int c = 0; c < view.cols(); c++) {
-                String answer = view.get(r, c);
-
-                rows[r][c + 2] = (answer == null || answer.trim().isEmpty())
-                        ? "Missing"
-                        : answer;
+                rows[r][c + 2] = view.get(r, c);
             }
         }
 

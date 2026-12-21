@@ -1,3 +1,4 @@
+
 package pilot.b08.report;
 
 public final class ReportTable {
@@ -15,6 +16,13 @@ public final class ReportTable {
         if (headings.length == 0) {
             throw new IllegalArgumentException(
                     "Headings cannot be empty");
+        }
+
+        for (String heading : headings) {
+            if (heading == null || heading.isBlank()) {
+                throw new IllegalArgumentException(
+                        "Headings cannot be null or blank");
+            }
         }
 
         for (String[] row : rows) {
@@ -37,26 +45,33 @@ public final class ReportTable {
     }
 
     public String toText() {
+
         StringBuilder sb = new StringBuilder();
 
         // Headings
         for (int i = 0; i < headings.length; i++) {
+
             if (i > 0) {
                 sb.append(" | ");
             }
-            sb.append(headings[i] == null ? "—" : headings[i]);
+
+            sb.append(headings[i]);
         }
 
         sb.append(System.lineSeparator());
 
         // Rows
         for (String[] row : rows) {
+
             for (int i = 0; i < row.length; i++) {
+
                 if (i > 0) {
                     sb.append(" | ");
                 }
-                sb.append(row[i] == null ? "—" : row[i]);
+
+                sb.append(row[i] == null ? "\u2014" : row[i]);
             }
+
             sb.append(System.lineSeparator());
         }
 
@@ -68,6 +83,7 @@ public final class ReportTable {
     }
 
     private static String[][] copyRows(String[][] source) {
+
         String[][] copy = new String[source.length][];
 
         for (int i = 0; i < source.length; i++) {

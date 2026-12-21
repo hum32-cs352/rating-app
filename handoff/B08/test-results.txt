@@ -1,23 +1,23 @@
-B08 – Student Assessment Viewer and CSV/TXT Export
+﻿# B08 â€“ Student Assessment Viewer and CSV/TXT Export
 
-Test Results
+# Test Results
 
 Repository: hum32-cs352/rating-app
 Branch: team/B08
 Pull Request: #11
 Issue: #9
 
-1. Final Testing Environment
+## 1. Final Testing Environment
 
-- Tested commit: "37b20d82eb729baa2bc57db7273ce0e0f2744c16"
+- Tested commit: `37b20d82eb729baa2bc57db7273ce0e0f2744c16`
 - JDK: Java 17.0.12 LTS
 - OS: Windows
 - Shell: PowerShell
 - Method: Fresh ZIP downloaded from the latest PR commit.
 
-2. Previous Testing – Task 7
+## 2. Previous Testing â€“ Task 7
 
-Earlier tested commit: "c76d098"
+Earlier tested commit: `c76d098`
 
 The following issues were identified:
 
@@ -27,171 +27,150 @@ The following issues were identified:
 - Expected "Seat number" heading was not displayed.
 - UTF-8 compilation required the encoding option.
 
-3. Final Independent Retest – Task 8
+## 3. Final Independent Retest â€“ Task 8
 
-Test| Result
-B08 manual compilation| PASS
-B08 CSV execution| PASS
-B08 TXT execution| PASS
-B08 "run_report.bat"| PASS
-Root "run.bat"| PASS
-A02 "run_student.bat"| PASS
-B05 "run_demo.bat"| PASS
-C04 "run_assessment.bat"| PASS
-CSV special characters (comma, quotes, line break)| PASS
-TXT overwrite protection| PASS
-I/O failure handling| PARTIAL
+| Test | Result |
+|---|---|
+| B08 manual compilation | PASS |
+| B08 CSV execution | PASS |
+| B08 TXT execution | PASS |
+| B08 `run_report.bat` | PASS |
+| Root `run.bat` | PASS |
+| A02 `run_student.bat` | PASS |
+| B05 `run_demo.bat` | PASS |
+| C04 `run_assessment.bat` | PASS |
+| CSV special characters (comma, quotes, line break) | PASS |
+| TXT overwrite protection | PASS |
+| I/O failure handling | PARTIAL |
 
 Corrections confirmed in latest retest:
 
 - B08 runner paths and main class were corrected.
 - B08 README replaced the old C04 starter information.
 - Expected "Seat number" and "Name" headings appeared.
-- UTF-8 compilation succeeded using "-encoding UTF-8".
+- UTF-8 compilation succeeded using `-encoding UTF-8`.
 - TXT overwrite protection passed; existing files remained unchanged.
 
 I/O test: The application failed during directory creation before reaching the writer methods. Therefore, writer-level I/O handling remains PARTIAL.
 
-4. AssessmentViewer Checks
+## 4. AssessmentViewer Checks
 
-Check| Result
-3 × 4 overview| PASS
-Selected activities "[A3, A1]"| PASS
-Reflection detail with six answers| Checked
-4 × 5 growth test| PASS
-Unsupported-record fallback| PASS
+| Check | Result |
+|---|---|
+| 3 Ã— 4 overview | PASS |
+| Selected activities `[A3, A1]` | PASS |
+| Reflection detail with six answers | Checked |
+| 4 Ã— 5 growth test | PASS |
+| Unsupported-record fallback | PASS |
 
-The 4 × 5 growth and unsupported-record checks were additionally performed by Amna Rehman using JShell 17.0.21.1. The unsupported record displayed "Unsupported record", and missing cells displayed "Missing".
+The 4 Ã— 5 growth and unsupported-record checks were additionally performed by Amna Rehman using JShell 17.0.21.1. The unsupported record displayed "Unsupported record", and missing cells displayed "Missing".
 
-5. Team Contributions
+## 5. Team Contributions
 
-Amna Rehman – AssessmentViewer and Coordination
+### Amna Rehman â€“ AssessmentViewer and Coordination
 
 - Implemented AssessmentViewer and its required methods.
 - Reused C04 assessment selection and B05 reflection detail.
 - Integrated the team components.
-- Prepared README, "sources.txt" and "run_report.bat".
+- Prepared README, `sources.txt` and `run_report.bat`.
 - Coordinated the team branch and PR #11.
 
-Areeba Sarki – ReportTable and TXT Export
+### Areeba Sarki â€“ ReportTable and TXT Export
 
 - Implemented ReportTable and its required methods.
 - Implemented TextReportWriter and its write method.
 - Worked on defensive copies and TXT report output.
 - Contributed to UML and code review.
 
-Mariam Imran – CSV Export and Independent Testing
+### Mariam Imran â€“ CSV Export and Independent Testing
 
 - Implemented ReportWriter and CsvReportWriter.
 - Worked on UTF-8 CSV output, special-character quoting and null export handling.
 - Independently tested the published team version using JDK 17.
 - Maintained the testing record.
 
-6. Additional Observations
+## 6. Additional Observations
 
 - The tested CSV export contained the overview table; selected-activities and reflection-detail exports were not demonstrated in this retest.
 - Unanswered fields in an existing reflection record appeared as "null".
 - Observed I/O failures displayed exception output.
 
-7. Final Summary
+## 7. Final Summary
 
 The latest tested version passed compilation, all listed runners, CSV special-character handling, TXT overwrite protection and the documented AssessmentViewer checks.
 
 Final status: PASS for the verified checks; I/O failure handling remains PARTIAL.
 
-==================================================
-8. B02 INTEGRATION VERIFICATION - 18 DECEMBER 2026
-==================================================
+---
+
+## 8. B02 INTEGRATION VERIFICATION â€“ 21 DECEMBER 2026
 
 Repository: hum32-cs352/rating-app
 Branch: team/B02-viewer
 Issue: #16
 Environment: Windows PowerShell, JDK 17.0.12
-Command: .\handoff\B08\run_report.bat
+Command: `.\handoff\B08\run_report.bat`
 
-A. Compilation
+### A. Compilation
 
-Java 17 compilation: PASS
+- Java 17 compilation: PASS
 
-B. ReportTable Tests
+### B. ReportTable Tests
 
 - Valid headings and rows: PASS
+- Null headings and rows rejected: PASS
+- Empty headings rejected: PASS
+- Null and blank heading elements rejected: PASS
+- Invalid row dimensions rejected: PASS
 - Constructor defensive copies: PASS
 - Getter defensive copies: PASS
-- Null cell TXT representation: PASS
-- Invalid table dimensions and null arguments: PASS
+- Null cell representation: PASS
 
-C. Report Writer Tests
+**Actual result: 15/15 PASSED**
+
+### C. Report Writer Tests
 
 - CSV null cells represented as empty fields: PASS
 - TXT null cells represented as em dash: PASS
 - CSV comma quoting: PASS
 - CSV double-quote escaping: PASS
-- CSV line-break quoting: PASS
-- CSV overwrite protection: PASS
-- TXT overwrite protection: PASS
+- CSV newline and tab quoting: PASS
+- TXT pipe, tab, newline and carriage-return escaping: PASS
+- TXT backslash escaping: PASS
+- CSV and TXT overwrite protection: PASS
+- Null arguments rejected using IllegalArgumentException: PASS
 - Writer I/O failure propagation: PASS
 - Preservation of "None": PASS
 
-D. AssessmentViewer Validation
+**Actual result: 23/23 PASSED**
 
-- Null AssessmentMatrix: PASS
-- Null formatter: PASS
-- Null selection list: PASS
-- Empty selection: PASS
-- Duplicate activity IDs: PASS
-- Unknown activity ID: PASS
-- Null activity ID: PASS
+### D. AssessmentViewer Validation
 
-Total: 7/7
+- Null AssessmentMatrix rejected: PASS
+- Null formatter rejected: PASS
+- Null selection rejected: PASS
+- Empty selection allowed: PASS
+- Duplicate activity IDs rejected: PASS
+- Unknown activity ID rejected: PASS
+- Null activity ID rejected: PASS
+- Null formatter output rejected using IllegalStateException: PASS
+- Blank formatter output rejected using IllegalStateException: PASS
+- Unsupported record displays "Display format unavailable": PASS
+- Null reflection answers preserved: PASS
 
-E. Integrated Export Verification
+**Actual result: 11/11 PASSED**
 
-- Overview CSV and TXT content: PASS
-- Selected activities [A3, A1] CSV and TXT content: PASS
-- A1 reflection details CSV and TXT content: PASS
+### E. Integrated Export Verification
 
-Total: Six export files verified.
+- Overview CSV and TXT contents: PASS
+- Selected activities `[A3, A1]` CSV and TXT contents: PASS
+- A1 reflection details CSV and TXT contents: PASS
 
-F. Main Demonstration
+**Actual result: All six export files verified.**
+
+### F. Main Demonstration
 
 - Assessment overview: PASS
-- Selected activity order [A3, A1]: PASS
+- Selected activity order `[A3, A1]`: PASS
 - Six reflection questions: PASS
-- C06 midterm marks, percentage and rating: PASS
-- C07 project marks and pending marking: PASS
-- Zero marks preserved: PASS
-- Overview CSV export: PASS
-
-G. Final B02 Runner Result
-
-ALL B08 CHECKS PASSED
-
-Note:
-The original Team B08 independent testing record above is retained.
-This section records additional B02 integration work and verification.
-
-## 9. Independent Testing — Laksh Kumar
-
-Environment: Fresh clone of hum32-cs352/rating-app
-Branch: team/B02-viewer
-Java: 17
-
-Results:
-- Java 17 verification: PASS
-- Git verification: PASS
-- B08 compilation: PASS
-- ReportTable tests: ALL PASSED
-- ReportWriter tests: ALL PASSED
-- AssessmentViewer validation: 7/7 PASSED
-- Integrated export demo: ALL SIX EXPORTS VERIFIED
-- overview.csv and overview.txt: VERIFIED
-- selected.csv and selected.txt: VERIFIED
-- reflection.csv and reflection.txt: VERIFIED
-- Git status: CLEAN
-
-Overall Result: PASS
-
-Tester: Laksh Kumar
-
-Independent B08 testing completed successfully using a fresh clone. No code changes or pushes were made by the tester.
+- C06 midterm marks, percentage and rating

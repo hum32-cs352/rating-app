@@ -1,11 +1,13 @@
+
 package pilot.b08.report;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
 public final class ReportWriterTest {
+
+    private static int passed = 0;
 
     public static void main(String[] args) throws Exception {
 
@@ -14,18 +16,21 @@ public final class ReportWriterTest {
         testCsvNullCell(folder);
         testTxtNullCell(folder);
         testCsvSpecialCharacters(folder);
+        testTxtSpecialCharacters(folder);
         testOverwriteProtection(folder);
         testNullArguments();
         testIoFailure(folder);
         testNoneValue(folder);
 
+        System.out.println("\nPassed: " + passed + "/23");
         System.out.println("ALL ReportWriter tests PASSED");
     }
 
     private static void testCsvNullCell(Path folder) throws Exception {
-        ReportTable table = sampleTable();
 
+        ReportTable table = sampleTable();
         Path file = folder.resolve("null-cell.csv");
+
         new CsvReportWriter().write(file, table);
 
         String content = Files.readString(file);
@@ -35,14 +40,15 @@ public final class ReportWriterTest {
     }
 
     private static void testTxtNullCell(Path folder) throws Exception {
-        ReportTable table = sampleTable();
 
+        ReportTable table = sampleTable();
         Path file = folder.resolve("null-cell.txt");
+
         new TextReportWriter().write(file, table);
 
         String content = Files.readString(file);
 
-        check(content.contains("Ali | —"),
+        check(content.contains("Ali | \u2014"),
                 "TXT null cell should display em dash");
     }
 
@@ -54,11 +60,13 @@ public final class ReportWriterTest {
                 new String[][]{
                     {"Ali, Ahmed"},
                     {"He said \"Hello\""},
-                    {"First line\nSecond line"}
+                    {"First line\nSecond line"},
+                    {"Ali\tAhmed"}
                 }
         );
 
         Path file = folder.resolve("special.csv");
+
         new CsvReportWriter().write(file, table);
 
         String content = Files.readString(file);
@@ -71,6 +79,45 @@ public final class ReportWriterTest {
 
         check(content.contains("\"First line\nSecond line\""),
                 "CSV line break quoting");
+
+        check(content.contains("\"Ali\tAhmed\""),
+                "CSV tab quoting");
+    }
+
+    private static void testTxtSpecialCharacters(Path folder)
+            throws Exception {
+
+        ReportTable table = new ReportTable(
+                new String[]{"Name"},
+                new String[][]{
+                    {"Ali|Ahmed"},
+                    {"Ali\tAhmed"},
+                    {"First line\nSecond line"},
+                    {"Ali\rAhmed"},
+                    {"Ali\\Ahmed"}
+                }
+        );
+
+        Path file = folder.resolve("special.txt");
+
+        new TextReportWriter().write(file, table);
+
+        String content = Files.readString(file);
+
+        check(content.contains("Ali\\|Ahmed"),
+                "TXT separator escaping");
+
+        check(content.contains("Ali\\tAhmed"),
+                "TXT tab escaping");
+
+        check(content.contains("First line\\nSecond line"),
+                "TXT newline escaping");
+
+        check(content.contains("Ali\\rAhmed"),
+                "TXT carriage return escaping");
+
+        check(content.contains("Ali\\\\Ahmed"),
+                "TXT backslash escaping");
     }
 
     private static void testOverwriteProtection(Path folder)
@@ -84,32 +131,36 @@ public final class ReportWriterTest {
 
         expectIOException(() ->
                 new CsvReportWriter().write(csv, sampleTable()));
+        check(true, "CSV overwrite protection");
 
         expectIOException(() ->
                 new TextReportWriter().write(txt, sampleTable()));
+        check(true, "TXT overwrite protection");
 
         check(Files.readString(csv).equals("Original CSV"),
-                "CSV overwrite protection");
+                "CSV existing content preserved");
 
         check(Files.readString(txt).equals("Original TXT"),
-                "TXT overwrite protection");
+                "TXT existing content preserved");
     }
 
     private static void testNullArguments() throws Exception {
 
-        expectIOException(() ->
+        expectIllegalArgument(() ->
                 new CsvReportWriter().write(null, sampleTable()));
+        check(true, "CSV null destination");
 
-        expectIOException(() ->
-                new CsvReportWriter().write(
-                        Path.of("unused.csv"), null));
+        expectIllegalArgument(() ->
+                new CsvReportWriter().write(Path.of("unused.csv"), null));
+        check(true, "CSV null report");
 
-        expectIOException(() ->
+        expectIllegalArgument(() ->
                 new TextReportWriter().write(null, sampleTable()));
+        check(true, "TXT null destination");
 
-        expectIOException(() ->
-                new TextReportWriter().write(
-                        Path.of("unused.txt"), null));
+        expectIllegalArgument(() ->
+                new TextReportWriter().write(Path.of("unused.txt"), null));
+        check(true, "TXT null report");
     }
 
     private static void testIoFailure(Path folder) throws Exception {
@@ -119,33 +170,35 @@ public final class ReportWriterTest {
 
         expectIOException(() ->
                 new CsvReportWriter().write(directory, sampleTable()));
+        check(true, "CSV I/O failure propagation");
 
         expectIOException(() ->
                 new TextReportWriter().write(directory, sampleTable()));
-
-        System.out.println("PASS: Writer I/O failure propagation");
+        check(true, "TXT I/O failure propagation");
     }
 
     private static void testNoneValue(Path folder) throws Exception {
-    ReportTable table = new ReportTable(
-            new String[]{"Name", "Remarks"},
-            new String[][]{{"Ali", "None"}}
-    );
 
-    Path csv = folder.resolve("none.csv");
-    Path txt = folder.resolve("none.txt");
+        ReportTable table = new ReportTable(
+                new String[]{"Name", "Remarks"},
+                new String[][]{{"Ali", "None"}}
+        );
 
-    new CsvReportWriter().write(csv, table);
-    new TextReportWriter().write(txt, table);
+        Path csv = folder.resolve("none.csv");
+        Path txt = folder.resolve("none.txt");
 
-    check(Files.readString(csv).contains("Ali,None"),
-            "CSV should preserve None");
+        new CsvReportWriter().write(csv, table);
+        new TextReportWriter().write(txt, table);
 
-    check(Files.readString(txt).contains("Ali | None"),
-            "TXT should preserve None");
-}
+        check(Files.readString(csv).contains("Ali,None"),
+                "CSV should preserve None");
+
+        check(Files.readString(txt).contains("Ali | None"),
+                "TXT should preserve None");
+    }
 
     private static ReportTable sampleTable() {
+
         return new ReportTable(
                 new String[]{"Name", "Marks"},
                 new String[][]{{"Ali", null}}
@@ -159,15 +212,29 @@ public final class ReportWriterTest {
             action.run();
             throw new AssertionError("Expected IOException");
         } catch (IOException expected) {
-            // Expected
+            // Expected result.
+        }
+    }
+
+    private static void expectIllegalArgument(IoAction action)
+            throws Exception {
+
+        try {
+            action.run();
+            throw new AssertionError(
+                    "Expected IllegalArgumentException");
+        } catch (IllegalArgumentException expected) {
+            // Expected result.
         }
     }
 
     private static void check(boolean condition, String testName) {
+
         if (!condition) {
             throw new AssertionError("FAILED: " + testName);
         }
 
+        passed++;
         System.out.println("PASS: " + testName);
     }
 
