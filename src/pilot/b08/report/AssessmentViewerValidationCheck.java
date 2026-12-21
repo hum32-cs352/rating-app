@@ -3,7 +3,10 @@ package pilot.b08.report;
 import java.util.Arrays;
 import java.util.Collections;
 
-public class AssessmentViewerValidationCheck {
+import pilot.c04.assessment.AssessmentMatrix;
+import pilot.c04.assessment.AssessmentRecord;
+
+public final class AssessmentViewerValidationCheck {
 
     private static int passed = 0;
     private static int total = 0;
@@ -15,13 +18,18 @@ public class AssessmentViewerValidationCheck {
 
         try {
             test.run();
-            System.out.println("FAIL: " + testName
+
+            System.out.println(
+                    "FAIL: " + testName
                     + " - exception was not thrown");
+
         } catch (IllegalArgumentException e) {
             passed++;
             System.out.println("PASS: " + testName);
+
         } catch (Exception e) {
-            System.out.println("FAIL: " + testName
+            System.out.println(
+                    "FAIL: " + testName
                     + " - unexpected exception: " + e);
         }
     }
@@ -33,13 +41,18 @@ public class AssessmentViewerValidationCheck {
 
         try {
             test.run();
-            System.out.println("FAIL: " + testName
+
+            System.out.println(
+                    "FAIL: " + testName
                     + " - exception was not thrown");
+
         } catch (IllegalStateException e) {
             passed++;
             System.out.println("PASS: " + testName);
+
         } catch (Exception e) {
-            System.out.println("FAIL: " + testName
+            System.out.println(
+                    "FAIL: " + testName
                     + " - unexpected exception: " + e);
         }
     }
@@ -59,77 +72,112 @@ public class AssessmentViewerValidationCheck {
 
     public static void main(String[] args) {
 
-        expectIllegalArgument("Null AssessmentMatrix",
+        // 1. Null AssessmentMatrix
+        expectIllegalArgument(
+                "Null AssessmentMatrix",
                 () -> new AssessmentViewer(null));
 
-        AssessmentViewer viewer =
-                new AssessmentViewer(
-                        DemoData.createAssessmentMatrix());
+        // Create one matrix for the remaining tests
+        AssessmentMatrix matrix =
+                DemoData.createAssessmentMatrix();
 
-        expectIllegalArgument("Null formatter",
+        AssessmentViewer viewer =
+                new AssessmentViewer(matrix);
+
+        // 2. Null formatter
+        expectIllegalArgument(
+                "Null formatter",
                 () -> viewer.addFormatter(null));
 
-        expectIllegalArgument("Null selection list",
+        // 3. Null selection list
+        expectIllegalArgument(
+                "Null selection list",
                 () -> viewer.selectedActivities(null));
 
+        // 4 and 5. Empty selection validation
         ReportTable emptySelection =
-                viewer.selectedActivities(Collections.emptyList());
+                viewer.selectedActivities(
+                        Collections.emptyList());
 
-        check("Empty selection is allowed",
+        check(
+                "Empty selection is allowed",
+                emptySelection.getRows().length == matrix.rows());
+
+        check(
+                "Empty selection has correct headings",
                 emptySelection.getHeadings().length == 2
-                && emptySelection.getHeadings()[0].equals("Seat number")
-                && emptySelection.getHeadings()[1].equals("Name"));
+                && "Seat number".equals(
+                        emptySelection.getHeadings()[0])
+                && "Name".equals(
+                        emptySelection.getHeadings()[1]));
 
-        expectIllegalArgument("Duplicate activity IDs",
+        // 6. Duplicate activity IDs
+        expectIllegalArgument(
+                "Duplicate activity IDs",
                 () -> viewer.selectedActivities(
                         Arrays.asList("A1", "A1")));
 
-        expectIllegalArgument("Unknown activity ID",
+        // 7. Unknown activity ID
+        expectIllegalArgument(
+                "Unknown activity ID",
                 () -> viewer.selectedActivities(
                         Collections.singletonList("A99")));
 
-        expectIllegalArgument("Null activity ID",
+        // 8. Null activity ID
+        expectIllegalArgument(
+                "Null activity ID",
                 () -> viewer.selectedActivities(
                         Arrays.asList("A1", null)));
 
+        // 9. Formatter returns null
         AssessmentViewer nullFormatterViewer =
-                new AssessmentViewer(
-                        DemoData.createAssessmentMatrix());
+                new AssessmentViewer(matrix);
 
-        nullFormatterViewer.addFormatter(new RecordFormatter() {
-            public boolean supports(
-                    pilot.c04.assessment.AssessmentRecord record) {
-                return true;
-            }
+        nullFormatterViewer.addFormatter(
+                new RecordFormatter() {
 
-            public String format(
-                    pilot.c04.assessment.AssessmentRecord record) {
-                return null;
-            }
-        });
+                    @Override
+                    public boolean supports(
+                            AssessmentRecord record) {
+                        return true;
+                    }
 
-        expectIllegalState("Formatter returns null",
+                    @Override
+                    public String format(
+                            AssessmentRecord record) {
+                        return null;
+                    }
+                });
+
+        expectIllegalState(
+                "Formatter returns null",
                 () -> nullFormatterViewer.allActivities());
 
+        // 10. Formatter returns blank output
         AssessmentViewer blankFormatterViewer =
-                new AssessmentViewer(
-                        DemoData.createAssessmentMatrix());
+                new AssessmentViewer(matrix);
 
-        blankFormatterViewer.addFormatter(new RecordFormatter() {
-            public boolean supports(
-                    pilot.c04.assessment.AssessmentRecord record) {
-                return true;
-            }
+        blankFormatterViewer.addFormatter(
+                new RecordFormatter() {
 
-            public String format(
-                    pilot.c04.assessment.AssessmentRecord record) {
-                return "   ";
-            }
-        });
+                    @Override
+                    public boolean supports(
+                            AssessmentRecord record) {
+                        return true;
+                    }
 
-        expectIllegalState("Formatter returns blank output",
+                    @Override
+                    public String format(
+                            AssessmentRecord record) {
+                        return "   ";
+                    }
+                });
+
+        expectIllegalState(
+                "Formatter returns blank output",
                 () -> blankFormatterViewer.allActivities());
 
+        // 11. Unsupported record display message
         ReportTable unsupported =
                 viewer.allActivities();
 
@@ -143,9 +191,11 @@ public class AssessmentViewerValidationCheck {
             }
         }
 
-        check("Unsupported record display message",
+        check(
+                "Unsupported record display message",
                 unavailableFound);
 
+        // 12. Null reflection answers are preserved
         ReportTable reflection =
                 viewer.reflectionAnswers("A1");
 
@@ -159,15 +209,24 @@ public class AssessmentViewerValidationCheck {
             }
         }
 
-        check("Null reflection answers are preserved",
+        check(
+                "Null reflection answers are preserved",
                 nullAnswerFound);
 
-        System.out.println("\nPassed: " + passed + "/" + total);
+        // Final result
+        System.out.println();
+
+        System.out.println(
+                "AssessmentViewer Validation: "
+                + passed + "/" + total);
 
         if (passed != total) {
             throw new AssertionError(
                     "AssessmentViewer validation failed: "
                     + passed + "/" + total);
         }
+
+        System.out.println(
+                "ALL ASSESSMENT VIEWER CHECKS PASSED");
     }
 }
