@@ -211,6 +211,7 @@ public class AssessmentViewer {
                     "Report cannot be null");
         }
 
-        System.out.println(report.toText());
+        // toText() already ends with a line separator.
+        System.out.print(report.toText());
     }
 }

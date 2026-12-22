@@ -103,74 +103,71 @@ Final status: PASS for the verified checks; I/O failure handling remains PARTIAL
 
 ---
 
-## 8. B02 INTEGRATION VERIFICATION â€“ 21 DECEMBER 2026
+## 8. B02 INTEGRATION VERIFICATION - 22 DECEMBER 2026 (after supervisor review)
 
 Repository: hum32-cs352/rating-app
 Branch: team/B02-viewer
+Pull Request: #20
 Issue: #16
 Environment: Windows PowerShell, JDK 17.0.12
 Command: `.\handoff\B08\run_report.bat`
 
 ### A. Compilation
 
-- Java 17 compilation: PASS
+- Java 17 compilation (`--release 17 -encoding UTF-8`): PASS
 
-### B. ReportTable Tests
+### B. ReportTable tests
 
-- Valid headings and rows: PASS
-- Null headings and rows rejected: PASS
-- Empty headings rejected: PASS
-- Null and blank heading elements rejected: PASS
-- Invalid row dimensions rejected: PASS
-- Constructor defensive copies: PASS
-- Getter defensive copies: PASS
-- Null cell representation: PASS
+- Validation of headings and rows, defensive copies, null cell: PASS
+- toText() escapes backslash, vertical bar, tab, carriage return and line feed: PASS
+- toText() aligns columns and shows an em dash for a null cell: PASS
+- toText() ends with exactly one line separator: PASS
 
-**Actual result: 15/15 PASSED**
+**Actual result: 18/18 PASSED**
 
-### C. Report Writer Tests
+### C. Report writer tests
 
-- CSV null cells represented as empty fields: PASS
-- TXT null cells represented as em dash: PASS
-- CSV comma quoting: PASS
-- CSV double-quote escaping: PASS
-- CSV newline and tab quoting: PASS
-- TXT pipe, tab, newline and carriage-return escaping: PASS
-- TXT backslash escaping: PASS
-- CSV and TXT overwrite protection: PASS
-- Null arguments rejected using IllegalArgumentException: PASS
-- Writer I/O failure propagation: PASS
-- Preservation of "None": PASS
+- CSV: null cell, comma, double quote, line break and tab quoting: PASS
+- TXT: null cell, separator, tab, line break, carriage return and backslash escaping: PASS
+- TXT file content is exactly ReportTable.toText(): PASS
+- CSV and TXT overwrite protection (existing file preserved): PASS
+- Null arguments rejected with IllegalArgumentException: PASS
+- I/O failure propagated as IOException: PASS
+- Value "None" preserved: PASS
 
-**Actual result: 23/23 PASSED**
+**Actual result: 24/24 PASSED**
 
-### D. AssessmentViewer Validation
+### D. AssessmentViewer validation
 
-- Null AssessmentMatrix rejected: PASS
-- Null formatter rejected: PASS
-- Null selection rejected: PASS
-- Empty selection allowed: PASS
-- Duplicate activity IDs rejected: PASS
-- Unknown activity ID rejected: PASS
-- Null activity ID rejected: PASS
-- Null formatter output rejected using IllegalStateException: PASS
-- Blank formatter output rejected using IllegalStateException: PASS
-- Unsupported record displays "Display format unavailable": PASS
+- Null and invalid inputs, duplicate and unknown activity IDs: PASS
+- Formatter output validation and unsupported record message: PASS
 - Null reflection answers preserved: PASS
+- display() prints toText() with no extra blank line: PASS
 
-**Actual result: 11/11 PASSED**
+**Actual result: 13/13 PASSED**
 
-### E. Integrated Export Verification
+### E. Integrated export verification
 
-- Overview CSV and TXT contents: PASS
-- Selected activities `[A3, A1]` CSV and TXT contents: PASS
-- A1 reflection details CSV and TXT contents: PASS
+- Overview, selected activities [A3, A1] and A1 reflection details,
+  each as CSV and TXT: PASS
 
-**Actual result: All six export files verified.**
+**Actual result: all six export files verified.**
 
-### F. Main Demonstration
+### F. Main demonstration
 
-- Assessment overview: PASS
-- Selected activity order `[A3, A1]`: PASS
-- Six reflection questions: PASS
-- C06 midterm marks, percentage and rating
+- CSV and TXT runs completed. Output files were created under out/B08/reports/.
+- Assessment overview, selected activity order [A3, A1] and the six
+  reflection questions displayed correctly.
+- C06 midterm marks, percentage and rating displayed correctly.
+- C07 project: unmarked project shows "Pending marking"; a zero mark stays 0.
+- A missing record shows "Missing".
+
+### G. Runner
+
+- run_report.bat has no del command.
+- Cleanup removes only out/B08/. Nothing outside out/B08/ is deleted.
+- Two runs in a row both pass.
+
+### H. Independent retest
+
+Laksh Kumar's independent retest from a fresh clone is recorded on PR #20.

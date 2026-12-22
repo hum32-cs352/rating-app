@@ -31,17 +31,19 @@ The runner:
 
 1. Removes and recreates only `out/B08/`.
 2. Compiles all sources using Java 17.
-3. Runs ReportTable tests.
-4. Runs CSV and TXT writer tests.
-5. Runs AssessmentViewer validation tests.
-6. Runs the integrated CSV/TXT export demo.
-7. Runs the main demonstration.
+3. Runs ReportTable tests (18 checks).
+4. Runs CSV and TXT writer tests (24 checks).
+5. Runs AssessmentViewer validation tests (13 checks).
+6. Runs the integrated CSV/TXT export demo (six export files).
+7. Runs the main demonstration for CSV and for TXT.
+
+The demos run with `out/B08/` as the working directory, so every generated report file is created inside `out/B08/` and is removed with the build directory on the next run.
 
 A successful run ends with:
 
 `===== ALL B08 CHECKS PASSED =====`
 
-The runner does not delete the repository's entire `out/` directory. It removes only the B08 build directory. Before the Main demonstration, it removes only the two fixed B08 overview output files.
+The runner does not delete the repository's entire `out/` directory. It removes only `out/B08/`. It contains no `del` command and never touches files outside `out/B08/`.
 
 ### Manual compilation
 
@@ -72,10 +74,10 @@ java -cp out\B08 pilot.b08.report.IntegratedReportDemo
 ## Implementation
 
 - `AssessmentViewer.java` - displays assessment overviews, selected activities and reflection answers.
-- `ReportTable.java` - validates table headings and rows and protects internal arrays through defensive copies.
+- `ReportTable.java` - validates table headings and rows, protects internal arrays through defensive copies and produces aligned, escaped text with `toText()`.
 - `ReportWriter.java` - common export interface.
 - `CsvReportWriter.java` - UTF-8 CSV export, special-character quoting and overwrite protection.
-- `TextReportWriter.java` - UTF-8 TXT export, separator escaping and em-dash representation for null cells.
+- `TextReportWriter.java` - UTF-8 TXT export. It writes `ReportTable.toText()` directly and refuses to overwrite files.
 - `MidtermRecordFormatter.java` - formats C06 midterm marks, percentages and ratings.
 - `ProjectRecordFormatter.java` - formats C07 project marks and pending marking.
 - `IntegratedReportDemo.java` - verifies CSV and TXT output for three report tables.
@@ -97,30 +99,25 @@ The demonstration includes:
 - Unsupported records displayed as `Display format unavailable`.
 - CSV null cells represented as empty fields.
 - TXT null cells represented as an em dash.
+- TXT cells escaped so they cannot break the table: `\\`, `\|`, `\t`, `\r` and `\n`.
+- TXT columns aligned with a ` | ` separator.
 - Existing export files are not overwritten.
 
 ## Generated reports
 
-The main demonstration creates:
+When run through `run_report.bat`, the demos create their files under `out/B08/`:
 
-- `reports/CS352_2026_SemesterII_B_overview.csv`
-- `reports/CS352_2026_SemesterII_B_overview.txt`
-
-The integrated demo verifies six CSV/TXT exports:
-
-- Overview CSV and TXT
-- Selected activities CSV and TXT
-- Reflection details CSV and TXT
+- `out/B08/reports/CS352_2026_SemesterII_B_overview.csv`
+- `out/B08/reports/CS352_2026_SemesterII_B_overview.txt`
+- `out/B08/reports/B08-integrated-*/` - six files: overview, selected and reflection, each as CSV and TXT
 
 ## Existing output files
 
 The writers use `CREATE_NEW`. If an output file already exists, the writer throws `FileAlreadyExistsException` rather than overwriting it.
 
-For a manual Main export run, remove or move the corresponding existing output file first.
+`run_report.bat` removes and recreates `out/B08/` before every run, so the demos always start with no old output. No file is deleted outside `out/B08/`.
 
-The integrated demo creates a fresh temporary output directory for each run.
-
-The complete runner removes the two fixed Main overview files before the Main demonstration. Other report files are preserved.
+If you run Main by hand from the repository root, it writes to `reports/`. Move or remove an existing file there yourself before running it again.
 
 ## Handoff files
 

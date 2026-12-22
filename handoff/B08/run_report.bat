@@ -25,13 +25,21 @@ java -cp "out\B08" pilot.b08.report.AssessmentViewerValidationCheck || goto buil
 
 echo.
 echo ===== INTEGRATED EXPORT DEMO =====
-java -cp "out\B08" pilot.b08.report.IntegratedReportDemo || goto buildError
+rem Generated report files are written inside out\B08, which is recreated every run.
+pushd "out\B08" || goto buildError
+java -cp "." pilot.b08.report.IntegratedReportDemo
+if errorlevel 1 goto popError
 
 echo.
-echo ===== B08 MAIN DEMO =====
-if exist "reports\CS352_2026_SemesterII_B_overview.csv" del /q "reports\CS352_2026_SemesterII_B_overview.csv"
-if exist "reports\CS352_2026_SemesterII_B_overview.txt" del /q "reports\CS352_2026_SemesterII_B_overview.txt"
-java -cp "out\B08" pilot.b08.report.Main || goto buildError
+echo ===== B08 MAIN DEMO (CSV) =====
+java -cp "." pilot.b08.report.Main csv
+if errorlevel 1 goto popError
+
+echo.
+echo ===== B08 MAIN DEMO (TXT) =====
+java -cp "." pilot.b08.report.Main txt
+if errorlevel 1 goto popError
+popd
 
 echo.
 echo ===== ALL B08 CHECKS PASSED =====
@@ -40,6 +48,8 @@ popd
 pause
 exit /b 0
 
+:popError
+popd
 :buildError
 echo.
 echo BUILD OR RUN FAILED. Do not submit as PASS.

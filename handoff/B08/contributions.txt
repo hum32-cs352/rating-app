@@ -58,13 +58,35 @@ Aazan Ali
 - Verified selected activity ordering and reflection-view requirements
 
 ==================================================
+CORRECTIONS AFTER SUPERVISOR REVIEW (22 DECEMBER 2026)
+==================================================
+
+Muhammad Adeel Ashraf (B02 team lead and integrator)
+
+- ReportTable.toText(): escapes backslash, vertical bar, tab, carriage return
+  and line feed, and aligns the columns
+- TextReportWriter now writes ReportTable.toText() directly
+- AssessmentViewer.display(): println() replaced by print() (no extra blank line)
+- run_report.bat: both del commands removed; cleanup restricted to out/B08/;
+  demos now run with out/B08 as the working directory
+- Updated ReportTableTest (18 checks), ReportWriterTest (24 checks) and
+  AssessmentViewerValidationCheck (13 checks) for the new behaviour
+- Updated README.md, test-results.txt and the pull request description
+
+Aazan Ali, Asaad Bin Faisal, Maaz Bin Fakhar and Laksh Kumar are listed for the
+corrections assigned to them by the supervisor. Each person's own contribution
+or test result is recorded here only after that person posts it from their own
+GitHub account. Corrections above that fall in a teammate's assigned file were
+made by Adeel and are credited to him.
+
+==================================================
 TESTING AND VERIFICATION
 ==================================================
 
 - Java 17 compilation verified
 - ReportTable tests passed
 - CSV/TXT writer tests passed
-- AssessmentViewer validation tests passed (7/7)
+- AssessmentViewer validation tests passed (13/13)
 - Integrated export verification passed for all three tables in CSV and TXT
 - Main demonstration completed successfully
 

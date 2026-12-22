@@ -44,38 +44,76 @@ public final class ReportTable {
         return copyRows(rows);
     }
 
+    /**
+     * Returns the table as aligned text. Cells are escaped so a value can
+     * never change the table layout: backslash, vertical bar, tab, carriage
+     * return and line feed are written as \\, \|, \t, \r and \n.
+     * A null cell is shown as an em dash. Every line ends with a line
+     * separator, so callers must use print(), not println().
+     */
     public String toText() {
 
-        StringBuilder sb = new StringBuilder();
+        int columns = headings.length;
+        String[] safeHeadings = new String[columns];
+        String[][] safeRows = new String[rows.length][columns];
+        int[] widths = new int[columns];
 
-        // Headings
-        for (int i = 0; i < headings.length; i++) {
-
-            if (i > 0) {
-                sb.append(" | ");
-            }
-
-            sb.append(headings[i]);
+        for (int c = 0; c < columns; c++) {
+            safeHeadings[c] = escape(headings[c]);
+            widths[c] = safeHeadings[c].length();
         }
 
-        sb.append(System.lineSeparator());
-
-        // Rows
-        for (String[] row : rows) {
-
-            for (int i = 0; i < row.length; i++) {
-
-                if (i > 0) {
-                    sb.append(" | ");
-                }
-
-                sb.append(row[i] == null ? "\u2014" : row[i]);
+        for (int r = 0; r < rows.length; r++) {
+            for (int c = 0; c < columns; c++) {
+                safeRows[r][c] = escape(rows[r][c]);
+                widths[c] = Math.max(widths[c], safeRows[r][c].length());
             }
+        }
 
-            sb.append(System.lineSeparator());
+        StringBuilder sb = new StringBuilder();
+        appendLine(sb, safeHeadings, widths);
+
+        for (String[] row : safeRows) {
+            appendLine(sb, row, widths);
         }
 
         return sb.toString();
+    }
+
+    static String escape(String value) {
+
+        if (value == null) {
+            return "\u2014";
+        }
+
+        return value
+                .replace("\\", "\\\\")
+                .replace("|", "\\|")
+                .replace("\t", "\\t")
+                .replace("\r", "\\r")
+                .replace("\n", "\\n");
+    }
+
+    private static void appendLine(
+            StringBuilder sb, String[] cells, int[] widths) {
+
+        for (int c = 0; c < cells.length; c++) {
+
+            if (c > 0) {
+                sb.append(" | ");
+            }
+
+            sb.append(cells[c]);
+
+            // Pad every column except the last, so lines have no trailing spaces.
+            if (c < cells.length - 1) {
+                for (int i = cells[c].length(); i < widths[c]; i++) {
+                    sb.append(' ');
+                }
+            }
+        }
+
+        sb.append(System.lineSeparator());
     }
 
     private static String[] copyHeadings(String[] source) {

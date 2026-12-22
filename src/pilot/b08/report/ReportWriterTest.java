@@ -7,6 +7,7 @@ import java.nio.file.Path;
 
 public final class ReportWriterTest {
 
+    private static final int EXPECTED = 24;
     private static int passed = 0;
 
     public static void main(String[] args) throws Exception {
@@ -21,8 +22,14 @@ public final class ReportWriterTest {
         testNullArguments();
         testIoFailure(folder);
         testNoneValue(folder);
+        testTxtEqualsToText(folder);
 
-        System.out.println("\nPassed: " + passed + "/23");
+        if (passed != EXPECTED) {
+            throw new AssertionError(
+                    "Expected " + EXPECTED + " checks but ran " + passed);
+        }
+
+        System.out.println("\nPassed: " + passed + "/" + EXPECTED);
         System.out.println("ALL ReportWriter tests PASSED");
     }
 
@@ -48,7 +55,7 @@ public final class ReportWriterTest {
 
         String content = Files.readString(file);
 
-        check(content.contains("Ali | \u2014"),
+        check(content.contains("Ali  | \u2014"),
                 "TXT null cell should display em dash");
     }
 
@@ -193,8 +200,23 @@ public final class ReportWriterTest {
         check(Files.readString(csv).contains("Ali,None"),
                 "CSV should preserve None");
 
-        check(Files.readString(txt).contains("Ali | None"),
+        check(Files.readString(txt).contains("Ali  | None"),
                 "TXT should preserve None");
+    }
+
+    private static void testTxtEqualsToText(Path folder) throws Exception {
+
+        ReportTable table = new ReportTable(
+                new String[]{"Name", "Note"},
+                new String[][]{{"Ali|Ahmed", "a\tb"}, {"Sara", null}}
+        );
+
+        Path txt = folder.resolve("equals-totext.txt");
+        new TextReportWriter().write(txt, table);
+
+        check(Files.readString(txt, java.nio.charset.StandardCharsets.UTF_8)
+                        .equals(table.toText()),
+                "TXT file is exactly toText()");
     }
 
     private static ReportTable sampleTable() {

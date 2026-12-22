@@ -3,6 +3,7 @@ package pilot.b08.report;
 
 public final class ReportTableTest {
 
+    private static final int EXPECTED = 18;
     private static int passed = 0;
 
     public static void main(String[] args) {
@@ -17,8 +18,16 @@ public final class ReportTableTest {
         testDefensiveCopies();
         testNullCellText();
         testNullCellPreserved();
+        testToTextEscaping();
+        testToTextAlignment();
+        testToTextEndsWithOneLineSeparator();
 
-        System.out.println("\nPassed: " + passed + "/15");
+        if (passed != EXPECTED) {
+            throw new AssertionError(
+                    "Expected " + EXPECTED + " checks but ran " + passed);
+        }
+
+        System.out.println("\nPassed: " + passed + "/" + EXPECTED);
         System.out.println("ALL ReportTable tests PASSED");
     }
 
@@ -140,8 +149,59 @@ public final class ReportTableTest {
                 new String[][]{{"Ali", null}}
         );
 
-        check(table.toText().contains("Ali | \u2014"),
+        check(table.toText().contains("Ali  | \u2014"),
                 "Null cell should display em dash");
+    }
+
+    private static void testToTextEscaping() {
+
+        ReportTable table = new ReportTable(
+                new String[]{"Name"},
+                new String[][]{
+                    {"a|b"}, {"x\ty"}, {"l1\nl2"}, {"c\rd"}, {"b\\s"}
+                }
+        );
+
+        String nl = System.lineSeparator();
+        String expected = "Name"  + nl
+                + "a\\|b"       + nl
+                + "x\\ty"       + nl
+                + "l1\\nl2"     + nl
+                + "c\\rd"       + nl
+                + "b\\\\s"    + nl;
+
+        check(table.toText().equals(expected),
+                "toText escapes bar, tab, line breaks and backslash");
+    }
+
+    private static void testToTextAlignment() {
+
+        ReportTable table = new ReportTable(
+                new String[]{"Name", "Marks"},
+                new String[][]{{"Ali", "90"}, {"Muhammad", null}}
+        );
+
+        String nl = System.lineSeparator();
+        String expected = "Name     | Marks" + nl
+                + "Ali      | 90"    + nl
+                + "Muhammad | \u2014"   + nl;
+
+        check(table.toText().equals(expected),
+                "toText aligns columns and shows em dash for null");
+    }
+
+    private static void testToTextEndsWithOneLineSeparator() {
+
+        ReportTable table = new ReportTable(
+                new String[]{"Name"},
+                new String[][]{{"Ali"}}
+        );
+
+        String nl = System.lineSeparator();
+
+        check(table.toText().endsWith("Ali" + nl)
+                        && !table.toText().endsWith(nl + nl),
+                "toText ends with exactly one line separator");
     }
 
     private static void testNullCellPreserved() {

@@ -213,6 +213,25 @@ public final class AssessmentViewerValidationCheck {
                 "Null reflection answers are preserved",
                 nullAnswerFound);
 
+        // 13. display() must not add an extra blank line
+        ReportTable overview = viewer.allActivities();
+        java.io.PrintStream originalOut = System.out;
+        java.io.ByteArrayOutputStream captured =
+                new java.io.ByteArrayOutputStream();
+
+        try {
+            System.setOut(new java.io.PrintStream(captured, true,
+                    java.nio.charset.StandardCharsets.UTF_8));
+            viewer.display(overview);
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        check(
+                "display() prints toText() with no extra blank line",
+                captured.toString(java.nio.charset.StandardCharsets.UTF_8)
+                        .equals(overview.toText()));
+
         // Final result
         System.out.println();
 
