@@ -10,22 +10,19 @@ import java.nio.file.Path;
 import java.util.Locale;
 import java.util.Random;
 
-/** Ibrahim Shamsi. Practice data only. Use separate new generators with the same
- * seed when comparing output. This class does NOT use actual students' data.
- */
 public final class SyntheticDataGenerator {
     private final Random random;
     private static int createdCount;
 
-    public SyntheticDataGenerator() { this(352L); }
+    public SyntheticDataGenerator() {
+        this(352L);
+    }
+
     public SyntheticDataGenerator(long seed) {
         this.random = new Random(seed);
         createdCount++;
     }
 
-    // Number from 1. C001, C002, ...; SectionName.C. For names use "Demo" +
-    // random.nextInt(10000). Odd enrolments are the three-digit text 001, 003, ...
-    // and even enrolments are null. Use Locale.ROOT with %03d. No commas in names.
     private Student nextStudent(int number) {
         String seatNo = String.format(Locale.ROOT, "C%03d", number);
         String name = "Demo" + random.nextInt(10000);
@@ -46,8 +43,6 @@ public final class SyntheticDataGenerator {
         return students;
     }
 
-    // Stream rows directly (no full array). Header: seatNo,name,sectionName,enrolmentNo
-    // Write a blank last field for null. Create parent folders as needed, UTF-8.
     public void writeStudents(Path path, int count) throws IOException {
         if (path == null) {
             throw new IllegalArgumentException("path must not be null");
@@ -77,6 +72,12 @@ public final class SyntheticDataGenerator {
         }
     }
 
-    public static int getCreatedCount() { return createdCount; }
-    @Override public String toString() { return "C09 synthetic roster generator"; }
+    public static int getCreatedCount() {
+        return createdCount;
+    }
+
+    @Override
+    public String toString() {
+        return "C09 synthetic roster generator";
+    }
 }

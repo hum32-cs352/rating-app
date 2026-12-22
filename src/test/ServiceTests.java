@@ -87,9 +87,6 @@ public final class ServiceTests {
         return failures;
     }
 
-    // S1 | Sabeeh Rizvi | Check 3 rows, 3 columns, IDs C001/C002/C003 and A1/A2/A3
-    // in order, and six correctly placed records.
-    // Expected: 3x3; 6 placed
     private static String matrixLayout() throws Exception {
         AssessmentMatrix matrix = buildMatrix(false);
         if (matrix.rows() != 3 || matrix.cols() != 3) {
@@ -118,9 +115,6 @@ public final class ServiceTests {
         return matrix.rows() + "x" + matrix.cols() + "; " + placed + " placed";
     }
 
-    // S2 | Sabeeh Rizvi | Confirm a valid matrix builds. Repeat C001/A1 in the
-    // input list. C04 must reject that duplicate cell.
-    // Expected: duplicate cell rejected
     private static String duplicateCell() throws Exception {
         buildMatrix(false);
         try {
@@ -134,9 +128,6 @@ public final class ServiceTests {
         }
     }
 
-    // S3 | Filzah Tajammul | Read CONSULTATIONS via
-    // getPortfolio().getReflection().getAnswer(...). Check C003 has no A1 record.
-    // Expected: None; Once; missing
     private static String reflectionStates() throws Exception {
         AssessmentMatrix matrix = buildMatrix(false);
         ReflectionRecord noorA1 = (ReflectionRecord) matrix.get(0, 0);
@@ -152,9 +143,6 @@ public final class ServiceTests {
         return noorAns + "; " + rafiAns + "; missing";
     }
 
-    // S4 | Filzah Tajammul | Check raw 0, 20, 18 and 0%, 80%, 90% independently.
-    // Require C002/A3 record with null marks and percentage, C003/A2 and A3 absent.
-    // Expected: 0%; 80%; 90%; pending; missing
     private static String markStates() throws Exception {
         AssessmentMatrix matrix = buildMatrix(false);
         Map<String, Double> expectedPct = Map.of(
