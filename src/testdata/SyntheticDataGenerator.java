@@ -27,20 +27,54 @@ public final class SyntheticDataGenerator {
     // random.nextInt(10000). Odd enrolments are the three-digit text 001, 003, ...
     // and even enrolments are null. Use Locale.ROOT with %03d. No commas in names.
     private Student nextStudent(int number) {
-        // TODO Ibrahim Shamsi: Construct a new A02 Student with the defined fields.
-        throw new UnsupportedOperationException("TODO: Ibrahim Shamsi");
+        String seatNo = String.format(Locale.ROOT, "C%03d", number);
+        String name = "Demo" + random.nextInt(10000);
+        String enrolmentNo = (number % 2 == 1)
+                ? String.format(Locale.ROOT, "%03d", number)
+                : null;
+        return new Student(seatNo, name, SectionName.C, enrolmentNo);
     }
 
     public Student[] generateStudents(int count) {
-        // TODO Ibrahim Shamsi: Reject negative counts. Allocate a fresh array and fill it in order.
-        throw new UnsupportedOperationException("TODO: Ibrahim Shamsi");
+        if (count < 0) {
+            throw new IllegalArgumentException("count must not be negative");
+        }
+        Student[] students = new Student[count];
+        for (int i = 0; i < count; i++) {
+            students[i] = nextStudent(i + 1);
+        }
+        return students;
     }
 
     // Stream rows directly (no full array). Header: seatNo,name,sectionName,enrolmentNo
     // Write a blank last field for null. Create parent folders as needed, UTF-8.
     public void writeStudents(Path path, int count) throws IOException {
-        // TODO Ibrahim Shamsi: Reject null path/negative count; write header plus count rows.
-        throw new UnsupportedOperationException("TODO: Ibrahim Shamsi");
+        if (path == null) {
+            throw new IllegalArgumentException("path must not be null");
+        }
+        if (count < 0) {
+            throw new IllegalArgumentException("count must not be negative");
+        }
+        Path parent = path.toAbsolutePath().getParent();
+        if (parent != null) {
+            Files.createDirectories(parent);
+        }
+        try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+            writer.write("seatNo,name,sectionName,enrolmentNo\r\n");
+            for (int i = 1; i <= count; i++) {
+                Student s = nextStudent(i);
+                writer.write(s.getSeatNo());
+                writer.write(',');
+                writer.write(s.getName());
+                writer.write(',');
+                writer.write(s.getSectionName().name());
+                writer.write(',');
+                if (s.getEnrolmentNo() != null) {
+                    writer.write(s.getEnrolmentNo());
+                }
+                writer.write("\r\n");
+            }
+        }
     }
 
     public static int getCreatedCount() { return createdCount; }

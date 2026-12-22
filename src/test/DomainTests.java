@@ -8,13 +8,12 @@ import java.io.File;
 import java.util.*;
 
 public final class DomainTests {
-    private DomainTests() { }
-    // Supplied tools: RepositoryTests.sample() gives three new students.
-    // ServiceTests.mid() gives a midterm with maximum 25. Use new File("demo.txt")
-    // as an invented answer-script reference. This does not require a physical file.
-    // For rejection checks catch only IllegalArgumentException, never Exception.
+    private DomainTests() {
+    }
+
     public static void main(String[] args) throws Exception {
-        if (run() != 0) throw new AssertionError("One or more checks failed");
+        if (run() != 0)
+            throw new AssertionError("One or more checks failed");
     }
 
     public static int run() {
@@ -26,31 +25,63 @@ public final class DomainTests {
         return failures;
     }
 
-    // D1 | Hamza Kashif | Construct a Student with a whitespace-only seat, valid name and section C.
-    // Expected: IllegalArgumentException
     private static String blankSeat() throws Exception {
-        // TODO Hamza Kashif D1: Observe the result; never return the expected text without testing.
-        throw new UnsupportedOperationException("TODO: Hamza Kashif D1");
+        try {
+            new Student("   ", "Demo Student", SectionName.C);
+            throw new AssertionError("blank seat was accepted");
+        } catch (IllegalArgumentException ex) {
+            return "IllegalArgumentException";
+        }
     }
 
-    // D2 | Hamza Kashif | For the same student and Mid, check 0/25 is stored as zero, then try 26/25.
-    // Expected: zero kept; 26 rejected
     private static String midtermBounds() throws Exception {
-        // TODO Hamza Kashif D2: Observe the result; never return the expected text without testing.
-        throw new UnsupportedOperationException("TODO: Hamza Kashif D2");
+        Student student = RepositoryTests.sample().get(0);
+        Mid midterm = ServiceTests.mid();
+        File script = new File("demo.txt");
+
+        MidtermRecord zeroRecord = new MidtermRecord(student, midterm, 0, script);
+        if (Double.compare(zeroRecord.getObtainedMarks(), 0.0) != 0
+                || Double.compare(zeroRecord.getPercentage(), 0.0) != 0) {
+            throw new AssertionError("expected zero kept, got marks="
+                    + zeroRecord.getObtainedMarks() + ", pct=" + zeroRecord.getPercentage());
+        }
+
+        boolean rejected26 = false;
+        try {
+            new MidtermRecord(student, midterm, 26, script);
+        } catch (IllegalArgumentException ex) {
+            rejected26 = true;
+        }
+        if (!rejected26) {
+            throw new AssertionError("26/25 midterm mark was accepted");
+        }
+        return "zero kept; 26 rejected";
     }
 
-    // D3 | Musfirah Owais | Set CONSULTATIONS to None. Build SelfReflection. Mutate the source map to Once; read the stored answer.
-    // Expected: None
     private static String answerCopy() throws Exception {
-        // TODO Musfirah Owais D3: Observe the result; never return the expected text without testing.
-        throw new UnsupportedOperationException("TODO: Musfirah Owais D3");
+        Map<ReflectionQuestion, String> source = new HashMap<>();
+        source.put(ReflectionQuestion.CONSULTATIONS, "None");
+        SelfReflection reflection = new SelfReflection(source, "Demo");
+        source.put(ReflectionQuestion.CONSULTATIONS, "Once");
+        return reflection.getAnswer(ReflectionQuestion.CONSULTATIONS);
     }
 
-    // D4 | Musfirah Owais | Build Team from Arrays.asList(array). Replace array[0]. Check original seat and that getMembers().clear() is refused.
-    // Expected: C001; read-only
     private static String teamCopy() throws Exception {
-        // TODO Musfirah Owais D4: Observe the result; never return the expected text without testing.
-        throw new UnsupportedOperationException("TODO: Musfirah Owais D4");
+        List<Student> sample = RepositoryTests.sample();
+        Student[] array = new Student[] { sample.get(0), sample.get(1) };
+        Team team = new Team("TEAM-D4", Arrays.asList(array));
+        array[0] = sample.get(2);
+
+        String keptSeat = team.getMembers().get(0).getSeatNo();
+        boolean readOnly = false;
+        try {
+            team.getMembers().clear();
+        } catch (UnsupportedOperationException ex) {
+            readOnly = true;
+        }
+        if (!readOnly) {
+            throw new AssertionError("team.getMembers() allowed modification");
+        }
+        return keptSeat + "; read-only";
     }
 }

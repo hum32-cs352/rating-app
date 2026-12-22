@@ -11,17 +11,16 @@ import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.*;
 
-/** Integration tests of existing public operations. No production service is needed. */
 public final class ServiceTests {
-    private ServiceTests() { }
+    private ServiceTests() {
+    }
+
     private static final String COURSE = "CS-352";
     private static final String TERM = "2026-Semester-II";
     private static final LocalDateTime START = LocalDateTime.of(2026, 11, 1, 9, 0);
     private static final Schedule SLOT = new Schedule(START, START.plusDays(20));
-    private static final Faculty TEACHER =
-        new Faculty("F01", "Demo Teacher", "Lecturer", FacultyType.PERMANENT);
+    private static final Faculty TEACHER = new Faculty("F01", "Demo Teacher", "Lecturer", FacultyType.PERMANENT);
 
-    // Supplied examples: make each activity once; use that SAME object in its records.
     static Mid mid() {
         return new Mid("A2", COURSE, TERM, SectionName.C, Purpose.SUMMATIVE,
                 SLOT, 25, TEACHER, new File("demo-paper.txt"));
@@ -34,25 +33,49 @@ public final class ServiceTests {
         return new ReflectionRecord(student, activity, portfolio, START.plusDays(1));
     }
 
-    // Sabeeh: save RepositoryTests.sample() to workFile() and reload via a NEW B09
-    // repository. Build records for the reloaded students, not the originals.
-    // Make A1 Reflection, A2 mid(), A3 Project (max 20). Same COURSE, TERM and C.
-    // C001: form(...,"None"), midterm 0/25, project 18.0/20.
-    // C002: form(...,"Once"), midterm 20/25, project submitted with null marks.
-    // C003: NO records. Use one C07 team and one submission for C001 and C002;
-    // give each a nonempty Set<Contribution>. Use invented file references.
-    // If duplicate is true append the very same C001/A1 record a second time.
-    // Return a new AssessmentMatrix built with the reloaded roster in seat order.
     private static AssessmentMatrix buildMatrix(boolean duplicate) throws Exception {
-        // TODO Sabeeh Rizvi: Build the shared 3 x 3 fixture. Use the public APIs in the guide.
-        throw new UnsupportedOperationException("TODO: Sabeeh Rizvi");
+        Path path = RepositoryTests.workFile();
+        new CsvStudentRepository(path).save(RepositoryTests.sample());
+        List<Student> reloaded = new CsvStudentRepository(path).load();
+
+        Student noor = reloaded.get(0); // C001
+        Student rafi = reloaded.get(1); // C002
+
+        Reflection a1 = new Reflection("A1", COURSE, TERM, SectionName.C, Purpose.FORMATIVE, SLOT);
+        Mid a2 = mid();
+        Project a3 = new Project("A3", COURSE, TERM, SectionName.C, Purpose.SUMMATIVE,
+                SLOT, "Project", 20.0, TEACHER, "https://example.invalid/c09-project-brief");
+
+        Team team = new Team("TEAM-C09", List.of(noor, rafi));
+        ProjectSubmission submission = new ProjectSubmission(
+                a3, team, "https://example.invalid/c09-submission", START.plusDays(10));
+
+        ReflectionRecord noorA1 = form(noor, a1, "None");
+        MidtermRecord noorA2 = new MidtermRecord(noor, a2, 0.0, new File("noor-midterm.txt"));
+        ProjectRecord noorA3 = new ProjectRecord(noor, submission, Set.of(Contribution.IMPLEMENTATION), 18.0);
+
+        ReflectionRecord rafiA1 = form(rafi, a1, "Once");
+        MidtermRecord rafiA2 = new MidtermRecord(rafi, a2, 20.0, new File("rafi-midterm.txt"));
+        ProjectRecord rafiA3 = new ProjectRecord(rafi, submission, Set.of(Contribution.DOCUMENTATION), null);
+
+        List<AssessmentRecord> records = new ArrayList<>();
+        records.add(noorA1);
+        records.add(noorA2);
+        records.add(noorA3);
+        records.add(rafiA1);
+        records.add(rafiA2);
+        records.add(rafiA3);
+        if (duplicate) {
+            records.add(noorA1);
+        }
+
+        List<Assessment> activities = List.of(a1, a2, a3);
+        return new AssessmentMatrix(COURSE, TERM, SectionName.C, reloaded, activities, records);
     }
 
-    // S1, S3 and S4 use buildMatrix(false). For S2, first confirm that this succeeds,
-    // then call buildMatrix(true) and catch only the intended duplicate-cell rejection.
-    // For S4 build an independent Map<String, Double> of expected percentages.
     public static void main(String[] args) throws Exception {
-        if (run() != 0) throw new AssertionError("One or more checks failed");
+        if (run() != 0)
+            throw new AssertionError("One or more checks failed");
     }
 
     public static int run() {
@@ -64,31 +87,107 @@ public final class ServiceTests {
         return failures;
     }
 
-    // S1 | Sabeeh Rizvi | Check 3 rows, 3 columns, IDs C001/C002/C003 and A1/A2/A3 in order, and six correctly placed records.
+    // S1 | Sabeeh Rizvi | Check 3 rows, 3 columns, IDs C001/C002/C003 and A1/A2/A3
+    // in order, and six correctly placed records.
     // Expected: 3x3; 6 placed
     private static String matrixLayout() throws Exception {
-        // TODO Sabeeh Rizvi S1: Observe the result; never return the expected text without testing.
-        throw new UnsupportedOperationException("TODO: Sabeeh Rizvi S1");
+        AssessmentMatrix matrix = buildMatrix(false);
+        if (matrix.rows() != 3 || matrix.cols() != 3) {
+            throw new AssertionError("expected 3x3, got " + matrix.rows() + "x" + matrix.cols());
+        }
+        if (!List.of("C001", "C002", "C003").equals(matrix.getRowIds())) {
+            throw new AssertionError("unexpected row IDs: " + matrix.getRowIds());
+        }
+        if (!List.of("A1", "A2", "A3").equals(matrix.getColumnIds())) {
+            throw new AssertionError("unexpected column IDs: " + matrix.getColumnIds());
+        }
+        int placed = 0;
+        for (int r = 0; r < matrix.rows(); r++) {
+            for (int c = 0; c < matrix.cols(); c++) {
+                AssessmentRecord rec = matrix.get(r, c);
+                if (r < 2) {
+                    if (rec == null) {
+                        throw new AssertionError("missing record at (" + r + "," + c + ")");
+                    }
+                    placed++;
+                } else if (rec != null) {
+                    throw new AssertionError("unexpected record for C003 at (" + r + "," + c + ")");
+                }
+            }
+        }
+        return matrix.rows() + "x" + matrix.cols() + "; " + placed + " placed";
     }
 
-    // S2 | Sabeeh Rizvi | Confirm a valid matrix builds. Repeat C001/A1 in the input list. C04 must reject that duplicate cell.
+    // S2 | Sabeeh Rizvi | Confirm a valid matrix builds. Repeat C001/A1 in the
+    // input list. C04 must reject that duplicate cell.
     // Expected: duplicate cell rejected
     private static String duplicateCell() throws Exception {
-        // TODO Sabeeh Rizvi S2: Observe the result; never return the expected text without testing.
-        throw new UnsupportedOperationException("TODO: Sabeeh Rizvi S2");
+        buildMatrix(false);
+        try {
+            buildMatrix(true);
+            throw new AssertionError("duplicate cell was accepted");
+        } catch (IllegalArgumentException ex) {
+            if (ex.getMessage() == null || !ex.getMessage().contains("duplicate cell")) {
+                throw new AssertionError("unexpected rejection message: " + ex.getMessage());
+            }
+            return "duplicate cell rejected";
+        }
     }
 
-    // S3 | Filzah Tajammul | Read CONSULTATIONS via getPortfolio().getReflection().getAnswer(...). Check C003 has no A1 record.
+    // S3 | Filzah Tajammul | Read CONSULTATIONS via
+    // getPortfolio().getReflection().getAnswer(...). Check C003 has no A1 record.
     // Expected: None; Once; missing
     private static String reflectionStates() throws Exception {
-        // TODO Filzah Tajammul S3: Observe the result; never return the expected text without testing.
-        throw new UnsupportedOperationException("TODO: Filzah Tajammul S3");
+        AssessmentMatrix matrix = buildMatrix(false);
+        ReflectionRecord noorA1 = (ReflectionRecord) matrix.get(0, 0);
+        ReflectionRecord rafiA1 = (ReflectionRecord) matrix.get(1, 0);
+        String noorAns = noorA1.getPortfolio().getReflection().getAnswer(ReflectionQuestion.CONSULTATIONS);
+        String rafiAns = rafiA1.getPortfolio().getReflection().getAnswer(ReflectionQuestion.CONSULTATIONS);
+        if (!"None".equals(noorAns) || !"Once".equals(rafiAns)) {
+            throw new AssertionError("unexpected consultation answers: " + noorAns + ", " + rafiAns);
+        }
+        if (matrix.get(2, 0) != null) {
+            throw new AssertionError("expected C003/A1 to be missing");
+        }
+        return noorAns + "; " + rafiAns + "; missing";
     }
 
-    // S4 | Filzah Tajammul | Check raw 0, 20, 18 and 0%, 80%, 90% independently. Require C002/A3 record with null marks and percentage, C003/A2 and A3 absent.
+    // S4 | Filzah Tajammul | Check raw 0, 20, 18 and 0%, 80%, 90% independently.
+    // Require C002/A3 record with null marks and percentage, C003/A2 and A3 absent.
     // Expected: 0%; 80%; 90%; pending; missing
     private static String markStates() throws Exception {
-        // TODO Filzah Tajammul S4: Observe the result; never return the expected text without testing.
-        throw new UnsupportedOperationException("TODO: Filzah Tajammul S4");
+        AssessmentMatrix matrix = buildMatrix(false);
+        Map<String, Double> expectedPct = Map.of(
+                "C001/A2", 100.0 * (0.0 / 25.0),
+                "C002/A2", 100.0 * (20.0 / 25.0),
+                "C001/A3", 100.0 * (18.0 / 20.0));
+
+        MidtermRecord noorMid = (MidtermRecord) matrix.get(0, 1);
+        MidtermRecord rafiMid = (MidtermRecord) matrix.get(1, 1);
+        ProjectRecord noorProj = (ProjectRecord) matrix.get(0, 2);
+        ProjectRecord rafiProj = (ProjectRecord) matrix.get(1, 2);
+
+        if (Double.compare(noorMid.getObtainedMarks(), 0.0) != 0
+                || Double.compare(noorMid.getPercentage(), expectedPct.get("C001/A2")) != 0) {
+            throw new AssertionError("C001/A2 mismatch");
+        }
+        if (Double.compare(rafiMid.getObtainedMarks(), 20.0) != 0
+                || Double.compare(rafiMid.getPercentage(), expectedPct.get("C002/A2")) != 0) {
+            throw new AssertionError("C002/A2 mismatch");
+        }
+        if (Double.compare(noorProj.getObtainedMarks(), 18.0) != 0
+                || Double.compare(noorProj.getPercentage(), expectedPct.get("C001/A3")) != 0) {
+            throw new AssertionError("C001/A3 mismatch");
+        }
+        if (rafiProj.getObtainedMarks() != null || rafiProj.getPercentage() != null) {
+            throw new AssertionError("expected C002/A3 pending (null marks and percentage)");
+        }
+        if (matrix.get(2, 1) != null || matrix.get(2, 2) != null) {
+            throw new AssertionError("expected C003/A2 and C003/A3 to be missing");
+        }
+
+        return Math.round(noorMid.getPercentage()) + "%; "
+                + Math.round(rafiMid.getPercentage()) + "%; "
+                + Math.round(noorProj.getPercentage()) + "%; pending; missing";
     }
 }

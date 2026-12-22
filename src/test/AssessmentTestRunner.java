@@ -5,14 +5,21 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.Callable;
 
-/** C09 entry point. Keep the shared check method and all twelve case IDs. */
 public final class AssessmentTestRunner {
-    private AssessmentTestRunner() { }
+    private AssessmentTestRunner() {
+    }
+
     private static final List<String> rows = new ArrayList<>();
     private static final List<String> failedIds = new ArrayList<>();
+    private static final List<String> EXPECTED_IDS = List.of(
+            "D1", "D2", "D3", "D4",
+            "R1", "R2", "R3", "R4",
+            "S1", "S2", "S3", "S4");
 
     public static void main(String[] args) throws Exception {
         rows.clear();
@@ -24,9 +31,6 @@ public final class AssessmentTestRunner {
         finish(commit, failures);
     }
 
-    // Supplied comparator. A case returns a short observation. Throw AssertionError with
-    // the actual value when a condition is false. Catch expected exceptions INSIDE a case.
-    // This helper records unrelated exceptions as FAIL and lets the next case run.
     static int check(String id, String expected, Callable<String> observation) {
         String actual;
         boolean threw = false;
@@ -37,7 +41,8 @@ public final class AssessmentTestRunner {
             actual = error.getClass().getSimpleName() + ": " + error.getMessage();
         }
         boolean ok = !threw && expected.equals(actual);
-        if (!ok) failedIds.add(id);
+        if (!ok)
+            failedIds.add(id);
         String line = id + " | expected: " + expected + " | actual: " + actual
                 + " | " + (ok ? "PASS" : "FAIL");
         rows.add(line);
@@ -45,20 +50,95 @@ public final class AssessmentTestRunner {
         return ok ? 0 : 1;
     }
 
-    // Ebad: check each ID D1-D4, R1-R4, S1-S4 occurs exactly once. Validate that
-    // failures equals failedIds.size(). Print "PASS n | FAIL m | TOTAL t".
-    // Call writeReport EVEN IF a check failed, then throw AssertionError on any
-    // failure, omitted/duplicate case or inconsistent counts. Only a clean run exits 0.
     private static void finish(String commit, int failures) throws IOException {
-        // TODO Syed Ebad: Validate coverage, compute totals, call writeReport, then signal failure.
-        throw new UnsupportedOperationException("TODO: Syed Ebad");
+        Map<String, Integer> counts = new HashMap<>();
+        for (String row : rows) {
+            int sep = row.indexOf(" | ");
+            String id = sep >= 0 ? row.substring(0, sep) : row;
+            counts.merge(id, 1, Integer::sum);
+        }
+
+        List<String> problems = new ArrayList<>();
+        for (String id : EXPECTED_IDS) {
+            int c = counts.getOrDefault(id, 0);
+            if (c != 1) {
+                problems.add(id + " count=" + c);
+            }
+        }
+        for (String id : counts.keySet()) {
+            if (!EXPECTED_IDS.contains(id)) {
+                problems.add("unexpected ID " + id);
+            }
+        }
+        if (failures != failedIds.size()) {
+            problems.add("failures(" + failures + ") != failedIds.size(" + failedIds.size() + ")");
+        }
+
+        int total = rows.size();
+        int failed = failedIds.size();
+        int passed = total - failed;
+        String totals = "PASS " + passed + " | FAIL " + failed + " | TOTAL " + total;
+        System.out.println(totals);
+
+        // Always write reports even when checks fail or counts are inconsistent.
+        writeReport(commit, totals);
+
+        if (failed > 0 || !problems.isEmpty()) {
+            StringBuilder msg = new StringBuilder("C09 run failed: ").append(totals);
+            if (!failedIds.isEmpty()) {
+                msg.append(" | failedIds=").append(failedIds);
+            }
+            if (!problems.isEmpty()) {
+                msg.append(" | problems=").append(problems);
+            }
+            throw new AssertionError(msg.toString());
+        }
     }
 
-    // Huzaifa: replace out/C09/observed_output.txt in UTF-8 each time.
-    // Include testedCommit, java.version, all rows in order, totals and failedIds.
-    // Never type in a commit hash or a result. The launcher supplies the commit.
     private static void writeReport(String commit, String totals) throws IOException {
-        // TODO Huzaifa Baig: Generate a report from this run, including failures.
-        throw new UnsupportedOperationException("TODO: Huzaifa Baig");
+        Path outDir = Path.of("out", "C09");
+        Files.createDirectories(outDir);
+        String jdk = System.getProperty("java.version");
+
+        StringBuilder txt = new StringBuilder();
+        txt.append("testedCommit: ").append(commit).append('\n');
+        txt.append("java.version: ").append(jdk).append('\n');
+        for (String row : rows) {
+            txt.append(row).append('\n');
+        }
+        txt.append(totals).append('\n');
+        txt.append("failedIds: ").append(failedIds).append('\n');
+        Files.writeString(outDir.resolve("observed_output.txt"), txt.toString(), StandardCharsets.UTF_8);
+
+        StringBuilder csv = new StringBuilder();
+        csv.append("testedCommit,javaVersion,id,expected,actual,status\r\n");
+        for (String row : rows) {
+            String[] parts = row.split(" \\| ", 4);
+            String id = parts.length > 0 ? parts[0] : "";
+            String expected = parts.length > 1 ? stripPrefix(parts[1], "expected: ") : "";
+            String actual = parts.length > 2 ? stripPrefix(parts[2], "actual: ") : "";
+            String status = parts.length > 3 ? parts[3] : "";
+            csv.append(csvField(commit)).append(',')
+                    .append(csvField(jdk)).append(',')
+                    .append(csvField(id)).append(',')
+                    .append(csvField(expected)).append(',')
+                    .append(csvField(actual)).append(',')
+                    .append(csvField(status)).append("\r\n");
+        }
+        Files.writeString(outDir.resolve("observed_output.csv"), csv.toString(), StandardCharsets.UTF_8);
+    }
+
+    private static String stripPrefix(String text, String prefix) {
+        return text.startsWith(prefix) ? text.substring(prefix.length()) : text;
+    }
+
+    private static String csvField(String value) {
+        String v = value == null ? "" : value;
+        boolean needsQuotes = v.indexOf(',') >= 0 || v.indexOf('"') >= 0
+                || v.indexOf('\n') >= 0 || v.indexOf('\r') >= 0;
+        if (!needsQuotes) {
+            return v;
+        }
+        return "\"" + v.replace("\"", "\"\"") + "\"";
     }
 }

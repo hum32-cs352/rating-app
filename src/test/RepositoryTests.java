@@ -7,65 +7,134 @@ import java.nio.file.*;
 import java.util.*;
 
 public final class RepositoryTests {
-    private RepositoryTests() { }
-
-    // Supplied fixture. Use this for R1, R2 and the S cases, even before R3/R4 are ready.
-    static List<Student> sample() {
-        return List.of(new Student("C001", "Noor Demo", SectionName.C, "001"),
-                       new Student("C002", "Rafi, Demo", SectionName.C),
-                       new Student("C003", "Zoya Demo", SectionName.C, "003"));
+    private RepositoryTests() {
     }
 
-    // A fresh path for EACH test keeps previous runs and other teams' files safe.
+    static List<Student> sample() {
+        return List.of(new Student("C001", "Noor Demo", SectionName.C, "001"),
+                new Student("C002", "Rafi, Demo", SectionName.C),
+                new Student("C003", "Zoya Demo", SectionName.C, "003"));
+    }
+
     static Path workFile() throws Exception {
         Path root = Files.createDirectories(Path.of("out", "C09", "work"));
         return Files.createTempDirectory(root, "case-").resolve("students.csv");
     }
 
-    // Compare count, order and all four fields. Student.equals checks seat only!
-    // For optional enrolment use Objects.equals. Throw AssertionError on mismatch.
     static void sameStudents(List<Student> expected, List<Student> actual) {
-        // TODO Minhal Anjum: Compare all identities and identify the row/field of a mismatch.
-        throw new UnsupportedOperationException("TODO: Minhal Anjum");
+        if (expected == null || actual == null) {
+            throw new AssertionError("student list is null");
+        }
+        if (expected.size() != actual.size()) {
+            throw new AssertionError("row count mismatch: expected "
+                    + expected.size() + " but got " + actual.size());
+        }
+        for (int i = 0; i < expected.size(); i++) {
+            Student e = expected.get(i);
+            Student a = actual.get(i);
+            if (!Objects.equals(e.getSeatNo(), a.getSeatNo())) {
+                throw new AssertionError("row " + i + " seatNo mismatch: expected "
+                        + e.getSeatNo() + " but got " + a.getSeatNo());
+            }
+            if (!Objects.equals(e.getName(), a.getName())) {
+                throw new AssertionError("row " + i + " name mismatch: expected "
+                        + e.getName() + " but got " + a.getName());
+            }
+            if (e.getSectionName() != a.getSectionName()) {
+                throw new AssertionError("row " + i + " sectionName mismatch: expected "
+                        + e.getSectionName() + " but got " + a.getSectionName());
+            }
+            if (!Objects.equals(e.getEnrolmentNo(), a.getEnrolmentNo())) {
+                throw new AssertionError("row " + i + " enrolmentNo mismatch: expected "
+                        + e.getEnrolmentNo() + " but got " + a.getEnrolmentNo());
+            }
+        }
     }
+
     public static void main(String[] args) throws Exception {
-        if (run() != 0) throw new AssertionError("One or more checks failed");
+        if (run() != 0)
+            throw new AssertionError("One or more checks failed");
     }
 
     public static int run() {
         int failures = 0;
         failures += AssessmentTestRunner.check("R1", "3 exact rows", RepositoryTests::rosterRoundTrip);
         failures += AssessmentTestRunner.check("R2", "duplicate rejected; intact", RepositoryTests::safeDuplicate);
-        failures += AssessmentTestRunner.check("R3", "repeatable; empty; negative rejected", RepositoryTests::repeatableData);
+        failures += AssessmentTestRunner.check("R3", "repeatable; empty; negative rejected",
+                RepositoryTests::repeatableData);
         failures += AssessmentTestRunner.check("R4", "200 exact rows", RepositoryTests::streamedFile);
         return failures;
     }
 
-    // R1 | Minhal Anjum | Save sample() via B09, reopen with a new repository for the same path. Compare all four fields and order.
-    // Expected: 3 exact rows
     private static String rosterRoundTrip() throws Exception {
-        // TODO Minhal Anjum R1: Observe the result; never return the expected text without testing.
-        throw new UnsupportedOperationException("TODO: Minhal Anjum R1");
+        List<Student> expected = sample();
+        Path path = workFile();
+        StudentRepository writer = new CsvStudentRepository(path);
+        writer.save(expected);
+
+        StudentRepository reader = new CsvStudentRepository(path);
+        List<Student> actual = reader.load();
+        sameStudents(expected, actual);
+        return actual.size() + " exact rows";
     }
 
-    // R2 | Minhal Anjum | Save a valid roster. Try saving a duplicate seat to that path. Require IllegalArgumentException and unchanged bytes.
-    // Expected: duplicate rejected; intact
     private static String safeDuplicate() throws Exception {
-        // TODO Minhal Anjum R2: Observe the result; never return the expected text without testing.
-        throw new UnsupportedOperationException("TODO: Minhal Anjum R2");
+        List<Student> valid = sample();
+        Path path = workFile();
+        StudentRepository repo = new CsvStudentRepository(path);
+        repo.save(valid);
+        byte[] before = Files.readAllBytes(path);
+
+        List<Student> withDuplicate = new ArrayList<>(valid);
+        withDuplicate.add(new Student("C001", "Duplicate Demo", SectionName.C, "099"));
+
+        boolean rejected = false;
+        try {
+            repo.save(withDuplicate);
+        } catch (IllegalArgumentException ex) {
+            rejected = true;
+        }
+        if (!rejected) {
+            throw new AssertionError("duplicate seat save was accepted");
+        }
+        byte[] after = Files.readAllBytes(path);
+        if (!Arrays.equals(before, after)) {
+            throw new AssertionError("file bytes changed after rejected duplicate save");
+        }
+        return "duplicate rejected; intact";
     }
 
-    // R3 | Ibrahim Shamsi | Compare default and seed 352L for three rows by value. Require separate arrays, zero length for 0 and rejection of -1.
-    // Expected: repeatable; empty; negative rejected
     private static String repeatableData() throws Exception {
-        // TODO Ibrahim Shamsi R3: Observe the result; never return the expected text without testing.
-        throw new UnsupportedOperationException("TODO: Ibrahim Shamsi R3");
+        Student[] first = new SyntheticDataGenerator().generateStudents(3);
+        Student[] second = new SyntheticDataGenerator(352L).generateStudents(3);
+        if (first == second) {
+            throw new AssertionError("generator returned the same array reference");
+        }
+        sameStudents(Arrays.asList(first), Arrays.asList(second));
+
+        Student[] empty = new SyntheticDataGenerator(352L).generateStudents(0);
+        if (empty.length != 0) {
+            throw new AssertionError("expected length 0, got " + empty.length);
+        }
+
+        boolean rejectedNegative = false;
+        try {
+            new SyntheticDataGenerator(352L).generateStudents(-1);
+        } catch (IllegalArgumentException ex) {
+            rejectedNegative = true;
+        }
+        if (!rejectedNegative) {
+            throw new AssertionError("negative count was accepted");
+        }
+        return "repeatable; empty; negative rejected";
     }
 
-    // R4 | Ibrahim Shamsi | Stream 200 rows to workFile(). Read via B09; compare to a fresh generator with the same seed, in order.
-    // Expected: 200 exact rows
     private static String streamedFile() throws Exception {
-        // TODO Ibrahim Shamsi R4: Observe the result; never return the expected text without testing.
-        throw new UnsupportedOperationException("TODO: Ibrahim Shamsi R4");
+        Path path = workFile();
+        new SyntheticDataGenerator(352L).writeStudents(path, 200);
+        List<Student> loaded = new CsvStudentRepository(path).load();
+        List<Student> expected = Arrays.asList(new SyntheticDataGenerator(352L).generateStudents(200));
+        sameStudents(expected, loaded);
+        return loaded.size() + " exact rows";
     }
 }
