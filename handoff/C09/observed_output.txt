@@ -1,0 +1,17 @@
+runId: C09-938493b4
+testedCommit: 938493b4778287962dee04e0548d0799aa1b052e
+java.version: 17.0.21.1
+D1 | expected: IllegalArgumentException | actual: IllegalArgumentException | PASS
+D2 | expected: zero kept; 26 rejected | actual: zero kept; 26 rejected | PASS
+D3 | expected: None | actual: None | PASS
+D4 | expected: C001; read-only | actual: C001; read-only | PASS
+R1 | expected: 3 exact rows | actual: 3 exact rows | PASS
+R2 | expected: duplicate rejected; intact | actual: duplicate rejected; intact | PASS
+R3 | expected: repeatable; empty; negative rejected | actual: repeatable; empty; negative rejected | PASS
+R4 | expected: 200 exact rows | actual: 200 exact rows | PASS
+S1 | expected: 3x3; 6 placed | actual: 3x3; 6 placed | PASS
+S2 | expected: duplicate cell rejected | actual: duplicate cell rejected | PASS
+S3 | expected: None; Once; missing | actual: None; Once; missing | PASS
+S4 | expected: 0%; 80%; 90%; pending; missing | actual: 0%; 80%; 90%; pending; missing | PASS
+PASS 12 | FAIL 0 | TOTAL 12
+failedIds: []
