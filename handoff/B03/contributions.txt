@@ -75,13 +75,10 @@ Muhammad Adeel Ashraf (B02 lead and integrator)
     .xlsx tests (task assigned to Maaz Bin Fakhar).
 
 Laksh Kumar
-- <<FILL IN: what Laksh actually reviewed or tested, and his actual result>>
+- Review and test of the Stage 2 draft (Register.update, removeBySeatNo, RegisterDemo) is pending. Result will be posted on issue #17.
 
 Maaz Bin Fakhar
-- <<FILL IN: what Maaz actually tested with the real office files, and his actual result>>
+- Test with the real office files (AttendanceReader, AttendanceReaderDemo) is pending. Result will be posted on issue #17.
 
 Aazan Ali (independent tester)
-- <<FILL IN after Aazan posts his fresh-clone result on the Stage 2 pull request>>
-
-Asaad Bin Faisal
-- Away on Umrah. No Stage 2 task was assigned to him.
+- Independent fresh-clone retest will be posted on the Stage 2 pull request.
