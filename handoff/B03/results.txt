@@ -1,0 +1,138 @@
+=== RegisterDemo ===
+roster size : 3
+register size : 3
+iterator count: 3
+original size = 3
+Array copy size = 3
+HashSet copy size = 3
+original size after changes = 3
+
+=== AttendanceReaderDemo ===
+PASS: valid
+PASS: duplicate skipped
+PASS: bad rejected
+PASS: empty rejected
+PASS: wrong sheet rejected
+All tests passed!
+test 1 :60.0
+status :FORM_AND_FEE_REQUIRED
+test 2 :75.0
+status :ELIGIBLE
+test 3 :null
+status :INCOMPLETE
+test 4 :75.0
+status :ELIGIBLE
+Attendance tests completed
+
+
+==================================================
+B02 VERIFICATION - 23 DECEMBER 2026
+==================================================
+Environment: Windows PowerShell, JDK 17.0.12 (java and javac)
+Command: .\handoff\B03\run_demo.bat   (run twice; both runs passed)
+Apache POI: 5.2.5 (downloaded by setup_poi.bat)
+Office files: not in the project folder, so the demo used synthetic registers of 75 / 92 / 80 students.
+Note: the Log4j2 "could not find a logging implementation" line comes from Apache POI and is harmless.
+
+Summary: RegisterDemo 37 checks, AttendanceReaderDemo 29 checks, RosterReloadDemo 43 checks. All passed.
+
+Full output:
+
+=== Compiling ===
+
+=== RegisterDemo ===
+original size = 3
+Array copy size = 3
+HashSet copy size = 3
+original size after changes = 3
+roster size : 3
+register size : 3
+iterator count: 3
+PASS: add new seat
+PASS: duplicate seat is refused
+PASS: duplicate did not change the size
+PASS: lookup by seat
+PASS: unknown seat gives null
+PASS: name search ignores case
+PASS: null student rejected
+PASS: seat with a leading space rejected
+PASS: changing the returned copies leaves the register unchanged
+PASS: returned array holds no nulls after the copy was changed
+PASS: update an existing seat returns true
+PASS: update replaced all fields
+PASS: update keeps the size
+PASS: update of an unknown seat returns false
+PASS: failed update adds nothing
+PASS: remove an existing seat returns true
+PASS: removed seat is gone
+PASS: removing it again returns false
+PASS: size after removal
+PASS: null seat rejected by removeBySeatNo
+PASS: Course getters
+PASS: blank course code rejected
+PASS: null title rejected
+PASS: blank outline rejected
+PASS: unmarked lecture stays null
+PASS: percentage is null while a mark is missing
+PASS: missing mark gives INCOMPLETE
+PASS: total counts only present lectures
+PASS: correction changes the total
+PASS: 12 of 20 is 60%
+PASS: 60% needs form and fee
+PASS: 15 of 20 is 75%
+PASS: 75% is eligible
+PASS: 55% is not eligible
+PASS: lecture 21 rejected
+PASS: mark other than 0 or 1 rejected
+PASS: course and section codes must match
+
+Checks passed: 37
+REGISTER DEMO PASSED
+
+=== AttendanceReaderDemo ===
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+PASS: valid file gives two students
+PASS: students get the requested section
+PASS: same seat and same name is skipped
+PASS: same seat with a different name is rejected
+PASS: a sheet with no students is rejected
+PASS: an unknown sheet is rejected
+PASS: sheet name with a trailing space is found when asked for exactly
+PASS: the sheet name is not trimmed
+PASS: a seat with extra space is rejected
+PASS: null file rejected
+PASS: blank sheet name rejected
+PASS: null section name rejected
+PASS: 9 of 15 is 60%
+PASS: 60% needs form and fee
+PASS: 3 of 4 is 75%
+PASS: 75% is eligible
+PASS: a missing mark gives no percentage
+PASS: a missing mark is INCOMPLETE
+PASS: after the correction 3 of 4 is 75%
+PASS: correction makes the student eligible
+PASS: 2 of 4 (50%) is not eligible
+PASS: changing a mark changes the total
+NOTE: the three office files were not found in the project folder.
+NOTE: using synthetic registers of 75 / 92 / 80 students instead.
+Counts: 75 / 92 / 80
+Report made: out\b03\demo_attendance.xlsx
+PASS: the workbook has three sheets
+PASS: sheet 1 is Y2_A
+PASS: Y2_A has 75 student rows
+PASS: sheet 2 is Y3_B
+PASS: Y3_B has 92 student rows
+PASS: sheet 3 is Y4_A
+PASS: Y4_A has 80 student rows
+
+Checks passed: 29
+ATTENDANCE READER DEMO PASSED
+
+=== RosterReloadDemo ===
+Students saved:    6
+Students loaded:   6
+Register size:     6
+Checks passed:     43
+ROSTER RELOAD DEMO PASSED
+
+ALL B03 DEMOS PASSED
