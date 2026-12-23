@@ -20,9 +20,14 @@ Run `handoff/B03/run_demo.bat` from the command prompt or file explorer:
 1. Changes directory to the project root.
 2. Ensures Apache POI `5.2.5` is present in `handoff\B03\lib\`.
 3. Compiles sources with `javac --release 17 -encoding UTF-8` into `out\b03`.
-4. Runs `collection.RegisterDemo` and `collection.AttendanceReaderDemo`.
+4. Runs `collection.RegisterDemo`, `collection.AttendanceReaderDemo` and `collection.RosterReloadDemo`.
 5. Prints `ALL B03 DEMOS PASSED` on success or `B03 DEMO FAILED` on error.
 
-## 5. Clean Up Before Pushing to GitHub
+## 5. Office files (private)
+The three office attendance files (`BSCS (Morning) 2nd Year Section-A 2026(1).xls`, 3rd Year Section-B, 4th Year Section-A)
+are never committed. Put them in the project folder only to run the real-file check (counts 75 / 92 / 80). Without them
+the demo uses synthetic registers and says so. Keep real student data out of logs and screenshots.
+
+## 6. Clean Up Before Pushing to GitHub
 - Record your verified test output in `handoff/B03/results.txt` and review `handoff/B03/contributions.txt`.
-- Remove temporary build output (`out\b03` or `out/`) and any temporary test spreadsheets (`.xls`/`.xlsx`) before committing to `team/B03` so the repository stays clean.
+- Remove temporary build output (`out\b03`; it is already ignored by git) and any temporary test spreadsheets (`.xls`/`.xlsx`) before committing to `team/B03` so the repository stays clean.

@@ -57,3 +57,31 @@ Hooria:
  Manages student records using a HashSet. Its update() method updates student information, while removeBySeatNo() removes a student using their seat number. Both methods return true if successful and false if the student is not found.
 2. AttendanceRecord.java
  Manages student attendance for a course and section. It records attendance (1 = present, 0 = absent, null = unrecorded), calculates total attendance and percentage, and determines eligibility through getStatus(). It uses four statuses: INCOMPLETE, NOT_ELIGIBLE, FORM_AND_FEE_REQUIRED, and ELIGIBLE.
+
+==================================================
+B02 REPAIR AND EXTENSION (STAGE 2, ISSUE #17)
+==================================================
+
+Muhammad Adeel Ashraf (B02 lead and integrator)
+- Fixed setup_poi.bat (it was missing) and sources.txt (it contained prose, not a source list).
+- Wrote RosterReloadDemo: sorts a synthetic roster by seat number, saves and loads it with B09's
+  CsvStudentRepository, and fills a new Register (43 checks).
+- Updated run_demo.bat to run all three demos and to remove only out\b03.
+- Updated README.md, guide.md, results.txt and the UML diagram (B03_uml.drawio and B03-uml.png) to match the code.
+- Drafted, because the assigned teammates had not delivered by the deadline:
+  * Register.update() and removeBySeatNo(), RegisterDemo.main(), and the Course and AttendanceRecord tests
+    (task assigned to Laksh Kumar).
+  * AttendanceReader.read(File, String, SectionName) and the AttendanceReaderDemo import, attendance and
+    .xlsx tests (task assigned to Maaz Bin Fakhar).
+
+Laksh Kumar
+- <<FILL IN: what Laksh actually reviewed or tested, and his actual result>>
+
+Maaz Bin Fakhar
+- <<FILL IN: what Maaz actually tested with the real office files, and his actual result>>
+
+Aazan Ali (independent tester)
+- <<FILL IN after Aazan posts his fresh-clone result on the Stage 2 pull request>>
+
+Asaad Bin Faisal
+- Away on Umrah. No Stage 2 task was assigned to him.

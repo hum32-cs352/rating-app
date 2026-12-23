@@ -37,6 +37,42 @@ public class Register implements Iterable<Student> {
         return null;
     }
 
+    /**
+     * Replaces the student who has the same seat number with the given student.
+     *
+     * @return true if a student with that seat number was found and replaced,
+     *         false if there is no such student (the register is unchanged)
+     */
+    public boolean update(Student student) {
+        if (student == null) {
+            throw new IllegalArgumentException("Student cannot be null");
+        }
+        String seatNo = validateSeatNo(student.getSeatNo());
+
+        Student existing = findBySeatNo(seatNo);
+        if (existing == null) {
+            return false;
+        }
+        students.remove(existing);
+        students.add(student);
+        return true;
+    }
+
+    /**
+     * Removes the student with the given seat number.
+     *
+     * @return true if a student was removed, false if the seat number was not found
+     */
+    public boolean removeBySeatNo(String seatNo) {
+        validateSeatNo(seatNo);
+
+        Student existing = findBySeatNo(seatNo);
+        if (existing == null) {
+            return false;
+        }
+        return students.remove(existing);
+    }
+
     public Student[] searchByName(String query) {
         if (query == null || query.isBlank()) {
             throw new IllegalArgumentException("Name query cannot be null or blank");

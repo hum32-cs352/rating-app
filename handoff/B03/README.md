@@ -1,24 +1,48 @@
-Markdown
-# Team B03 Handoff (`src/collection`)
+# B03 Register and Attendance (`src/collection`)
 
-This handoff covers the consolidated `collection` package and supporting artifacts for **Team B03** on the `team/B03` branch.
+Team B03 wrote the original `collection` package (PR #14). Team B02 reviewed it, repaired it and extended it
+(issue #17). This handoff describes the finished module. The UML diagram below shows the real classes.
 
-## Core Classes (`src/collection/`)
-- `Course`  Represents course metadata and section details.
-- `Register`  Manages registered students, seat-number lookups, name searches, defensive copies (`getAll()`, `getStudents()`), and iteration (`Iterable<Student>`).
-- `AttendanceRecord`  Tracks lecture attendance marks (`0`/`1`/unmarked), calculates attendance percentages, and determines eligibility status (`INCOMPLETE`, `NOT_ELIGIBLE`, `FORM_AND_FEE_REQUIRED`, `ELIGIBLE`).
-- `AttendanceReader`  Imports student rosters from Excel workbooks (`.xls`/`.xlsx`), validates entries, and exports multi-sheet attendance reports using Apache POI.
-- `RegisterDemo` & `AttendanceReaderDemo` Exercise register snapshots, roster integration, attendance calculations, and report generation.
+![B03 UML class diagram](B03-uml.png)
 
-## Requirements
-- **Java 17** (`javac --release 17`)
-- **Apache POI (`5.2.5`)** JARs placed in `handoff/B03/lib/` (via `handoff/B03/setup_poi.bat`)
+Source of the diagram: `B03_uml.drawio` (open it at diagrams.net).
 
-## Handoff Files (`handoff/B03/`)
-- `README.md` High-level overview of the B03 `collection` module.
-- `guide.md`  Step-by-step build, execution, and handoff instructions.
-- `contributions.txt`  Summary of team contributions.
-- `results.txt`  Test and demo execution output.
-- `sources.txt`  Java source file list passed to `javac @handoff\B03\sources.txt`.
-- `run_demo.bat`  Compiles the project with Java 17 and runs the B03 demos.
-- `setup_poi.bat` Prepares Apache POI `5.2.5` dependencies in `handoff/B03/lib/`.
+## Classes (`src/collection/`)
+- `Course` - course code, title and outline file. Rejects null or blank values.
+- `Register` - the students of one class. `add`, `findBySeatNo`, `update`, `removeBySeatNo`, `searchByName`,
+  and defensive copies with `getAll()` and `getStudents()`. It is `Iterable<Student>`.
+  `update()` and `removeBySeatNo()` return `true` when a student was changed and `false` when the seat is not found.
+- `AttendanceRecord` - lecture marks (`1` present, `0` absent, unmarked), total, percentage and status:
+  `INCOMPLETE`, `NOT_ELIGIBLE`, `FORM_AND_FEE_REQUIRED` (60% up to 75%), `ELIGIBLE` (75% or more).
+- `AttendanceReader` - `read(File, String, SectionName)` reads seat numbers (column C) and names (column D) from
+  Excel row 8 of one sheet. The sheet name is not trimmed because one office sheet is called `"BSCS "`.
+- `RegisterDemo` - tests Register, Course and AttendanceRecord.
+- `AttendanceReaderDemo` - tests the reader and the attendance rules, then writes one `.xlsx` with three sheets
+  (`Y2_A`, `Y3_B`, `Y4_A`) to `out\b03\demo_attendance.xlsx`.
+- `RosterReloadDemo` - sorts a synthetic roster by seat number, saves and loads it with B09's
+  `CsvStudentRepository`, and fills a new `Register`.
+
+Reused from other modules: A02 `Student`, `Section`, `SectionName` and B09 `StudentRepository`, `CsvStudentRepository`.
+
+## How to run (Windows, JDK 17)
+1. Check `java -version` and `javac -version` show 17.
+2. From the project folder run `handoff\B03\run_demo.bat`. The first run calls `setup_poi.bat`, which downloads
+   Apache POI 5.2.5 into `handoff\B03\lib\` (internet needed once).
+3. The runner removes and recreates only `out\b03\`, compiles with `javac --release 17`, and runs
+   `RegisterDemo`, `AttendanceReaderDemo` and `RosterReloadDemo`.
+4. Success ends with `ALL B03 DEMOS PASSED`.
+
+Office files: the three office attendance files are private and are not in the repository. If they are in the
+project folder, the demo reads them and checks the counts (Year 2 A: 75, Year 3 B: 92, Year 4 A: 80). If they are
+missing, the demo says so and uses synthetic registers of the same sizes. Only synthetic data and counts are published.
+
+## Handoff files (`handoff/B03/`)
+- `README.md`, `guide.md` - overview and build guide.
+- `contributions.txt`, `results.txt` - who did what, and the verified output.
+- `sources.txt` - one source path per line for `javac @handoff\B03\sources.txt`.
+- `run_demo.bat`, `setup_poi.bat` - runner and Apache POI setup.
+- `B03_uml.drawio`, `B03-uml.png` - UML class diagram.
+
+## Credits
+Original B03 authors: see `contributions.txt` (Aiman, Ayesha, Rohma, Hooria).
+B02 repairs and extensions: see the B02 section of `contributions.txt`.
