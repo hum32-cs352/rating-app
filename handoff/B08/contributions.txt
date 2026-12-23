@@ -1,0 +1,93 @@
+
+B08 contributions - Original Team B08 and B02 Integration Team
+
+Student Assessment Viewer and CSV/TXT Export
+Original assignment: Issue #9, PR #11, branch team/B08
+B02 integration: Issue #16, branch team/B02-viewer
+
+==================================================
+ORIGINAL TEAM B08 CONTRIBUTIONS
+==================================================
+
+Amna Rehman (original coordinator and publisher)
+
+- AssessmentViewer.java (student assessment viewer and formatter registration)
+- Collected and integrated the team's B08 files
+- Prepared sources.txt and run_report.bat
+- Updated README.md and prepared the B08 handoff files
+- Tested Java 17 compilation and CSV/TXT execution
+- Corrected the report runner paths and Main class after review feedback
+- Maintained original Pull Request #11
+
+Areeba Sarki
+
+- ReportTable.java (assessment report table)
+- TextReportWriter.java (TXT export)
+- Reviewed public methods, UML diagram and code
+- Reviewed file paths and identified incorrect paths in the B08 report runner
+
+Mariam Imran
+
+- CsvReportWriter.java (CSV export)
+- Independently tested the published B08 submission using JDK 17 and a fresh ZIP extraction
+- Tested manual compilation, CSV/TXT execution and the B08 report runner
+- Prepared the independent Task 7 testing report
+
+==================================================
+B02 INTEGRATION CONTRIBUTIONS
+==================================================
+
+Muhammad Adeel Ashraf (B02 team lead and integrator)
+
+- Took responsibility for ReportTable validation and defensive copying
+- Improved and tested CSV/TXT report writer behavior
+- Added ReportTableTest.java and ReportWriterTest.java
+- Implemented MidtermRecordFormatter.java for C06 records
+- Implemented ProjectRecordFormatter.java for C07 records
+- Updated DemoData.java to use real C06 and C07 record types
+- Implemented IntegratedReportDemo.java
+- Added integrated CSV/TXT content verification for overview, selected activities and reflection details
+- Updated B08 source list, runner and README
+- Coordinated integration and verification
+
+Aazan Ali
+
+- Updated AssessmentViewer.java validation
+- Added AssessmentViewerValidationCheck.java
+- Verified null input and invalid selection handling
+- Verified selected activity ordering and reflection-view requirements
+
+==================================================
+CORRECTIONS AFTER SUPERVISOR REVIEW (22 DECEMBER 2026)
+==================================================
+
+Muhammad Adeel Ashraf (B02 team lead and integrator)
+
+- ReportTable.toText(): escapes backslash, vertical bar, tab, carriage return
+  and line feed, and aligns the columns
+- TextReportWriter now writes ReportTable.toText() directly
+- AssessmentViewer.display(): println() replaced by print() (no extra blank line)
+- run_report.bat: both del commands removed; cleanup restricted to out/B08/;
+  demos now run with out/B08 as the working directory
+- Updated ReportTableTest (18 checks), ReportWriterTest (24 checks) and
+  AssessmentViewerValidationCheck (13 checks) for the new behaviour
+- Updated README.md, test-results.txt and the pull request description
+
+Aazan Ali, Asaad Bin Faisal, Maaz Bin Fakhar and Laksh Kumar are listed for the
+corrections assigned to them by the supervisor. Each person's own contribution
+or test result is recorded here only after that person posts it from their own
+GitHub account. Corrections above that fall in a teammate's assigned file were
+made by Adeel and are credited to him.
+
+==================================================
+TESTING AND VERIFICATION
+==================================================
+
+- Java 17 compilation verified
+- ReportTable tests passed
+- CSV/TXT writer tests passed
+- AssessmentViewer validation tests passed (13/13)
+- Integrated export verification passed for all three tables in CSV and TXT
+- Main demonstration completed successfully
+
+See test-results.txt for the recorded test output.

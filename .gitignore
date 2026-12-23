@@ -26,3 +26,6 @@ replay_pid*
 # Java build output
 /out/
 *.class
+
+# Generated B08 report files
+/reports/
