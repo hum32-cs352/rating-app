@@ -11,15 +11,14 @@ import java.util.Map;
 import java.util.concurrent.Callable;
 
 public final class AssessmentTestRunner {
-    private AssessmentTestRunner() {
-    }
-
+    private AssessmentTestRunner() { }
     private static final List<String> rows = new ArrayList<>();
     private static final List<String> failedIds = new ArrayList<>();
     private static final List<String> EXPECTED_IDS = List.of(
             "D1", "D2", "D3", "D4",
             "R1", "R2", "R3", "R4",
-            "S1", "S2", "S3", "S4");
+            "S1", "S2", "S3", "S4"
+    );
 
     public static void main(String[] args) throws Exception {
         rows.clear();
@@ -41,8 +40,7 @@ public final class AssessmentTestRunner {
             actual = error.getClass().getSimpleName() + ": " + error.getMessage();
         }
         boolean ok = !threw && expected.equals(actual);
-        if (!ok)
-            failedIds.add(id);
+        if (!ok) failedIds.add(id);
         String line = id + " | expected: " + expected + " | actual: " + actual
                 + " | " + (ok ? "PASS" : "FAIL");
         rows.add(line);
@@ -80,7 +78,6 @@ public final class AssessmentTestRunner {
         String totals = "PASS " + passed + " | FAIL " + failed + " | TOTAL " + total;
         System.out.println(totals);
 
-        // Always write reports even when checks fail or counts are inconsistent.
         writeReport(commit, totals);
 
         if (failed > 0 || !problems.isEmpty()) {
@@ -99,8 +96,11 @@ public final class AssessmentTestRunner {
         Path outDir = Path.of("out", "C09");
         Files.createDirectories(outDir);
         String jdk = System.getProperty("java.version");
+        String shortCommit = commit.length() > 8 ? commit.substring(0, 8) : commit;
+        String runId = "C09-" + shortCommit;
 
         StringBuilder txt = new StringBuilder();
+        txt.append("runId: ").append(runId).append('\n');
         txt.append("testedCommit: ").append(commit).append('\n');
         txt.append("java.version: ").append(jdk).append('\n');
         for (String row : rows) {
@@ -111,21 +111,31 @@ public final class AssessmentTestRunner {
         Files.writeString(outDir.resolve("observed_output.txt"), txt.toString(), StandardCharsets.UTF_8);
 
         StringBuilder csv = new StringBuilder();
-        csv.append("testedCommit,javaVersion,id,expected,actual,status\r\n");
+        csv.append("Run ID,Test ID,Suite,Result,Expected,Actual,JDK,Tested commit\r\n");
         for (String row : rows) {
             String[] parts = row.split(" \\| ", 4);
             String id = parts.length > 0 ? parts[0] : "";
+            String suite = suiteFor(id);
             String expected = parts.length > 1 ? stripPrefix(parts[1], "expected: ") : "";
             String actual = parts.length > 2 ? stripPrefix(parts[2], "actual: ") : "";
             String status = parts.length > 3 ? parts[3] : "";
-            csv.append(csvField(commit)).append(',')
-                    .append(csvField(jdk)).append(',')
-                    .append(csvField(id)).append(',')
-                    .append(csvField(expected)).append(',')
-                    .append(csvField(actual)).append(',')
-                    .append(csvField(status)).append("\r\n");
+            csv.append(csvField(runId)).append(',')
+               .append(csvField(id)).append(',')
+               .append(csvField(suite)).append(',')
+               .append(csvField(status)).append(',')
+               .append(csvField(expected)).append(',')
+               .append(csvField(actual)).append(',')
+               .append(csvField(jdk)).append(',')
+               .append(csvField(commit)).append("\r\n");
         }
         Files.writeString(outDir.resolve("observed_output.csv"), csv.toString(), StandardCharsets.UTF_8);
+    }
+
+    private static String suiteFor(String id) {
+        if (id.startsWith("D")) return "Domain";
+        if (id.startsWith("R")) return "Repository";
+        if (id.startsWith("S")) return "Service";
+        return "Other";
     }
 
     private static String stripPrefix(String text, String prefix) {
