@@ -1,0 +1,59 @@
+Aiman:
+Authored Course and core Register operations (add, findBySeatNo, searchByName, and seat validation).
+AYESHA :
+1. AttendanceReader.java
+AttendanceReader()*: This is the constructor. It doesn't do any work by itself, it just creates an object of this class so we can use its methods.
+- *read(File file, String sheetName, Section section)*: This is the main method of this class. It opens the Excel file and reads the students from the given sheet.
+    - In the beginning, it checks whether the file, sheet name, or section is missing. If anything is missing, it throws an error.
+    - After that, it opens the workbook using `WorkbookFactory`.
+    - The sheet is searched by its exact name. The name is not trimmed because in one file the sheet name is `"BSCS "` with a space at the end.
+    - The loop starts from `r = 7`, because Row 8 in Excel is index 7 in Java.
+    - In every row, Seat No. is taken from Column C and Name is taken from Column D.
+    - If both Seat and Name are empty, that row is ignored.
+    - If only one of them is empty, the method throws an error because both are needed.
+    - If the Seat No. has an extra space in the start or end, it is also treated as an error.
+    - If the same seat appears again with the same name, it is considered a duplicate and skipped.
+    - If the same seat appears again with a different name, it throws an error because one seat cannot belong to two students.
+    - In the end, if no student is found in the sheet, it throws an error. Otherwise, it returns the `Register` with all the students.
+- *getText(DataFormatter f, Cell c)*: This is a small helper method. It changes the value of an Excel cell into text. If the cell is empty, it returns an empty string. It is used to read Seat and Name safely.
+
+2. AttendanceReaderDemo.java
+
+This class is made for testing and for showing a complete demo. It does not use real attendance, it creates test data.
+
+- *main(String[] args)*: This is where the program starts. It first runs `testImport()` to check that everything is working, and then it runs `runFullDemo()` to create the final report. If both work correctly, it prints `All tests passed!`
+- *testImport()*: This method tests the `read()` method with 5 different cases:
+    - *1. Valid*: Two correct students are given, so it should return 2 students.
+    - *2. Duplicate*: The same seat and same name are given twice, so one should be skipped and the result should be 1.
+    - *3. Bad*: The same seat with two different names is given, so it should throw an error.
+    - *4. Empty*: An empty file is given, so it should throw an error.
+    - *5. Wrong sheet*: A sheet name that does not exist is given, so it should throw an error.
+    - If any test does not work as expected, it throws a `RuntimeException`.
+- *makeFile(String fileName, String sheetName, String[][] students)*: This is a helper method for testing. It creates a small `.xls` file with the given sheet name and students. The students are added from Row 8, Seat in Column C and Name in Column D. It returns the file so that `testImport()` can use it.
+- *populateDemo(Register reg, Course course, Section section)*: This method creates fake attendance for the demo.
+    - For every student, it makes an `AttendanceRecord` with 15 lectures.
+    - Each lecture is filled with a random 0 or 1 using `Random(352)`. The same seed is used so the result stays the same every time.
+    - After that, the list is sorted by Seat No. using bubble sort so the report looks organised.
+- *writeReport(Path outPath, Map<String, List<AttendanceRecord>> data)*: This method creates one `.xlsx` file with 3 sheets: `Y2_A`, `Y3_B`, and `Y4_A`.
+    - Row 0 has the line `SYNTHETIC ATTENDANCE — TEST DATA ONLY`.
+    - Row 1 has the header: Seat, Name, Lecture 1 to 15, Total, %, Status.
+    - From Row 2 onwards, there is one row for each student with their marks, total, percentage, and status.
+    - At the end, it saves the file and prints `Report made`.
+- *runFullDemo()*: This method runs the full demo.
+    - It reads 3 real files: 2nd Year Section-A, 3rd Year Section-B, and 4th Year Section-A.
+    - It prints how many students were found in each file.
+    - It calls `populateDemo()` for each year to make fake attendance.
+    - It puts all three in a `Map` and calls `writeReport()` to make `demo_attendance.xlsx`.
+
+ROHMA:
+1. Register.java* 
+My responsibility is to implement `getAll()`, `getStudents()`, and `iterator()`. The `getAll()` method returns registered students as an array, `getStudents()` returns a copy of the HashSet, and `iterator()` allows us to access students one by one without directly modifying the original collection.
+ *2.RegisterDemo.java* My responsibility is to implement main()`, `testSnapshots()`, and testIntegration()`. The `main()` method runs the tests, `testSnapshots()` checks whether the returned collections are independent copies, and `testIntegration()` checks whether the different Register methods work together correctly.
+ *3.AttendanceReaderDemo.java* 
+My responsibility is to implement `populateDemo()` and `testAttendance()`. The `populateDemo()` method creates sample attendance records for students with different attendance situations, including 60%, 75%, incomplete attendance, and corrected attendance. The testAttendance()` method checks the attendance percentages and their corresponding statuses.
+
+Hooria:
+1. Register.java
+ Manages student records using a HashSet. Its update() method updates student information, while removeBySeatNo() removes a student using their seat number. Both methods return true if successful and false if the student is not found.
+2. AttendanceRecord.java
+ Manages student attendance for a course and section. It records attendance (1 = present, 0 = absent, null = unrecorded), calculates total attendance and percentage, and determines eligibility through getStatus(). It uses four statuses: INCOMPLETE, NOT_ELIGIBLE, FORM_AND_FEE_REQUIRED, and ELIGIBLE.
