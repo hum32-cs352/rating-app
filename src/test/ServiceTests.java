@@ -38,8 +38,8 @@ public final class ServiceTests {
         new CsvStudentRepository(path).save(RepositoryTests.sample());
         List<Student> reloaded = new CsvStudentRepository(path).load();
 
-        Student noor = reloaded.get(0);
-        Student rafi = reloaded.get(1);
+        Student noor = reloaded.get(0); // C001
+        Student rafi = reloaded.get(1); // C002
 
         Reflection a1 = new Reflection("A1", COURSE, TERM, SectionName.C, Purpose.FORMATIVE, SLOT);
         Mid a2 = mid();
@@ -66,8 +66,9 @@ public final class ServiceTests {
         records.add(rafiA2);
         records.add(rafiA3);
         if (duplicate) {
-            records.add(noorA1);
+            records.add(form(noor, a1, "Once")); // new object, same cell
         }
+        Collections.reverse(records); // placement must not depend on input order
 
         List<Assessment> activities = List.of(a1, a2, a3);
         return new AssessmentMatrix(COURSE, TERM, SectionName.C, reloaded, activities, records);
@@ -116,7 +117,7 @@ public final class ServiceTests {
                     }
                     Class<?> expectedType = (c == 0) ? ReflectionRecord.class
                             : (c == 1) ? MidtermRecord.class
-                                    : ProjectRecord.class;
+                            : ProjectRecord.class;
                     if (!expectedType.isInstance(rec)) {
                         throw new AssertionError("wrong record type at (" + r + "," + c + "): expected "
                                 + expectedType.getSimpleName() + ", got " + rec.getClass().getSimpleName());
