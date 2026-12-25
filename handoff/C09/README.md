@@ -1,6 +1,6 @@
 # C09 Integration and Regression Tests
 
-[C09_UML.png]
+![C09_UML.png](C09_UML.png)
 
 ## Commands
 
