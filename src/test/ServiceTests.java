@@ -38,8 +38,8 @@ public final class ServiceTests {
         new CsvStudentRepository(path).save(RepositoryTests.sample());
         List<Student> reloaded = new CsvStudentRepository(path).load();
 
-        Student noor = reloaded.get(0); // C001
-        Student rafi = reloaded.get(1); // C002
+        Student noor = reloaded.get(0);
+        Student rafi = reloaded.get(1);
 
         Reflection a1 = new Reflection("A1", COURSE, TERM, SectionName.C, Purpose.FORMATIVE, SLOT);
         Mid a2 = mid();
@@ -105,6 +105,21 @@ public final class ServiceTests {
                 if (r < 2) {
                     if (rec == null) {
                         throw new AssertionError("missing record at (" + r + "," + c + ")");
+                    }
+                    String expectedSeat = matrix.getRowIds().get(r);
+                    String expectedActivity = matrix.getColumnIds().get(c);
+                    if (!expectedSeat.equals(rec.getStudent().getSeatNo())
+                            || !expectedActivity.equals(rec.getAssessment().getId())) {
+                        throw new AssertionError("wrong record at (" + r + "," + c + "): expected "
+                                + expectedSeat + "/" + expectedActivity + ", got "
+                                + rec.getStudent().getSeatNo() + "/" + rec.getAssessment().getId());
+                    }
+                    Class<?> expectedType = (c == 0) ? ReflectionRecord.class
+                            : (c == 1) ? MidtermRecord.class
+                                    : ProjectRecord.class;
+                    if (!expectedType.isInstance(rec)) {
+                        throw new AssertionError("wrong record type at (" + r + "," + c + "): expected "
+                                + expectedType.getSimpleName() + ", got " + rec.getClass().getSimpleName());
                     }
                     placed++;
                 } else if (rec != null) {
