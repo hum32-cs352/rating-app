@@ -1,0 +1,5 @@
+src/test/AssessmentTestRunner.java
+src/test/DomainTests.java
+src/test/RepositoryTests.java
+src/test/ServiceTests.java
+src/testdata/SyntheticDataGenerator.java

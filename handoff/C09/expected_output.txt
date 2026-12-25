@@ -1,0 +1,51 @@
+C09 | Expected outcomes, not a test run. JDK 17. Invented data only.
+Each check must use actual observations. A correct rejection counts as PASS.
+Match all 12 IDs once. Target totals: PASS 12 | FAIL 0 | TOTAL 12
+
+D1   Hamza Kashif / blankSeat()
+Test:     Construct a Student with a whitespace-only seat, valid name and section C.
+Expected: IllegalArgumentException
+
+D2   Hamza Kashif / midtermBounds()
+Test:     For the same student and Mid, check 0/25 is stored as zero, then try 26/25.
+Expected: zero kept; 26 rejected
+
+D3   Musfirah Owais / answerCopy()
+Test:     Set CONSULTATIONS to None. Build SelfReflection. Mutate the source map to Once; read the stored answer.
+Expected: None
+
+D4   Musfirah Owais / teamCopy()
+Test:     Build Team from Arrays.asList(array). Replace array[0]. Check original seat and that getMembers().clear() is refused.
+Expected: C001; read-only
+
+R1   Minhal Anjum / rosterRoundTrip()
+Test:     Save sample() via B09, reopen with a new repository for the same path. Compare all four fields and order.
+Expected: 3 exact rows
+
+R2   Minhal Anjum / safeDuplicate()
+Test:     Save a valid roster. Try saving a duplicate seat to that path. Require IllegalArgumentException and unchanged bytes.
+Expected: duplicate rejected; intact
+
+R3   Ibrahim Shamsi / repeatableData()
+Test:     Compare default and seed 352L for three rows by value. Require separate arrays, zero length for 0 and rejection of -1.
+Expected: repeatable; empty; negative rejected
+
+R4   Ibrahim Shamsi / streamedFile()
+Test:     Stream 200 rows to workFile(). Read via B09; compare to a fresh generator with the same seed, in order.
+Expected: 200 exact rows
+
+S1   Sabeeh Rizvi / matrixLayout()
+Test:     Check 3 rows, 3 columns, IDs C001/C002/C003 and A1/A2/A3 in order, and six correctly placed records.
+Expected: 3x3; 6 placed
+
+S2   Sabeeh Rizvi / duplicateCell()
+Test:     Confirm a valid matrix builds. Repeat C001/A1 in the input list. C04 must reject that duplicate cell.
+Expected: duplicate cell rejected
+
+S3   Filzah Tajammul / reflectionStates()
+Test:     Read CONSULTATIONS via getPortfolio().getReflection().getAnswer(...). Check C003 has no A1 record.
+Expected: None; Once; missing
+
+S4   Filzah Tajammul / markStates()
+Test:     Check raw 0, 20, 18 and 0%, 80%, 90% independently. Require C002/A3 record with null marks and percentage, C003/A2 and A3 absent.
+Expected: 0%; 80%; 90%; pending; missing

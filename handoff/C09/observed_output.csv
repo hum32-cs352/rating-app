@@ -1,0 +1,13 @@
+Run ID,Test ID,Suite,Result,Expected,Actual,JDK,Tested commit
+C09-938493b4,D1,Domain,PASS,IllegalArgumentException,IllegalArgumentException,17.0.21.1,938493b4778287962dee04e0548d0799aa1b052e
+C09-938493b4,D2,Domain,PASS,zero kept; 26 rejected,zero kept; 26 rejected,17.0.21.1,938493b4778287962dee04e0548d0799aa1b052e
+C09-938493b4,D3,Domain,PASS,None,None,17.0.21.1,938493b4778287962dee04e0548d0799aa1b052e
+C09-938493b4,D4,Domain,PASS,C001; read-only,C001; read-only,17.0.21.1,938493b4778287962dee04e0548d0799aa1b052e
+C09-938493b4,R1,Repository,PASS,3 exact rows,3 exact rows,17.0.21.1,938493b4778287962dee04e0548d0799aa1b052e
+C09-938493b4,R2,Repository,PASS,duplicate rejected; intact,duplicate rejected; intact,17.0.21.1,938493b4778287962dee04e0548d0799aa1b052e
+C09-938493b4,R3,Repository,PASS,repeatable; empty; negative rejected,repeatable; empty; negative rejected,17.0.21.1,938493b4778287962dee04e0548d0799aa1b052e
+C09-938493b4,R4,Repository,PASS,200 exact rows,200 exact rows,17.0.21.1,938493b4778287962dee04e0548d0799aa1b052e
+C09-938493b4,S1,Service,PASS,3x3; 6 placed,3x3; 6 placed,17.0.21.1,938493b4778287962dee04e0548d0799aa1b052e
+C09-938493b4,S2,Service,PASS,duplicate cell rejected,duplicate cell rejected,17.0.21.1,938493b4778287962dee04e0548d0799aa1b052e
+C09-938493b4,S3,Service,PASS,None; Once; missing,None; Once; missing,17.0.21.1,938493b4778287962dee04e0548d0799aa1b052e
+C09-938493b4,S4,Service,PASS,0%; 80%; 90%; pending; missing,0%; 80%; 90%; pending; missing,17.0.21.1,938493b4778287962dee04e0548d0799aa1b052e
