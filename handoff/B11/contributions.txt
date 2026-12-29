@@ -1,0 +1,50 @@
+============================================================
+B11 INTERACTIVE ASSESSMENT MENU - TEAM CONTRIBUTIONS
+CS-352 | University of Karachi | Team D-bugs
+Branch: team/B11 | Tested commit: 838cce9a7978716e76b03da3c8ceacd0157b7871
+============================================================
+
+*** COORDINATOR: ABDUL AHAD ***
+
+Assigned methods
+  - MenuInput.readOrExit
+  - AssessmentMenuController: constructor and run()
+  - Main.java (supplied launcher, maintained)
+
+Project coordination
+  - Commented first on the B11 issue and set up the team's work plan.
+  - Created the team/B11 branch and organised the team's code.
+  - Combined all members' stage 1 and stage 2 work into one project.
+  - Merged the reviewed B08 viewer (integration) into team/B11.
+
+Testing and release
+  - Ran the input checks (PASS 37, FAIL 0) and the teacher demo session.
+  - Opened and maintained pull request #22 and posted the tested commit IDs.
+  - Added test-results.txt from the independent tester, unchanged.
+  - Prepared README.md and contributions.txt.
+
+------------------------------------------------------------
+TEAM MEMBERS
+------------------------------------------------------------
+
+Hamza Ahmed Khan
+  - MenuOption (menu codes 0-6, labels, fromInput)
+  - showActivities
+  - Verified with run_menu.bat demo.
+
+Talha Javed
+  - parseIds
+  - handleChoice and showReport
+  - Verified with run_menu.bat demo.
+
+Muhammad Taimoor Haleem
+  - exportPath
+  - saveReport and showLast
+  - Verified with run_menu.bat demo.
+
+Muhammd Khubaib (independent tester)
+  - MenuInputTest and AssessmentMenuTest
+  - Tested commit 838cce9a7978716e76b03da3c8ceacd0157b7871 from a fresh
+    clone. Result: PASS 32, FAIL 0 (see test-results.txt).
+
+============================================================
