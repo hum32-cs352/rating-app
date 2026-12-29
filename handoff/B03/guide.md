@@ -31,3 +31,6 @@ the demo uses synthetic registers and says so. Keep real student data out of log
 ## 6. Clean Up Before Pushing to GitHub
 - Record your verified test output in `handoff/B03/results.txt` and review `handoff/B03/contributions.txt`.
 - Remove temporary build output (`out\b03`; it is already ignored by git) and any temporary test spreadsheets (`.xls`/`.xlsx`) before committing to `team/B03` so the repository stays clean.
+## B01 Commands (run from rating-app/)
+- Demo (synthetic students, writes out/b03/demo_attendance.xlsx): handoff\B03\run_demo.bat
+- Office counts only (no workbook; keep original .xls files outside rating-app/): handoff\B03\run_demo.bat office "C:\CS352\rosters"

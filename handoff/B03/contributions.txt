@@ -82,3 +82,8 @@ Maaz Bin Fakhar
 
 Aazan Ali (independent tester)
 - Independent fresh-clone retest will be posted on the Stage 2 pull request.
+B01 Handover (base cc4d1016e6093043b1d5e78b649585d4017230fd, Issue #25, PR #26):
+- Abdul Bari Kunbhar (Bari-0659) - Coordinator: OfficeCounts.main(), run_demo.bat office mode, sources.txt, README.md, guide.md, contributions.txt, PR #26 integration.
+- M. Ahmed (MAhmed-39) - Excel import (AttendanceReader.read(), AttendanceReaderDemo.testImport()) and covering M. Sameer Hashmi for Register/CSV (Register.validateSeatNo() strip(), RosterReloadDemo.main()).
+- M. Ayaan Zeeshan (muhammadayaan2276) - Attendance (AttendanceRecord constructor, testAttendance(), runFullDemo()) and UML (B03_uml.drawio, B03-uml.png).
+- Daniyal Mushtaq (daniyalmushtaq0101) - Independent test (checkReport(), findProblem(), text(), sameNumber()), fresh-clone retest, and office count check.

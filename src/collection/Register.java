@@ -109,7 +109,7 @@ public class Register implements Iterable<Student> {
         if (seatNo == null || seatNo.isBlank()) {
             throw new IllegalArgumentException("Seat number cannot be null or blank");
         }
-        if (!seatNo.equals(seatNo.trim())) {
+        if (!seatNo.equals(seatNo.strip())) {
             throw new IllegalArgumentException("Seat number cannot have leading or trailing spaces");
         }
         return seatNo;

@@ -46,3 +46,7 @@ missing, the demo says so and uses synthetic registers of the same sizes. Only s
 ## Credits
 Original B03 authors: see `contributions.txt` (Aiman, Ayesha, Rohma, Hooria).
 B02 repairs and extensions: see the B02 section of `contributions.txt`.
+
+## B01 Commands (run from rating-app/)
+- Demo (synthetic students, writes out/b03/demo_attendance.xlsx): handoff\B03\run_demo.bat
+- Office counts only (no workbook; keep original .xls files outside rating-app/): handoff\B03\run_demo.bat office "C:\CS352\rosters"

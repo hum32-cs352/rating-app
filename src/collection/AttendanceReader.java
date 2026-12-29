@@ -36,7 +36,7 @@ public class AttendanceReader {
         DataFormatter formatter = new DataFormatter();
 
         try (InputStream in = new FileInputStream(file);
-             Workbook workbook = WorkbookFactory.create(in)) {
+             Workbook workbook = openWorkbook(in)) {
 
             // Do not trim the sheet name: one office sheet is called "BSCS " with a space.
             Sheet sheet = workbook.getSheet(sheetName);
@@ -58,7 +58,9 @@ public class AttendanceReader {
                     continue;
                 }
                 if (seat.isEmpty() || name.isEmpty()) {
-                    throw new IllegalArgumentException("Row " + (r + 1) + ": seat and name are required");
+                    String missing = name.isEmpty() ? "name" : "seat number";
+                    throw new IllegalArgumentException(
+                    sheetName.strip() + ", row " + (r + 1) + ": missing " + missing);
                 }
                 if (!seat.equals(seat.strip())) {
                     throw new IllegalArgumentException("Row " + (r + 1) + ": seat has extra space");
@@ -78,6 +80,17 @@ public class AttendanceReader {
             }
             return result;
         }
+    }
+
+    private Workbook openWorkbook(InputStream in) throws IOException {
+        try {
+        return WorkbookFactory.create(in);
+        } 
+        
+        catch (RuntimeException e) {
+        throw new IOException("Cannot read workbook: empty or corrupt file", e);
+        }
+
     }
 
     private String getText(DataFormatter formatter, Cell cell) {

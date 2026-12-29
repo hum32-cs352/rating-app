@@ -1,3 +1,5 @@
+
+
 package collection;
 
 import domain.Section;
@@ -22,6 +24,13 @@ public class AttendanceRecord {
         if (!course.getCourseCode().equals(section.getCourseCode())) {
             throw new IllegalArgumentException(
                 "Course and Section codes must match"
+            );
+        }
+
+        // Reject a student from a different section.
+        if (student.getSectionName() != section.getSectionName()) {
+            throw new IllegalArgumentException(
+                "Student and Section names must match"
             );
         }
 

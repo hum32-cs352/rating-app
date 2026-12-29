@@ -68,6 +68,39 @@ public final class RosterReloadDemo {
                         "same optional enrolment number for the seat");
             }
 
+            // 5. Reject spaced seat numbers, then edit, delete, save and reload.
+            for (String spaced : new String[]{"S-001\u2003", "\u2003S-001"}) {
+            boolean rejected = false;
+            try {
+                register.removeBySeatNo(spaced);
+                } 
+            catch (IllegalArgumentException e) {
+                rejected = true;
+                }
+            check(rejected, "seat with U+2003 is rejected");
+            }
+            check("Ali Raza".equals(register.findBySeatNo("S-001").getName()),
+            "record stays intact");
+
+            check(register.update(new Student("S-001", "Demo One", SectionName.A, "000001")),
+            "S-001 renamed");
+            check(register.removeBySeatNo("S-002"), "S-002 deleted");
+
+            List<Student> edited = new ArrayList<>(register.getStudents());
+            edited.sort(Comparator.comparing(Student::getSeatNo));
+            repository.save(edited);
+            List<Student> reloaded = new CsvStudentRepository(file).load();
+
+            check(reloaded.size() == 5, "five students after reload");
+            check(reloaded.stream().noneMatch(s -> s.getSeatNo().equals("S-002")),
+            "S-002 is absent");
+            Student first = reloaded.get(0);
+            check(first.getSeatNo().equals("S-001")
+            && first.getName().equals("Demo One")
+            && first.getSectionName() == SectionName.A
+            && "000001".equals(first.getEnrolmentNo()),
+            "first row is correct");
+
             System.out.println();
             System.out.println("Students saved:    " + roster.size());
             System.out.println("Students loaded:   " + loaded.size());
