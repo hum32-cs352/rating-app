@@ -1,7 +1,7 @@
 @echo off
 setlocal
 rem Run from anywhere: this script moves to the project root.
-cd /d "%%~dp0..\.."
+cd /d "%~dp0..\.."
 
 if not exist handoff\B03\lib\poi-5.2.5.jar (
   call handoff\B03\setup_poi.bat
@@ -16,12 +16,12 @@ echo === Compiling ===
 javac --release 17 -encoding UTF-8 -cp "handoff\B03\lib\*" -sourcepath src -d out\b03 @handoff\B03\sources.txt
 if errorlevel 1 goto :fail
 
-if /I "%%~1"=="office" (
-  if "%%~2"=="" (
+if /I "%~1"=="office" (
+  if "%~2"=="" (
     echo BLOCKED
     goto :fail
   )
-  java -cp "out\b03;handoff\B03\lib\*" collection.OfficeCounts "%%~2"
+  java -cp "out\b03;handoff\B03\lib\*" collection.OfficeCounts "%~2"
   if errorlevel 1 goto :fail
   exit /b 0
 )
