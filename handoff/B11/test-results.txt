@@ -1,0 +1,101 @@
+testedCommit: 838cce9a7978716e76b03da3c8ceacd0157b7871
+java.version: 17.0.12
+input: 1<enter>0<enter>
+PASS 1 shows all | expected: output contains Seat number  | Name         | A1 - Reflection | A2 - Midterm              | A3 - Team project | A4 - Lab
+B25110006024 | Amna Rehman  | Received        | 18/25 · 72% · Good        | 18/20 · 90%       | 8/10 · 80%
+B25110006027 | Areeba Sarki | Missing         | 0/25 · 0% · Below-Average | Pending marking   | Missing
+B25110006073 | Mariam Imran | Received        | Missing                   | 0/20 · 0%         | 0/10 · 0%
+ | actual: found
+input: 2<enter>A3,A1<enter>0<enter>
+PASS 2 keeps order | expected: output contains Seat number  | Name         | A3 - Team project | A1 - Reflection
+B25110006024 | Amna Rehman  | 18/20 · 90%       | Received
+B25110006027 | Areeba Sarki | Pending marking   | Missing
+B25110006073 | Mariam Imran | 0/20 · 0%         | Received
+ | actual: found
+input: 3<enter>A1<enter>0<enter>
+PASS 3 answers | expected: output contains Seat number  | Name         | Study pattern | Consultations | Key issue  | Reading habit | Coding strength | Expected midterm
+B25110006024 | Amna Rehman  | —             | None          | —          | —             | Positive        | B
+B25110006027 | Areeba Sarki | —             | —             | —          | —             | —               | —
+B25110006073 | Mariam Imran | —             | Once          | Attendance | Videos        | Struggling      | C
+ | actual: found
+input: 3<enter>A2<enter>0<enter>
+PASS 3 rejects A2 | expected: output contains not a Reflection | actual: found
+input: 4<enter>0<enter>
+PASS 4 before report | expected: output contains Display a report first. | actual: found
+input: 5<enter>0<enter>
+PASS 5 before report | expected: output contains Display a report first. | actual: found
+input: 6<enter>0<enter>
+PASS 6 before report | expected: output contains Display a report first. | actual: found
+input: 3<enter>A1<enter>2<enter>A9<enter>6<enter>0<enter>
+PASS bad ID explained | expected: output contains Unknown activity ID: A9 | actual: found
+PASS last report kept | expected: true | actual: true
+input: 2<enter>A3,A1<enter>4<enter>out\B11\test3877748966484632482\sel.csv<enter>0<enter>
+PASS save CSV | expected: output contains Saved: out\B11\test3877748966484632482\sel.csv | actual: found
+input: 3<enter>A1<enter>5<enter>out\B11\test3877748966484632482\answers.txt<enter>0<enter>
+PASS save TXT | expected: output contains Saved: out\B11\test3877748966484632482\answers.txt | actual: found
+PASS CSV content | expected: Seat number,Name,A3 - Team project,A1 - Reflection
+B25110006024,Amna Rehman,18/20 · 90%,Received
+B25110006027,Areeba Sarki,Pending marking,Missing
+B25110006073,Mariam Imran,0/20 · 0%,Received
+ | actual: Seat number,Name,A3 - Team project,A1 - Reflection
+B25110006024,Amna Rehman,18/20 · 90%,Received
+B25110006027,Areeba Sarki,Pending marking,Missing
+B25110006073,Mariam Imran,0/20 · 0%,Received
+
+PASS TXT content | expected: Seat number  | Name         | Study pattern | Consultations | Key issue  | Reading habit | Coding strength | Expected midterm
+B25110006024 | Amna Rehman  | —             | None          | —          | —             | Positive        | B
+B25110006027 | Areeba Sarki | —             | —             | —          | —             | —               | —
+B25110006073 | Mariam Imran | —             | Once          | Attendance | Videos        | Struggling      | C
+ | actual: Seat number  | Name         | Study pattern | Consultations | Key issue  | Reading habit | Coding strength | Expected midterm
+B25110006024 | Amna Rehman  | —             | None          | —          | —             | Positive        | B
+B25110006027 | Areeba Sarki | —             | —             | —          | —             | —               | —
+B25110006073 | Mariam Imran | —             | Once          | Attendance | Videos        | Struggling      | C
+
+input: 1<enter>5<enter>out\B11\test3877748966484632482\answers.txt<enter>0<enter>
+PASS refuse overwrite | expected: output contains already exists | actual: found
+PASS file unchanged | expected: Seat number  | Name         | Study pattern | Consultations | Key issue  | Reading habit | Coding strength | Expected midterm
+B25110006024 | Amna Rehman  | —             | None          | —          | —             | Positive        | B
+B25110006027 | Areeba Sarki | —             | —             | —          | —             | —               | —
+B25110006073 | Mariam Imran | —             | Once          | Attendance | Videos        | Struggling      | C
+ | actual: Seat number  | Name         | Study pattern | Consultations | Key issue  | Reading habit | Coding strength | Expected midterm
+B25110006024 | Amna Rehman  | —             | None          | —          | —             | Positive        | B
+B25110006027 | Areeba Sarki | —             | —             | —          | —             | —               | —
+B25110006073 | Mariam Imran | —             | Once          | Attendance | Videos        | Struggling      | C
+
+input: 1<enter>5<enter>out\B11\test3877748966484632482\blocker\x.txt<enter>5<enter>out\B11\test3877748966484632482\retry.txt<enter>0<enter>
+PASS write failure explained | expected: output contains could not save | actual: found
+PASS no false Saved | expected: false | actual: false
+PASS retry works | expected: Seat number  | Name         | A1 - Reflection | A2 - Midterm              | A3 - Team project | A4 - Lab
+B25110006024 | Amna Rehman  | Received        | 18/25 · 72% · Good        | 18/20 · 90%       | 8/10 · 80%
+B25110006027 | Areeba Sarki | Missing         | 0/25 · 0% · Below-Average | Pending marking   | Missing
+B25110006073 | Mariam Imran | Received        | Missing                   | 0/20 · 0%         | 0/10 · 0%
+ | actual: Seat number  | Name         | A1 - Reflection | A2 - Midterm              | A3 - Team project | A4 - Lab
+B25110006024 | Amna Rehman  | Received        | 18/25 · 72% · Good        | 18/20 · 90%       | 8/10 · 80%
+B25110006027 | Areeba Sarki | Missing         | 0/25 · 0% · Below-Average | Pending marking   | Missing
+B25110006073 | Mariam Imran | Received        | Missing                   | 0/20 · 0%         | 0/10 · 0%
+
+input: 0<enter>
+PASS exit on 0<enter> | expected: returned | actual: returned
+input: 
+PASS exit on  | expected: returned | actual: returned
+input: 2<enter>0<enter>
+PASS exit on 2<enter>0<enter> | expected: returned | actual: returned
+input: 2<enter>
+PASS exit on 2<enter> | expected: returned | actual: returned
+input: 3<enter>0<enter>
+PASS exit on 3<enter>0<enter> | expected: returned | actual: returned
+input: 3<enter>
+PASS exit on 3<enter> | expected: returned | actual: returned
+input: 1<enter>4<enter>0<enter>
+PASS exit on 1<enter>4<enter>0<enter> | expected: returned | actual: returned
+input: 1<enter>4<enter>
+PASS exit on 1<enter>4<enter> | expected: returned | actual: returned
+input: 1<enter>5<enter>0<enter>
+PASS exit on 1<enter>5<enter>0<enter> | expected: returned | actual: returned
+input: 1<enter>5<enter>
+PASS exit on 1<enter>5<enter> | expected: returned | actual: returned
+PASS null matrix | expected: REJECTED | actual: REJECTED
+PASS null viewer | expected: REJECTED | actual: REJECTED
+PASS null keyboard | expected: REJECTED | actual: REJECTED
+PASS null screen | expected: REJECTED | actual: REJECTED
+PASS 32, FAIL 0
