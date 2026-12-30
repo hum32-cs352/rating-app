@@ -15,14 +15,14 @@ public class OfficeCounts {
             System.out.println("BLOCKED: folder not found -^> " + folder.getPath());
             System.exit(1);
         }
-        String[] labels = {"Year 2 A", "Year 3 B", "Year 4 A"};
+        String[] labels = {"First Year Sem II A", "First Year Sem II B", "First Year Sem II C"};
         String[] files = {
-            "BSCS ^(Morning^) 2nd Year Section-A 2026^(1^).xls",
-            "BSCS ^(Morning^) 3rd Year Section-B 2026^(1^).xls",
-            "BSCS ^(Morning^) 4th Year Section-A 2026^(1^).xls"
+            "BSCS (Morning) 1st Year Semester-II Section-A 2026.xls",
+            "BSCS (Morning) 1st Year Semester-II Section-B 2026.xls",
+            "BSCS (Morning) 1st Year Semester-II Section-C 2026.xls"
         };
-        String[] sheets = {"BSCS ", "BSCS", "BSCS"};
-        SectionName[] sections = {SectionName.A, SectionName.B, SectionName.A};
+        String[] sheets = {"BSCS", "BSCS", "BSCS"};
+        SectionName[] sections = {SectionName.A, SectionName.B, SectionName.C};
         AttendanceReader reader = new AttendanceReader();
         boolean failed = false;
         for (int i = 0; i < labels.length; i++) {
