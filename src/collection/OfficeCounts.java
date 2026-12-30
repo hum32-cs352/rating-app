@@ -12,7 +12,7 @@ public class OfficeCounts {
         }
         File folder = new File(args[0]);
         if (!folder.isDirectory()) {
-            System.out.println("BLOCKED: folder not found -^> " + folder.getPath());
+            System.out.println("BLOCKED: folder not found -> " + folder.getPath());
             System.exit(1);
         }
         String[] labels = {"First Year Sem II A", "First Year Sem II B", "First Year Sem II C"};
@@ -28,7 +28,7 @@ public class OfficeCounts {
         for (int i = 0; i < labels.length; i++) {
             File roster = new File(folder, files[i]);
             if (!roster.isFile()) {
-                System.out.println("BLOCKED: missing file -^> " + roster.getPath());
+                System.out.println("BLOCKED: missing file -> " + roster.getPath());
                 failed = true;
                 continue;
             }
@@ -36,7 +36,7 @@ public class OfficeCounts {
                 Register reg = reader.read(roster, sheets[i], sections[i]);
                 System.out.println(labels[i] + " = " + reg.getStudents().size());
             } catch (IOException | IllegalArgumentException ex) {
-                System.out.println("FAIL: " + labels[i] + " -^> " + ex.getMessage());
+                System.out.println("FAIL: " + labels[i] + " -> " + ex.getMessage());
                 failed = true;
             }
         }
