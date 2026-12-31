@@ -136,3 +136,5 @@ Checks passed:     43
 ROSTER RELOAD DEMO PASSED
 
 ALL B03 DEMOS PASSED
+
+B01 final verification (HEAD 5d161c2868dbf74dc977703bf75fd58429636e90, JDK 17.0.21.1): 131/131 passed; office missing-folder check BLOCKED; external roster folder required (no in-repo .xls files).
