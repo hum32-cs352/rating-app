@@ -1,0 +1,4 @@
+id	course	academicYear	studyYear	semester	section	roster	marks
+alpha	CS-352	2026-27	1	2	A	alpha-roster.csv	alpha-marks.csv
+beta	CS-410	2028-29	3	6	B	beta-roster.csv	beta-marks.csv
+lab	CS-410	2028-29	3	6	LAB-7	lab-roster.csv	lab-marks.csv
