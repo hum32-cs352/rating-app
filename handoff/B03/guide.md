@@ -24,9 +24,8 @@ Run `handoff/B03/run_demo.bat` from the command prompt or file explorer:
 5. Prints `ALL B03 DEMOS PASSED` on success or `B03 DEMO FAILED` on error.
 
 ## 5. Office files (private)
-The three office attendance files (`BSCS (Morning) 2nd Year Section-A 2026(1).xls`, 3rd Year Section-B, 4th Year Section-A)
-are never committed. Put them in the project folder only to run the real-file check (counts 75 / 92 / 80). Without them
-the demo uses synthetic registers and says so. Keep real student data out of logs and screenshots.
+Never commit or place original .xls roster files inside the project folder. Store them in an external folder and run: handoff\B03\run_demo.bat office "C:\path\to\rosters".
+OfficeCounts uses AttendanceReader to support variable class sizes for First Year, Semester II, Sections A, B, and C (no hard-coded counts). Running handoff\B03\run_demo.bat without arguments uses synthetic registers only. Keep real student data out of logs and screenshots.
 
 ## 6. Clean Up Before Pushing to GitHub
 - Record your verified test output in `handoff/B03/results.txt` and review `handoff/B03/contributions.txt`.

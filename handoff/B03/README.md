@@ -32,9 +32,7 @@ Reused from other modules: A02 `Student`, `Section`, `SectionName` and B09 `Stud
    `RegisterDemo`, `AttendanceReaderDemo` and `RosterReloadDemo`.
 4. Success ends with `ALL B03 DEMOS PASSED`.
 
-Office files: the three office attendance files are private and are not in the repository. If they are in the
-project folder, the demo reads them and checks the counts (Year 2 A: 75, Year 3 B: 92, Year 4 A: 80). If they are
-missing, the demo says so and uses synthetic registers of the same sizes. Only synthetic data and counts are published.
+Office files: the three original office attendance files are private and must never be placed in rating-app/ or committed to the repository. Store them in an external folder and run handoff\B03\run_demo.bat office "C:\path\to\rosters". OfficeCounts uses AttendanceReader to read First Year, Semester II, Sections A, B, and C dynamically (supporting variable class sizes with no hard-coded counts). The default handoff\B03\run_demo.bat command uses synthetic registers only.
 
 ## Handoff files (`handoff/B03/`)
 - `README.md`, `guide.md` - overview and build guide.
