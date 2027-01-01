@@ -15,61 +15,58 @@ public record A09(int teacher, int claim) {
     // Team lead: fix the rule below. Use the inputs, not a fixed answer. Call allowed() from this method.
     // #decide
     private String decide() {
-        // TODO: Validate both marks. Never let a claim change the recorded score.
-        if (!allowed(teacher)) return "INVALID";
-        return (teacher == claim ? "MATCH:" : "REVIEW:") + teacher;
+    if (!allowed(teacher) || !allowed(claim)) return "INVALID";
+    return (teacher == claim ? "MATCH:" : "REVIEW:") + teacher;
     }
 
     // Helper: Check the inclusive percentage range.
     // #allowed
     private static boolean allowed(int value) {
-        // TODO: fix this helper.
-        return value >= 0;
+    return value >= 0 && value <= 100;
     }
 
-    // Testers: replace ? with the first answer from your card. Keep the quotes.
+    // Testers: replace ? with the answer you calculated. Keep the quotes.
     // Add a second check of your own in the same method. Work out its answer by hand.
 
     // #case02
     private static void case02() throws Exception {
-        check("?", evaluate(-1,0));
-        // Add your second check here: a negative claim.
+    check("INVALID", evaluate(-1,0));
+    check("INVALID", evaluate(50,-1));
     }
-
     // #case03
     private static void case03() throws Exception {
-        check("?", evaluate(100,99));
-        // Add your second check here: a teacher mark above 100.
+    check("REVIEW:100", evaluate(100,99));
+    check("INVALID", evaluate(105,99));
     }
 
     // #case04
     private static void case04() throws Exception {
-        check("?", evaluate(20,0));
-        // Add your second check here: a nonzero lower claim.
+    check("REVIEW:20", evaluate(20,0));
+    check("REVIEW:20", evaluate(20,10));
     }
 
     // #case05
     private static void case05() throws Exception {
-        check("?", evaluate(100,100));
-        // Add your second check here: an exact nonzero match below 100.
+    check("MATCH:100", evaluate(100,100));
+    check("MATCH:50", evaluate(50,50));
     }
 
     // #case06
     private static void case06() throws Exception {
-        check("?", evaluate(0,100));
-        // Add your second check here: two invalid scores together.
+    check("REVIEW:0", evaluate(0,100));
+    check("INVALID", evaluate(-1,101));
     }
 
     // #case07
     private static void case07() throws Exception {
-        check("?", evaluate(50,-1));
-        // Add your second check here: a valid claim one point higher.
+    check("INVALID", evaluate(50,-1));
+    check("REVIEW:50", evaluate(50,51));
     }
 
     // #case08
     private static void case08() throws Exception {
-        check("?", evaluate(101,100));
-        // Add your second check here: a mark and claim both near 100.
+    check("INVALID", evaluate(101,100));
+    check("REVIEW:99", evaluate(99,98));
     }
 
     // Supplied code below. Do not change this section.
