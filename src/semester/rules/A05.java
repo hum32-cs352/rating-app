@@ -14,51 +14,61 @@ public record A05(String state, Integer total) {
 
     // Team lead: fix the rule below. Use the inputs, not a fixed answer. Call visible() from this method.
     // #decide
-    private String decide() {
-        // TODO: Keep hidden states private. Handle missing and out-of-range totals on release.
+     private String decide() {
         if (!visible(state)) return "HIDDEN";
+        if (total==null) return "PENDING";
+        if (total<0||total>100) return "INVALID";
         return total + "/100";
     }
 
     // Helper: Allow only the exact release state; null is hidden.
     // #visible
-    private static boolean visible(String state) {
-        // TODO: fix this helper.
-        return state.equals("RELEASED");
-    }
-
-    // Testers: replace ? with the first answer from your card. Keep the quotes.
-    // Add a second check of your own in the same method. Work out its answer by hand.
+    private static boolean visible(String state){
+        return "RELEASED".equals(state);}
 
     // #case02
-    private static void case02() throws Exception {
-        check("?", evaluate("APPROVED",83));
+    private static void case02() throws Exception{
+        check("HIDDEN", evaluate("APPROVED",83));
         // Add your second check here: a draft with a missing total.
+        check("HIDDEN", evaluate("DRAFT", null));
     }
 
     // #case03
     private static void case03() throws Exception {
-        check("?", evaluate("RELEASED",101));
-        // Add your second check here: a negative released total.
+
+        // Test 1: A released total greater than 100 is invalid.
+        check("INVALID", evaluate("RELEASED", 101));
+
+        // Test 2: A negative released total is also invalid.
+        check("INVALID", evaluate("RELEASED", -5));
     }
 
     // #case04
     private static void case04() throws Exception {
-        check("?", evaluate(null,70));
-        // Add your second check here: a lowercase release label.
+        // Status is missing (null), so marks stay hidden.
+        check("HIDDEN", evaluate(null,70));
+        // Only exact "RELEASED" counts; lowercase stays hidden.
+        check("HIDDEN", evaluate("released",70));
     }
 
     // #case05
-    private static void case05() throws Exception {
-        check("?", evaluate("RELEASED",100));
-        // Add your second check here: a new legal released total.
+     private static void case05() throws Exception {
+        // 100 is the highest legal mark
+        check("100/100", evaluate("RELEASED",100));
+        // 0 is the lowest legal mark
+        check("0/100", evaluate("RELEASED",0));
     }
 
     // #case06
-    private static void case06() throws Exception {
-        check("?", evaluate("REVIEW",null));
-        // Add your second check here: a hidden mark over 100.
+     private static void case06() throws Exception {
+    // A missing mark under review must remain hidden.
+    check("HIDDEN", evaluate("REVIEW", null));
+
+    // A mark over 100 must also remain hidden.
+    check("HIDDEN", evaluate("REVIEW", 101));
+
     }
+
 
     // Supplied code below. Do not change this section.
     private static int passed, failed;
