@@ -14,44 +14,52 @@ public record A04(Integer score, int max) {
 
     // Team lead: fix the rule below. Use the inputs, not a fixed answer. Call inside() from this method.
     // #decide
-    private String decide() {
-        // TODO: A valid zero is currently rejected. Handle invalid maxima first.
+     private String decide() {
+        if (max <= 0) return "INVALID";
         if (score == null) return "PENDING";
         return inside(score,max) ? "VALID" : "INVALID";
     }
 
     // Helper: Check both endpoints of 0..max, inclusive.
-    // #inside
+      // #inside
     private static boolean inside(int score, int max) {
-        // TODO: fix this helper.
-        return score > 0 && score <= max;
-    }
+    return score >= 0 && score <= max;
+}
 
-    // Testers: replace ? with the first answer from your card. Keep the quotes.
+    // Testers: replace ? with the answer you calculated. Keep the quotes.
     // Add a second check of your own in the same method. Work out its answer by hand.
 
     // #case02
     private static void case02() throws Exception {
-        check("?", evaluate(-1,20));
-        // Add your second check here: a negative maximum.
-    }
+    // Negative mark is invalid.
+    check("INVALID", evaluate(-1, 20));
 
-    // #case03
+    // A negative maximum is also invalid.
+    check("INVALID", evaluate(0, -1));
+}
+
+   // #case03
     private static void case03() throws Exception {
-        check("?", evaluate(null,0));
-        // Add your second check here: a zero mark with a zero maximum.
+        // Maximum 0 is invalid, even when the mark is blank
+        check("INVALID", evaluate(null,0));
+        // A zero mark is still invalid when the maximum is 0
+        check("INVALID", evaluate(0,0));
     }
 
     // #case04
     private static void case04() throws Exception {
-        check("?", evaluate(8,8));
-        // Add your second check here: one below a new maximum.
+          //8/8 is at max boudary, so it should return valid
+        check("VALID", evaluate(8,8));
+         // 9/10 is one below the max boudary, so it should return valid
+        check("VALID", evaluate(9,10));
     }
 
     // #case05
     private static void case05() throws Exception {
-        check("?", evaluate(10,9));
-        // Add your second check here: the smallest valid maximum.
+        // 10 is above the maximum of 9
+        check("INVALID", evaluate(10,9));
+        // 1 is the smallest valid maximum, and full marks count
+        check("VALID", evaluate(1,1));
     }
 
     // Supplied code below. Do not change this section.
