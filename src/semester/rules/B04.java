@@ -14,37 +14,41 @@ public record B04(Integer[] scores, int index) {
 
     // Team lead: fix the rule below. Use the inputs, not a fixed answer. Call higher() from this method.
     // #decide
-    private String decide() {
-        // TODO: The position is checked for you. Reject invalid scores and compute the rank.
-        if (scores == null || index < 0 || index >= scores.length) return "INVALID";
-        if (scores[index] == null) return "UNRANKED";
+ private String decide() {
+        if (scores == null || index < 0 || index >= scores.length) 
+            return "INVALID";
+        if (scores[index] == null)
+            return "UNRANKED";
         return String.valueOf(1 + higher(scores, scores[index]));
     }
 
     // Helper: Count only nonblank scores above target.
     // #higher
     private static int higher(Integer[] list, int target) {
-        // TODO: fix this helper.
+       
         int n = 0;
-        for (Integer x : list) if (x != null && x >= target) n++;
-        return n-1;
+        for (Integer x : list) if (x != null && x > target) n++;
+        return n;
     }
 
-    // Testers: replace ? with the first answer from your card. Keep the quotes.
+    // Testers: replace ? with the answer you calculated. Keep the quotes.
     // Add a second check of your own in the same method. Work out its answer by hand.
 
     // #case02
-    private static void case02() throws Exception {
-        check("?", evaluate(a(0,0,10),1));
-        // Add your second check here: a tie for second.
+   private static void case02() throws Exception {
+        // Only 10 is higher than 0, so rank is 2
+        check("2", evaluate(a(0,0,10),1));
+        // Only 100 is higher than 90; tie for second, so rank is 2
+        check("2", evaluate(a(100,90,90),1));
     }
-
     // #case03
     private static void case03() throws Exception {
-        check("?", evaluate(a(0,null,100),0));
-        // Add your second check here: a negative array index.
-    }
+    check("2", evaluate(a(0,null,100),0));
+    // Here only one student has higher marks which is 100. Blank marks are not counted. So rank = 1 + 1 = 2.
 
+    check("INVALID", evaluate(a(10,20),-1));
+    // Here index is -1 which is not possible because index starts from 0. So answer is INVALID.
+}
     // Supplied code below. Do not change this section.
     static Integer[] a(Integer... values) {return values;}
     private static int passed, failed;
