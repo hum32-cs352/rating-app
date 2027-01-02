@@ -15,50 +15,55 @@ public record C01(Integer points, int max) {
     // Team lead: fix the rule below. Use the inputs, not a fixed answer. Call rounded() from this method.
     // #decide
     private String decide() {
-        // TODO: Protect the denominator and valid range. Fix premature integer division.
-        if (points == null) return "PENDING";
         if (max <= 0) return "INVALID";
-        return rounded(points,max) + "%";
+        if (points == null) return "PENDING";
+        if (points < 0 || points > max) return "INVALID";
+        return rounded(points, max) + "%";
     }
 
     // Helper: Round after multiplication by 100.0; half rounds up.
     // #rounded
     private static long rounded(int points, int max) {
-        // TODO: fix this helper.
-        return 100 * points / max;
+        // Multiply by 100.0 to keep decimals, then round once at the end.
+        return Math.round(100.0 * points / max);
     }
 
-    // Testers: replace ? with the first answer from your card. Keep the quotes.
+    // Testers: replace ? with the answer you calculated. Keep the quotes.
     // Add a second check of your own in the same method. Work out its answer by hand.
 
     // #case02
+
     private static void case02() throws Exception {
-        check("?", evaluate(1,8));
-        // Add your second check here: a score just below a rounding boundary.
+        // 1/8 is 12.5%, and half rounds up to 13%.
+        check("13%", evaluate(1,8));
+        // 31/250 is 12.4%, just below the halfway point, so it gives 12%.
+        check("12%", evaluate(31,250));
     }
 
     // #case03
-    private static void case03() throws Exception {
-        check("?", evaluate(1,3));
-        // Add your second check here: a fraction over one half.
+private static void case03() throws Exception {
+        check("33%", evaluate(1, 3)); // 1/3 x 100 = 33.33, rounded to 33%
+        check("75%", evaluate(3, 4)); // 3/4 x 100 = 75%
     }
 
     // #case04
     private static void case04() throws Exception {
-        check("?", evaluate(8,8));
-        // Add your second check here: a new full score.
+    	check("100%", evaluate(8,8));   // 8/8 x 100 = 100%
+    	check("100%", evaluate(10,10)); // 10/10 x 100 = 100%
     }
 
     // #case05
     private static void case05() throws Exception {
-        check("?", evaluate(2,1));
-        // Add your second check here: an invalid maximum and a blank.
+        check("INVALID", evaluate(2,1)); // 2 points are more than the maximum 1
+        check("INVALID", evaluate(null,0)); // maximum 0 is invalid, even when points are blank
     }
 
     // #case06
     private static void case06() throws Exception {
-        check("?", evaluate(-1,4));
-        // Add your second check here: a large valid point value.
+        //Negative marks are not allowed
+        check("INVALID", evaluate(-1,4));
+        // Large valid point value
+       check("100%",evaluate(2000000000,2000000000));
     }
 
     // Supplied code below. Do not change this section.
